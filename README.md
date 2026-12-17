@@ -1,20 +1,33 @@
 # 具身智能前沿雷达
 
-<p align="center"><b>每天同步具身智能新突破 · 扎实文献支撑 · 详细中文总结</b><br><sub>Embodied AI / VLA / World-Action Model / Humanoid / Agentic Robotics</sub><br><sub>每日 12:00（北京时间）自动更新 · 归档见 <code>notes/</code></sub></p>
+<p align="center"><b>每天同步具身智能新突破 · 扎实文献支撑 · 深度思考 · 图文并茂</b><br><sub>Embodied AI / VLA / World-Action Model / Humanoid / Agentic Robotics</sub><br><sub>每日 12:00（北京时间）自动更新 · 归档见 <code>notes/</code></sub></p>
 
-> 一条主线、一组一手文献、一篇读得懂的深度总结。所有数字可回溯到 arXiv 原文或官方来源。
+> 一手文献核对 + 论文原始主图 + 自绘分析图表 + 独立深度判断。所有数字可回溯到 arXiv 原文或官方来源。
+
+## 数据速览
+
+<table><tr>
+<td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="01_domain_distribution"></td>
+<td width="50%"><img src="assets/charts/02_success_compare.png" alt="02_success_compare"></td>
+</tr></table>
+<table><tr>
+<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="03_paradigm_timeline"></td>
+<td width="50%"><img src="assets/charts/04_capability_radar.png" alt="04_capability_radar"></td>
+</tr></table>
+
+<sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
 ### [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md)
 
-`2026-12-17` · Agentic Robotics 与 Harness · 约 8520 字
+`2026-12-17` · Agentic Robotics 与 Harness · 约 10432 字
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
-| 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 8520 |
+| 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10432 |
 
 共 1 篇 · 最近更新 2026-12-17
 
@@ -22,16 +35,22 @@
 
 - **同步**：每天检索最近 7 天具身智能领域的新突破，一手来源优先（arXiv / 官方技术报告 / 开源仓库）。
 - **核实**：每篇论文打开 arXiv 原文逐字核对标题、机构、日期与关键数字，拒绝编造。
-- **总结**：按主线组织成篇，含文献卡片、横向对照、深度解读、工程启示、诚实边界、完整文献清单。
+- **深度**：每篇回答「发生了什么 / 为什么 / 意味着什么」，给出跨论文判断与独立观点，不是摘要翻译。
+- **图文**：每篇嵌入 ≥2 张论文原始主图（arXiv 原生 PNG）+ ≥2 张自绘分析图表，图文互证。
 - **去重**：维护已收录清单，同论文/同主题不重复。
+- **进化**：每天把新图源/新画法/新经验沉淀进手册与脚本，仓库越跑越好。
 
 ## 目录
 
 | 路径 | 内容 |
 | --- | --- |
-| [`notes/`](notes/) | 每日深度总结（按日期） |
-| [`PLAYBOOK.md`](PLAYBOOK.md) | 运行手册：选题/核实/模板/去重/质检/账本 |
-| [`sync_to_github.py`](sync_to_github.py) | 校验 + 重建索引 + 入库脚本 |
+| [`notes/`](notes/) | 每日深度总结（含论文原图与图表，按日期） |
+| [`PLAYBOOK.md`](PLAYBOOK.md) | 运行手册：选题/核实/深度思考/图文规范/去重/进化机制 |
+| [`assets/charts/`](assets/charts/) | 自绘分析图表（PNG + SVG） |
+| [`charts/data.json`](charts/data.json) | 图表数据源（每个数字可溯源） |
+| [`fetch_paper_figs.py`](fetch_paper_figs.py) | 论文原始主图抓取工具 |
+| [`make_charts.py`](make_charts.py) | 分析图表生成工具 |
+| [`sync_to_github.py`](sync_to_github.py) | 校验 + 重建富图表主页 + 入库脚本 |
 
 ## 自动化
 
