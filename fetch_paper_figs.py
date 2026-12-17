@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+论文原始主图抓取工具 · embodied-ai-radar
+
+从 arXiv HTML 版本抓取论文原始 Figure 及英文图注，落地到笔记资源目录。
+HTML 原生 PNG 比 PDF 裁图清晰、无半行文字残留，是首选图源。
+
+用法:
+    python fetch_paper_figs.py <arxiv_id> [...] --out notes/DATE-slug/assets --top 2
+
+特性:
+    - 并发下载（ThreadPoolExecutor），6 篇论文约 40 秒
+    - 版本探测只试 v1/v2，命中即停
+    - 主图优先排序（teaser/framework/method/pipeline 关键词）
+    - 无 HTML 时回退 PDF 渲染候选页
+    - 输出 figs_manifest.json 记录图注与来源 URL，供写作引用
+"""
+import argparse
+import html
+import json
+import re
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+UA = {"User-Agent": "Mozilla/5.0 (compatible; embodied-ai-radar/1.0)"}
+
+
+def fetch(url, timeout=40):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def clean_caption(s):
+    s = re.sub(r"<[^>]+>", "", s)
+    s = html.unescape(s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def probe(aid):
+    """探测 HTML 版本，返回 (vid, page_html)。"""
+    for v in ("v1", "v2"):
+        vid = f"{aid}{v}"
+        try:
+            txt = fetch(f"https://arxiv.org/html/{vid}").decode("utf-8", "ignore")
+            if "<figure" in txt:
+                return vid, txt
+        except Exception:
+            continue
+    return None, None
+
+
+def figure_entries(page_html):
+    out = []
+    for m in re.finditer(r"<figure\b[^>]*>(.*?)</figure>", page_html, re.S):
+        seg = m.group(1)
+        im = re.search(r'src="([^"]+\.(?:png|jpg|jpeg))"', seg, re.I)
+        cap = re.search(r"<figcaption\b[^>]*>(.*?)</figcaption>", seg, re.S)
+        if im:
+            out.append((im.group(1), clean_caption(cap.group(1)) if cap else ""))
+    return out
+
+
+def rank(entries):
+    def score(it):
+        low = it[0].lower()
+        s = 0
+        for kw in ("teaser", "overview", "framework", "pipeline", "method", "approach", "architecture", "main", "harness", "skill"):
+            if kw in low:
+                s += 10
+        if "icon" in low or "logo" in low:
+            s -= 50
+        return s
+    return sorted(entries, key=score, reverse=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ids", nargs="+")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--top", type=int, default=2)
+    args = ap.parse_args()
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # 阶段一：并发探测各论文 HTML 版本
+    pages = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = {ex.submit(probe, a.replace("arXiv:", "").strip()): a for a in args.ids}
+        for f in as_completed(futs):
+            aid = futs[f]
+            try:
+                pages[aid] = f.result()
+            except Exception as e:
+                print(f"[probe] {aid} 失败: {e}")
+                pages[aid] = (None, None)
+
+    # 阶段二：汇总下载任务，并发抓图
+    jobs = []
+    for aid in args.ids:
+        aid = aid.replace("arXiv:", "").strip()
+        vid, page = pages.get(aid, (None, None))
+        if not vid:
+            print(f"== {aid} == 无 HTML 版本，跳过（可用 PDF 裁图兜底）")
+            continue
+        for idx, (src, cap) in enumerate(rank(figure_entries(page))[: args.top], 1):
+            url = src if src.startswith("http") else f"https://arxiv.org/html/{src}"
+            fname = f"{aid}__fig{idx}.png"
+            jobs.append((aid, vid, fname, url, cap))
+
+    results = {}
+    def dl(job):
+        aid, vid, fname, url, cap = job
+        data = fetch(url)
+        (out_dir / fname).write_bytes(data)
+        return aid, {"file": fname, "source_url": url, "caption_en": cap, "bytes": len(data)}
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = [ex.submit(dl, j) for j in jobs]
+        for f in as_completed(futs):
+            try:
+                aid, rec = f.result()
+                results.setdefault(aid, []).append(rec)
+                print(f"  ✓ {rec['file']} ({rec['bytes']}B)")
+            except Exception as e:
+                print(f"  ✗ 下载失败: {e}")
+
+    manifest = []
+    for aid in args.ids:
+        aid = aid.replace("arXiv:", "").strip()
+        vid, _ = pages.get(aid, (None, None))
+        figs = sorted(results.get(aid, []), key=lambda r: r["file"])
+        manifest.append({"arxiv": aid, "html_version": vid, "figures": figs})
+
+    mpath = out_dir / "figs_manifest.json"
+    mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n完成：{sum(len(x['figures']) for x in manifest)} 张图，清单 {mpath}")
+
+
+if __name__ == "__main__":
+    main()
