@@ -253,7 +253,8 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 日期 | 经验/踩坑 |
 | --- | --- |
 | 2026-12-17 | 建档首日。用 WebFetch 直接读 arXiv abs 页核对数字最稳；自媒体标题里的"快 150 倍"等夸张数字在原文摘要里往往对应的是不同口径，必须注明来源。 |
-| 2026-12-17 | git push 走 HTTPS 到 github.com:443 会被重置（Failed to connect after 21076ms）；已封装兜底脚本 `python gh_push.py`，逐文件走 GitHub Contents API（新增 PUT / 更新带 sha / 二进制 base64），实测稳定。git push 失败直接跑它，不要手动拼 gh api 命令。 |
+| 2026-12-17 | git push 走 HTTPS 到 github.com:443 会被重置（Failed to connect after 21076ms）；已封装兜底脚本 `python gh_push.py`，git push 失败直接跑它。 |
+| 2026-12-17 | gh api 上传大图片时不能把 base64 当 `-f content=` 命令行参数（Windows 命令行长度限制会报 WinError 206），必须用 `gh api ... -X PUT --input -` 从 stdin 传 JSON；gh_push.py 已用此方式。 |
 | 2026-12-17 | 论文原图首选 arXiv HTML 原生 PNG（`https://arxiv.org/html/<id>v1` 内 `<figure>` 的 src），比 PDF 裁图清晰；几乎每篇 2026 新论文都有 HTML 版，图注与图片能在同一 `<figure>` 块内配对提取。 |
 | 2026-12-17 | 抓图必须并发（ThreadPoolExecutor），串行抓 6 篇要 3 分钟会超时；并发后约 40 秒。版本探测只试 v1/v2 即可。 |
 
