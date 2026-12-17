@@ -114,13 +114,45 @@ def build_readme(notes):
     lines.append("# 具身智能前沿雷达")
     lines.append("")
     lines.append(
-        '<p align="center"><b>每天同步具身智能新突破 · 扎实文献支撑 · 详细中文总结</b><br>'
+        '<p align="center"><b>每天同步具身智能新突破 · 扎实文献支撑 · 深度思考 · 图文并茂</b><br>'
         "<sub>Embodied AI / VLA / World-Action Model / Humanoid / Agentic Robotics</sub><br>"
         "<sub>每日 12:00（北京时间）自动更新 · 归档见 <code>notes/</code></sub></p>"
     )
     lines.append("")
-    lines.append("> 一条主线、一组一手文献、一篇读得懂的深度总结。所有数字可回溯到 arXiv 原文或官方来源。")
+    lines.append("> 一手文献核对 + 论文原始主图 + 自绘分析图表 + 独立深度判断。所有数字可回溯到 arXiv 原文或官方来源。")
     lines.append("")
+
+    # 富图表区：从 assets/charts 自动发现已生成的图表
+    charts_dir = ROOT / "assets" / "charts"
+    chart_files = sorted(charts_dir.glob("*.png")) if charts_dir.exists() else []
+    if chart_files:
+        lines.append("## 数据速览")
+        lines.append("")
+        # 前两张并排，其余单列
+        if len(chart_files) >= 2:
+            lines.append('<table><tr>')
+            for cf in chart_files[:2]:
+                lines.append(
+                    f'<td width="50%"><img src="assets/charts/{cf.name}" alt="{cf.stem}"></td>'
+                )
+            lines.append('</tr></table>')
+            rest = chart_files[2:4]
+            if rest:
+                lines.append('<table><tr>')
+                for cf in rest:
+                    lines.append(
+                        f'<td width="50%"><img src="assets/charts/{cf.name}" alt="{cf.stem}"></td>'
+                    )
+                lines.append('</tr></table>')
+        else:
+            for cf in chart_files:
+                lines.append(f"![{cf.stem}](assets/charts/{cf.name})")
+        lines.append("")
+        lines.append(
+            "<sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>"
+        )
+        lines.append("")
+
     lines.append("## 最新一期")
     lines.append("")
     if notes:
@@ -155,17 +187,25 @@ def build_readme(notes):
         "- **核实**：每篇论文打开 arXiv 原文逐字核对标题、机构、日期与关键数字，拒绝编造。"
     )
     lines.append(
-        "- **总结**：按主线组织成篇，含文献卡片、横向对照、深度解读、工程启示、诚实边界、完整文献清单。"
+        "- **深度**：每篇回答「发生了什么 / 为什么 / 意味着什么」，给出跨论文判断与独立观点，不是摘要翻译。"
+    )
+    lines.append(
+        "- **图文**：每篇嵌入 ≥2 张论文原始主图（arXiv 原生 PNG）+ ≥2 张自绘分析图表，图文互证。"
     )
     lines.append("- **去重**：维护已收录清单，同论文/同主题不重复。")
+    lines.append("- **进化**：每天把新图源/新画法/新经验沉淀进手册与脚本，仓库越跑越好。")
     lines.append("")
     lines.append("## 目录")
     lines.append("")
     lines.append("| 路径 | 内容 |")
     lines.append("| --- | --- |")
-    lines.append("| [`notes/`](notes/) | 每日深度总结（按日期） |")
-    lines.append("| [`PLAYBOOK.md`](PLAYBOOK.md) | 运行手册：选题/核实/模板/去重/质检/账本 |")
-    lines.append("| [`sync_to_github.py`](sync_to_github.py) | 校验 + 重建索引 + 入库脚本 |")
+    lines.append("| [`notes/`](notes/) | 每日深度总结（含论文原图与图表，按日期） |")
+    lines.append("| [`PLAYBOOK.md`](PLAYBOOK.md) | 运行手册：选题/核实/深度思考/图文规范/去重/进化机制 |")
+    lines.append("| [`assets/charts/`](assets/charts/) | 自绘分析图表（PNG + SVG） |")
+    lines.append("| [`charts/data.json`](charts/data.json) | 图表数据源（每个数字可溯源） |")
+    lines.append("| [`fetch_paper_figs.py`](fetch_paper_figs.py) | 论文原始主图抓取工具 |")
+    lines.append("| [`make_charts.py`](make_charts.py) | 分析图表生成工具 |")
+    lines.append("| [`sync_to_github.py`](sync_to_github.py) | 校验 + 重建富图表主页 + 入库脚本 |")
     lines.append("")
     lines.append("## 自动化")
     lines.append("")
@@ -257,10 +297,9 @@ def main():
         git("commit", "-m", msg)
         r = git("push", "origin", BRANCH, check=False)
         if r.returncode != 0:
-            print("== git push 失败，改用 gh api 兜底 ==")
+            print("== git push 失败，改用 gh api 兜底脚本 ==")
             print(r.stderr.strip())
-            print("提示：对每个变更文件执行")
-            print('  gh api -X PUT repos/%s/contents/<path> -f message="%s" -f content="$(base64 -w0 <path>)" -f branch=%s' % (REPO, msg, BRANCH))
+            print("请运行: python gh_push.py  （逐文件走 Contents API，新增/更新/二进制自动处理）")
             sys.exit(2)
         print("== 已推送到 %s/%s ==" % (REPO, BRANCH))
 
