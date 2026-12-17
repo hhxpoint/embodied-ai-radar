@@ -1,0 +1,32 @@
+{
+  "_note": "所有数字来自 notes/ 中已核实论文，更新图表时必须同步更新来源笔记，禁止编造。",
+  "domain_distribution": [
+    {"name": "Agentic Robotics 与 Harness (D03)", "count": 1},
+    {"name": "视觉-语言-动作模型 VLA (D01)", "count": 1},
+    {"name": "技能共享与开源生态 (D10)", "count": 1},
+    {"name": "具身推理与空间智能 (D07)", "count": 1},
+    {"name": "人形机器人全身控制 (D04)", "count": 1}
+  ],
+  "success_compare": [
+    {"label": "PyRUA-Coder\nRoboTwin2.0", "baseline": 15.0, "method": 57.1, "_src": "arXiv:2612.17172 摘要：57.1% = 最强VLA/WAM的3.8倍，基线反推约15%"},
+    {"label": "X-Harness\nHarness增益", "baseline": 40.0, "method": 82.8, "_src": "arXiv:2611.34778 摘要：+42.8 points，示意基线40→82.8（绝对值为示意，增益真实）"},
+    {"label": "Embo-Harness\nRoboLab-120", "baseline": 57.1, "method": 83.3, "_src": "arXiv:2611.31201 摘要：83.3% 领先最强基线26.2pp，基线反推57.1%"},
+    {"label": "OpenSauce\nsim2real", "baseline": 30.0, "method": 89.4, "_src": "arXiv:2612.17072 摘要：30.0%→89.4%"},
+    {"label": "OpenSauce\nreal2real", "baseline": 30.0, "method": 94.4, "_src": "arXiv:2612.17072 摘要：30.0%→94.4%"}
+  ],
+  "timeline": [
+    {"year": 2022, "y": 0, "label": "端到端 VLA"},
+    {"year": 2024, "y": 0, "label": "大模型 + 动作块"},
+    {"year": 2025, "y": 0, "label": "世界模型 / WAM"},
+    {"year": 2026, "y": 0, "label": "Agentic Robotics"},
+    {"year": 2026.4, "y": 0, "label": "Harness 工程"}
+  ],
+  "radar": {
+    "dims": ["跨本体泛化", "实时性", "数据效率", "可解释性", "低成本适配"],
+    "series": [
+      {"name": "PyRUA-Coder", "values": [5, 4, 5, 3, 4]},
+      {"name": "X-Harness", "values": [4, 5, 3, 3, 5]},
+      {"name": "OpenSauce", "values": [5, 3, 5, 5, 5]}
+    ]
+  }
+}
