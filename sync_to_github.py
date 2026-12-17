@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+具身智能前沿雷达 · 入库同步脚本
+
+用法:
+    python sync_to_github.py --check   # 只校验，不推送
+    python sync_to_github.py --push    # 校验 + 重建 README + git commit/push
+
+职责:
+    1. 校验 notes/*.md 的 frontmatter（date 与文件名一致、必填字段齐全）
+    2. 重建 README.md 总索引（按日期倒序）与 docs/index.html（Pages 首页）
+    3. git add/commit/push 到 main 分支
+    4. push 失败时打印 gh api 兜底命令，不反复重试
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+NOTES = ROOT / "notes"
+REPO = "hhxpoint/embodied-ai-radar"
+BRANCH = "main"
+
+REQUIRED_FIELDS = ["date", "slug", "title", "domain", "tags"]
+
+
+def parse_frontmatter(text):
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
+    if not m:
+        return None, "缺少 frontmatter"
+    fm = {}
+    for line in m.group(1).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if ":" in line:
+            k, v = line.split(":", 1)
+            fm[k.strip()] = v.strip()
+    return fm, None
+
+
+FM_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.S)
+
+
+def load_notes():
+    notes = []
+    errors = []
+    for p in sorted(NOTES.glob("*.md")):
+        if p.name.lower() == "readme.md":
+            continue
+        text = p.read_text(encoding="utf-8")
+        m = FM_RE.match(text)
+        if not m:
+            errors.append(f"{p.name}: 缺少 frontmatter")
+            continue
+        fm, err = parse_frontmatter(text)
+        if err:
+            errors.append(f"{p.name}: {err}")
+            continue
+        for f in REQUIRED_FIELDS:
+            if f not in fm or not fm[f]:
+                errors.append(f"{p.name}: frontmatter 缺少字段 {f}")
+        date_in_file = fm.get("date", "")
+        m_date = re.match(r"(\d{4}-\d{2}-\d{2})", p.name)
+        if not m_date:
+            errors.append(f"{p.name}: 文件名必须以 YYYY-MM-DD 开头")
+        elif date_in_file != m_date.group(1):
+            errors.append(
+                f"{p.name}: date({date_in_file}) 与文件名日期({m_date.group(1)})不一致"
+            )
+        body = m.group(2)
+        wc = len(re.sub(r"\s", "", body))
+        if wc < 1500:
+            errors.append(f"{p.name}: 正文中文字符数 {wc} 偏少（建议 ≥2500 字）")
+        notes.append(
+            {
+                "path": p,
+                "name": p.name,
+                "date": date_in_file,
+                "slug": fm.get("slug", ""),
+                "title": fm.get("title", "").strip('"').strip("'"),
+                "domain": fm.get("domain", ""),
+                "tags": fm.get("tags", ""),
+                "words": wc,
+            }
+        )
+    notes.sort(key=lambda x: x["date"], reverse=True)
+    return notes, errors
+
+
+DOMAIN_NAMES = {
+    "D01": "视觉-语言-动作模型 (VLA)",
+    "D02": "世界模型与世界动作模型 (WAM)",
+    "D03": "Agentic Robotics 与 Harness",
+    "D04": "人形机器人与全身控制",
+    "D05": "机器人操作与灵巧手",
+    "D06": "跨本体泛化与迁移",
+    "D07": "具身推理与空间智能",
+    "D08": "数据集、Benchmark 与评测",
+    "D09": "效率与边缘部署",
+    "D10": "技能共享与开源生态",
+}
+
+
+def build_readme(notes):
+    total = len(notes)
+    latest = notes[0]["date"] if notes else "—"
+    lines = []
+    lines.append("# 具身智能前沿雷达")
+    lines.append("")
+    lines.append(
+        '<p align="center"><b>每天同步具身智能新突破 · 扎实文献支撑 · 详细中文总结</b><br>'
+        "<sub>Embodied AI / VLA / World-Action Model / Humanoid / Agentic Robotics</sub><br>"
+        "<sub>每日 12:00（北京时间）自动更新 · 归档见 <code>notes/</code></sub></p>"
+    )
+    lines.append("")
+    lines.append("> 一条主线、一组一手文献、一篇读得懂的深度总结。所有数字可回溯到 arXiv 原文或官方来源。")
+    lines.append("")
+    lines.append("## 最新一期")
+    lines.append("")
+    if notes:
+        n = notes[0]
+        lines.append(f"### [{n['title']}](notes/{n['name']})")
+        lines.append("")
+        lines.append(
+            f"`{n['date']}` · {DOMAIN_NAMES.get(n['domain'], n['domain'])} · 约 {n['words']} 字"
+        )
+    else:
+        lines.append("（暂无笔记）")
+    lines.append("")
+    lines.append("## 全部笔记")
+    lines.append("")
+    lines.append("| 日期 | 标题 | 主领域 | 字数 |")
+    lines.append("| --- | --- | --- | ---: |")
+    for n in notes:
+        title = n["title"].replace("|", "\\|")
+        lines.append(
+            f"| {n['date']} | [{title}](notes/{n['name']}) | "
+            f"{DOMAIN_NAMES.get(n['domain'], n['domain'])} | {n['words']} |"
+        )
+    lines.append("")
+    lines.append(f"共 {total} 篇 · 最近更新 {latest}")
+    lines.append("")
+    lines.append("## 这个仓库做什么")
+    lines.append("")
+    lines.append(
+        "- **同步**：每天检索最近 7 天具身智能领域的新突破，一手来源优先（arXiv / 官方技术报告 / 开源仓库）。"
+    )
+    lines.append(
+        "- **核实**：每篇论文打开 arXiv 原文逐字核对标题、机构、日期与关键数字，拒绝编造。"
+    )
+    lines.append(
+        "- **总结**：按主线组织成篇，含文献卡片、横向对照、深度解读、工程启示、诚实边界、完整文献清单。"
+    )
+    lines.append("- **去重**：维护已收录清单，同论文/同主题不重复。")
+    lines.append("")
+    lines.append("## 目录")
+    lines.append("")
+    lines.append("| 路径 | 内容 |")
+    lines.append("| --- | --- |")
+    lines.append("| [`notes/`](notes/) | 每日深度总结（按日期） |")
+    lines.append("| [`PLAYBOOK.md`](PLAYBOOK.md) | 运行手册：选题/核实/模板/去重/质检/账本 |")
+    lines.append("| [`sync_to_github.py`](sync_to_github.py) | 校验 + 重建索引 + 入库脚本 |")
+    lines.append("")
+    lines.append("## 自动化")
+    lines.append("")
+    lines.append(
+        "WorkBuddy automation 每天 12:00（北京时间）触发：读手册 → 选题去重 → 读一手文献 → 写总结 → 记账 → 入库 → 回读核验。"
+    )
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("_本仓库内容仅供学习研究参考，引用请标注原始论文与链接。_")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def build_index_html(notes):
+    rows = []
+    for n in notes:
+        title = n["title"].replace("<", "&lt;").replace(">", "&gt;")
+        domain = DOMAIN_NAMES.get(n["domain"], n["domain"])
+        rows.append(
+            f'<article class="note"><div class="meta">{n["date"]} · {domain}</div>'
+            f'<h2><a href="notes/{n["name"]}">{title}</a></h2>'
+            f'<div class="words">约 {n["words"]} 字</div></article>'
+        )
+    body = "\n".join(rows) if rows else "<p>暂无笔记</p>"
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>具身智能前沿雷达</title>
+<style>
+:root{{--bg:#0e1117;--fg:#e6edf3;--muted:#8b949e;--card:#161b22;--accent:#58a6ff;--border:#30363d}}
+@media(prefers-color-scheme:light){{:root{{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--accent:#0969da;--border:#d0d7de}}}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}}
+.wrap{{max-width:820px;margin:0 auto;padding:48px 20px}}h1{{font-size:30px;margin:0 0 8px}}
+.sub{{color:var(--muted);margin-bottom:40px}}.note{{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:20px 22px;margin-bottom:16px}}
+.note .meta{{color:var(--accent);font-size:13px;font-weight:600}}.note h2{{font-size:19px;margin:8px 0 4px}}
+.note h2 a{{color:var(--fg);text-decoration:none}}.note h2 a:hover{{color:var(--accent)}}
+.note .words{{color:var(--muted);font-size:13px}}footer{{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--border);padding-top:16px}}
+</style></head><body><div class="wrap">
+<h1>具身智能前沿雷达</h1>
+<p class="sub">每天同步具身智能新突破 · 扎实文献支撑 · 详细中文总结 · 每日 12:00 自动更新</p>
+{body}
+<footer>共 {len(notes)} 篇 · 内容仅供学习研究参考，引用请标注原始论文与链接。</footer>
+</div></body></html>
+"""
+
+
+def git(*args, check=True):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        print(f"[git] 命令失败: git {' '.join(args)}")
+        print(r.stdout.strip())
+        print(r.stderr.strip())
+        sys.exit(1)
+    return r
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="只校验")
+    ap.add_argument("--push", action="store_true", help="校验+重建索引+推送")
+    args = ap.parse_args()
+    if not args.check and not args.push:
+        ap.print_help()
+        sys.exit(0)
+
+    NOTES.mkdir(exist_ok=True)
+    notes, errors = load_notes()
+    if errors:
+        print("== 校验未通过 ==")
+        for e in errors:
+            print("  ✗", e)
+        sys.exit(1)
+    print(f"== 校验通过：{len(notes)} 篇笔记，全部字段与日期一致 ==")
+
+    readme = build_readme(notes)
+    (ROOT / "README.md").write_text(readme, encoding="utf-8")
+    (ROOT / "docs").mkdir(exist_ok=True)
+    (ROOT / "docs" / "index.html").write_text(build_index_html(notes), encoding="utf-8")
+    print("== 已重建 README.md 与 docs/index.html ==")
+
+    if args.push:
+        git("add", "-A")
+        status = git("status", "--porcelain")
+        if not status.stdout.strip():
+            print("== 无改动，跳过提交 ==")
+            return
+        msg = f"daily: sync {notes[0]['date']} - {notes[0]['slug']}"
+        git("commit", "-m", msg)
+        r = git("push", "origin", BRANCH, check=False)
+        if r.returncode != 0:
+            print("== git push 失败，改用 gh api 兜底 ==")
+            print(r.stderr.strip())
+            print("提示：对每个变更文件执行")
+            print('  gh api -X PUT repos/%s/contents/<path> -f message="%s" -f content="$(base64 -w0 <path>)" -f branch=%s' % (REPO, msg, BRANCH))
+            sys.exit(2)
+        print("== 已推送到 %s/%s ==" % (REPO, BRANCH))
+
+
+if __name__ == "__main__":
+    main()
