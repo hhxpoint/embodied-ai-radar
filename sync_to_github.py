@@ -128,7 +128,8 @@ def build_readme(notes):
     if chart_files:
         lines.append("## 数据速览")
         lines.append("")
-        # 前两张并排，其余单列
+        # 前两张并排，第3/4张并排，其余（如指标背离图）居中单列突出展示
+        # 2026-12-18：首页纳入第5张「指标背离图」，它是当日最有信息量的图表
         if len(chart_files) >= 2:
             lines.append('<table><tr>')
             for cf in chart_files[:2]:
@@ -144,6 +145,10 @@ def build_readme(notes):
                         f'<td width="50%"><img src="assets/charts/{cf.name}" alt="{cf.stem}"></td>'
                     )
                 lines.append('</tr></table>')
+            for cf in chart_files[4:]:
+                lines.append(
+                    f'<p align="center"><img src="assets/charts/{cf.name}" alt="{cf.stem}" width="78%"></p>'
+                )
         else:
             for cf in chart_files:
                 lines.append(f"![{cf.stem}](assets/charts/{cf.name})")
@@ -221,6 +226,22 @@ def build_readme(notes):
 
 
 def build_index_html(notes):
+    # 2026-12-18：Pages 首页加入数据速览图表区，与 README 保持一致
+    charts_dir = ROOT / "assets" / "charts"
+    chart_files = sorted(charts_dir.glob("*.png")) if charts_dir.exists() else []
+    chart_html = ""
+    if chart_files:
+        cards = "\n".join(
+            f'<figure><img src="../assets/charts/{cf.name}" alt="{cf.stem}">'
+            f'<figcaption>{cf.stem}</figcaption></figure>'
+            for cf in chart_files[:5]
+        )
+        chart_html = (
+            '<section class="charts"><h2>数据速览</h2>'
+            f'<div class="grid">{cards}</div>'
+            '<p class="sub">图表由 make_charts.py 生成，数据源 charts/data.json，每个数字可溯源至当日笔记。</p>'
+            '</section>'
+        )
     rows = []
     for n in notes:
         title = n["title"].replace("<", "&lt;").replace(">", "&gt;")
@@ -244,9 +265,16 @@ def build_index_html(notes):
 .note .meta{{color:var(--accent);font-size:13px;font-weight:600}}.note h2{{font-size:19px;margin:8px 0 4px}}
 .note h2 a{{color:var(--fg);text-decoration:none}}.note h2 a:hover{{color:var(--accent)}}
 .note .words{{color:var(--muted);font-size:13px}}footer{{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--border);padding-top:16px}}
+.charts{{margin:32px 0 40px}}.charts h2{{font-size:20px;margin:0 0 16px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}}
+.grid figure{{margin:0;border:1px solid var(--border);background:var(--card);border-radius:10px;padding:12px;text-align:center}}
+.grid figure img{{max-width:100%;height:auto;border-radius:6px}}
+.grid figcaption{{color:var(--muted);font-size:12px;margin-top:8px;word-break:break-all}}
 </style></head><body><div class="wrap">
 <h1>具身智能前沿雷达</h1>
-<p class="sub">每天同步具身智能新突破 · 扎实文献支撑 · 详细中文总结 · 每日 12:00 自动更新</p>
+<p class="sub">每天同步具身智能新突破 · 扎实文献支撑 · 深度思考 · 图文并茂 · 每日 12:00 自动更新</p>
+{chart_html}
+<h2>全部笔记</h2>
 {body}
 <footer>共 {len(notes)} 篇 · 内容仅供学习研究参考，引用请标注原始论文与链接。</footer>
 </div></body></html>
