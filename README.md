@@ -14,22 +14,24 @@
 <td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="03_paradigm_timeline"></td>
 <td width="50%"><img src="assets/charts/04_capability_radar.png" alt="04_capability_radar"></td>
 </tr></table>
+<p align="center"><img src="assets/charts/05_metric_mismatch.png" alt="05_metric_mismatch" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md)
+### [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md)
 
-`2026-12-17` · Agentic Robotics 与 Harness · 约 10432 字
+`2026-12-18` · 视觉-语言-动作模型 (VLA) · 约 10247 字
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
-| 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10432 |
+| 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
+| 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 1 篇 · 最近更新 2026-12-17
+共 2 篇 · 最近更新 2026-12-18
 
 ## 这个仓库做什么
 
