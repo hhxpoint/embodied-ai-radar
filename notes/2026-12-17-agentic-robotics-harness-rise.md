@@ -121,9 +121,9 @@ verified: true
 
 一眼能看出的规律：**越靠右（强调泛化与实时），越倾向「不改大权重 + 加显式结构」；真正从头训练的，反而是 CogACT2 这类刻意做小的模型。** 结构与权重，正在成为两条互补而非竞争的技术路线。
 
-![自绘图表：具身智能范式演进时间线，从端到端 VLA 到 Agentic Robotics 与 Harness 工程。 illustrates 本期六篇工作所处的历史位置——它们集中在 2026 年「分层智能体」这一段，而非更早的端到端控制阶段。](../../assets/charts/03_paradigm_timeline.png)
+![自绘图表：具身智能范式演进时间线，从端到端 VLA 到 Agentic Robotics 与 Harness 工程。 illustrates 本期六篇工作所处的历史位置——它们集中在 2026 年「分层智能体」这一段，而非更早的端到端控制阶段。](assets/charts/03_paradigm_timeline.png)
 
-![自绘图表：本期论文关键成功率的方法 vs 基线对照。注意各工作基准口径不同，此图只呈现「增益幅度」的结构性对比，不能直接横向比较绝对分数；基线为按论文所述增益反推的示意值。](../../assets/charts/02_success_compare.png)
+![自绘图表：本期论文关键成功率的方法 vs 基线对照。注意各工作基准口径不同，此图只呈现「增益幅度」的结构性对比，不能直接横向比较绝对分数；基线为按论文所述增益反推的示意值。](assets/charts/02_success_compare.png)
 
 ## 深度解读
 
@@ -151,7 +151,7 @@ verified: true
 4. **空间感知是前沿模型做具身的核心资产**。Embo-Harness 的消融提示：与其教模型关节角度，不如给它更好的观测（腕部相机）和更准的空间目标接口。
 5. **小模型仍有空间**。CogACT2 用 2.4B + ImageAct 把静态图像变成训练教材，说明「堆参数」不是唯一解，数据构造方式本身就是研究选题。
 
-![自绘图表：PyRUA-Coder、X-Harness、OpenSauce 在跨本体泛化、实时性、数据效率、可解释性、低成本适配五个维度的能力对照（评分为基于论文所述特性的定性归纳，非绝对 benchmark）。可见 OpenSauce 在可解释性与低成本适配上突出，X-Harness 强在实时性，PyRUA 强在数据效率。](../../assets/charts/04_capability_radar.png)
+![自绘图表：PyRUA-Coder、X-Harness、OpenSauce 在跨本体泛化、实时性、数据效率、可解释性、低成本适配五个维度的能力对照（评分为基于论文所述特性的定性归纳，非绝对 benchmark）。可见 OpenSauce 在可解释性与低成本适配上突出，X-Harness 强在实时性，PyRUA 强在数据效率。](assets/charts/04_capability_radar.png)
 
 ## 边界与未解问题
 
