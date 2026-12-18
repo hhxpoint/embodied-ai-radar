@@ -178,6 +178,8 @@ python make_charts.py
 - 图表数字**只能来自 `charts/data.json`**，且每个数字必须能在当天笔记的文献卡片里找到出处；`_src` 字段写明来源与口径。
 - 严禁为了让图好看而编造或凑数。绝对值为示意时（如基线反推），必须在图题和笔记里注明「增益真实，绝对值为示意」。
 - 新增图表类型时同步修改 make_charts.py，并把用法写进本手册——这就是进化。
+- **画法原则（2026-12-18 沉淀）**：当要对照的指标量纲不同（如百分比成功率 vs 0-1 的 SSIM/FVD），不要画在同一绝对值坐标轴上（小数值指标会被压成一条线）；改用「相对基线变化百分比」作条长，并用语义色标注改善/背离/不变，绝对值写在数据标签里。`metric_mismatch` 图表类型即为此设计。
+- **按日归档（2026-12-18 沉淀）**：每天生成图表后跑 `python make_charts.py --archive <slug>`，把当天图表快照复制进 `notes/<slug>/assets/charts/`；笔记一律引用自己目录下的 `assets/charts/*.png`，不要用 `../../assets/charts/`，避免日后覆盖 data.json 造成历史图表漂移。注意 make_charts.py 须用 Python310 解释器（见经验账本）。
 
 ### 配图要求
 - 主页 README 顶部放 2-4 张最有信息量的图表（见第七节）。
@@ -245,6 +247,7 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 日期 | slug | 主题 | 主领域 | 核心论文 | 一句话 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-17 | agentic-robotics-harness-rise | Code as Action 与 Harness 工程崛起 | D03 | arXiv:2612.17172, 2611.34778, 2612.17072, 2611.31201, 2611.37948, 2612.06431 | 具身智能从端到端控制转向"VLM 大脑 + Harness 外骨骼 + VLA 小脑"的分层架构 |
+| 2026-12-18 | action-representation-lever | 动作表征是被低估的杠杆 | D01 | arXiv:2612.22208, 2612.18079, 2612.18449, 2612.17870 | 同一周四篇论文从条件/监督/目标/指标四层证明：决定 VLA 泛化上限的是动作表征而非参数量，且代理指标与真实能力系统性背离 |
 
 ---
 
@@ -257,6 +260,9 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 2026-12-17 | gh api 上传大图片时不能把 base64 当 `-f content=` 命令行参数（Windows 命令行长度限制会报 WinError 206），必须用 `gh api ... -X PUT --input -` 从 stdin 传 JSON；gh_push.py 已用此方式。 |
 | 2026-12-17 | 论文原图首选 arXiv HTML 原生 PNG（`https://arxiv.org/html/<id>v1` 内 `<figure>` 的 src），比 PDF 裁图清晰；几乎每篇 2026 新论文都有 HTML 版，图注与图片能在同一 `<figure>` 块内配对提取。 |
 | 2026-12-17 | 抓图必须并发（ThreadPoolExecutor），串行抓 6 篇要 3 分钟会超时；并发后约 40 秒。版本探测只试 v1/v2 即可。 |
+| 2026-12-18 | 默认 WorkBuddy python（3.13）无 matplotlib，make_charts.py 必须用 `C:/Users/卒星轩/AppData/Local/Programs/Python/Python310/python.exe` 运行（已装 matplotlib 3.10.8）；自动化里跑图表脚本前先确认解释器。 |
+| 2026-12-18 | `fetch_paper_figs.py` 产出的 figs_manifest.json 里 `figN` 是抓取序号，正文图注的「Figure N」才是 arXiv 原文编号，两者常不一致（本期 GLA 的 fig1.png 实为原文 Figure 2）；写图注必须以 caption_en 内的 Figure 编号为准，且开图肉眼核对内容。 |
+| 2026-12-18 | charts/data.json 是全局单份，直接覆盖会让历史笔记引用的 `assets/charts/*.png` 内容漂移；已给 make_charts.py 加 `--archive <slug>` 把当日图表快照复制进 `notes/<slug>/assets/charts/`，笔记用自己目录的快照（相对路径 `assets/charts/`），历史笔记须同步改引用为本地快照。 |
 
 ---
 
@@ -281,6 +287,7 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 日期 | 本次进化内容 |
 | --- | --- |
 | 2026-12-17 | 从纯文字总结升级为图文并茂：新增 fetch_paper_figs.py（论文原图抓取）、make_charts.py（4 类分析图表）、charts/data.json（可溯源数据源）；手册加入深度思考四增量、论文原图规范、自绘图表规范、主页常新规范、本进化机制；主页 README/Pages 改为富图表版本。 |
+| 2026-12-18 | 三处进化：①make_charts.py 新增第 5 类「指标背离图」（相对变化%+语义色，消除量纲不可比），雷达图 palette 扩到 6 色以支持 >3 工作；②新增 `--archive <slug>` 图表按日归档机制，解决全局 data.json 覆盖导致历史笔记图表漂移的问题，并把昨日笔记引用改成本地快照；③自绘图表规范补充「量纲不同的指标用相对变化而非绝对值对照」的画法原则。三个进化问题：图源无新增但发现 manifest 图注编号陷阱；图表画法改进为指标背离图；主页将随 --push 自动纳入第 5 张图并更新索引。 |
 
 ---
 
