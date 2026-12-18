@@ -7,9 +7,15 @@
 结构化文件 charts/data.json，禁止手写编造数字——每天自动化更新数据时同步改这里。
 
 用法:
-    python make_charts.py            # 生成全部图表到 assets/charts/
+    python make_charts.py                                  # 生成全部图表到 assets/charts/
+    python make_charts.py --archive 2026-12-18-slug        # 生成后复制到 notes/<slug>/assets/charts/ 永久归档
+
+归档机制：assets/charts/ 始终反映「最新一期」，而每篇笔记用自己目录下的快照，
+避免覆盖 data.json 后历史笔记的图表内容漂移（2026-12-18 进化）。
 """
+import argparse
 import json
+import shutil
 from pathlib import Path
 
 import matplotlib
@@ -126,7 +132,8 @@ def chart_radar(d):
     angles = np.linspace(0, 2 * np.pi, n, endpoint=False).tolist()
     angles += angles[:1]
     fig, ax = plt.subplots(figsize=(7.2, 6.4), subplot_kw=dict(polar=True))
-    palette = [BLUE, ORANGE, TEAL]
+    # 支持 >3 个系列：Palette 扩为 6 色（2026-12-18 进化，本期 4 篇工作）
+    palette = [BLUE, ORANGE, TEAL, PURPLE, PINK, GREY]
     for idx, series in enumerate(items["series"]):
         vals = series["values"] + series["values"][:1]
         ax.plot(angles, vals, linewidth=2, color=palette[idx % len(palette)], label=series["name"])
@@ -137,11 +144,68 @@ def chart_radar(d):
     ax.set_yticks([1, 2, 3, 4, 5])
     ax.set_yticklabels(["1", "2", "3", "4", "5"], fontsize=8, color=GREY)
     ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.1), frameon=False, fontsize=9)
-    ax.set_title("本期代表工作 · 多维能力对照", color=INK, fontsize=14, fontweight="bold", pad=22)
+    ax.set_title("本期代表工作 · 多维能力对照（评分为定性归纳，非原始 benchmark）", color=INK, fontsize=13, fontweight="bold", pad=22)
     save(fig, "04_capability_radar.png")
 
 
+def chart_metric_mismatch(d):
+    """指标背离图：同一方法在不同指标上的反向变化（2026-12-18 新增）。
+
+    左panel: RAS-WAM 控制↑而整帧视频保真度↓；右panel: GiL 静态抓取相同而重定向能力分化。
+    每个指标按「好方向」上色：达成预期=蓝，背离=橙。
+    """
+    if "metric_mismatch" not in d:
+        return
+    mm = d["metric_mismatch"]
+    panels = [mm["ras_wam"]] if "ras_wam" in mm else []
+    panels += [mm["gil"]] if "gil" in mm else []
+    fig, axes = plt.subplots(1, len(panels), figsize=(13, 5.2))
+    if len(panels) == 1:
+        axes = [axes]
+    for ax, panel in zip(axes, panels):
+        items = panel["items"]
+        labels, deltas, colors, texts = [], [], [], []
+        for it in items:
+            b, a = it["before"], it["after"]
+            rel = (a - b) / b * 100 if b else 0.0
+            up = a > b
+            expected_up = it["good_direction"] == "up"
+            if abs(a - b) < 1e-9:
+                color = GREY  # 无变化
+            elif up == expected_up:
+                color = BLUE  # 朝好方向
+            else:
+                color = ORANGE  # 背离
+            deltas.append(rel)
+            colors.append(color)
+            texts.append(f"{b:g} → {a:g}  ({rel:+.1f}%)")
+            labels.append(it["label"])
+        y = list(range(len(items)))
+        bars = ax.barh(y, deltas, height=0.5, color=colors)
+        for i, (rel, txt) in enumerate(zip(deltas, texts)):
+            xpos = rel + (1.5 if rel >= 0 else -1.5)
+            ha = "left" if rel >= 0 else "right"
+            ax.text(xpos, i, txt, va="center", ha=ha, color=INK, fontsize=9, fontweight="bold")
+        ax.axvline(0, color=INK, linewidth=1, alpha=0.6)
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels, fontsize=9)
+        ax.invert_yaxis()
+        lo, hi = min(deltas + [0]), max(deltas + [0])
+        ax.set_xlim(lo - 20, hi + 30)
+        ax.set_title(panel["title"], color=INK, fontsize=12, fontweight="bold", loc="left", pad=10)
+        ax.set_xlabel("相对基线变化 (%)  ·  蓝=改善 橙=背离 灰=不变", color=INK, fontsize=9)
+        style(ax)
+        ax.grid(axis="y", visible=False)
+        ax.grid(axis="x", color=GRID, linewidth=0.8, alpha=0.7)
+    fig.suptitle("指标错配：优化一个指标，不等于改善了真正关心的能力", color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    save(fig, "05_metric_mismatch.png")
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
+    args = ap.parse_args()
     if not DATA.exists():
         print("缺少 charts/data.json，跳过图表生成")
         return
@@ -152,9 +216,17 @@ def main():
         ("success_compare", chart_success_compare),
         ("timeline", chart_timeline),
         ("radar", chart_radar),
+        ("metric_mismatch", chart_metric_mismatch),
     ]:
         if key in d:
             fn(d)
+    if args.archive:
+        dest = ROOT / "notes" / args.archive / "assets" / "charts"
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in sorted(CHART_DIR.iterdir()):
+            if f.suffix in {".png", ".svg"}:
+                shutil.copy2(f, dest / f.name)
+        print(f"  ✓ 已归档 {len(list(dest.iterdir()))} 个图表到 {dest.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
