@@ -269,6 +269,7 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 2026-12-19 | make_charts.py 原先只追加不清理：昨日图表类型（05_metric_mismatch）会残留在全局 assets/charts 并被主页自动嵌入。已给 main() 与 --archive 都加"生成/归档前清空旧图"逻辑，保证全局主页只反映最新一期、今日归档无历史残留。教训：sync_to_github.py 的主页是 glob assets/charts/*.png 自动发现，任何残留图都会污染当天主页。 |
 | 2026-12-19 | 图注编号陷阱再次验证且更隐蔽：WAIM 的 `fig1.png` 实为原文 Figure 2（pipeline.png），`fig2.png` 才是 Figure 3；抓取序号与原文编号系统性错位。写图注必须以 caption_en 内 "Figure N" 为准并开图肉眼核对，已连续两天命中，可视为稳定规律。 |
 | 2026-12-19 | arXiv abs 页 Comments 字段常藏项目主页 URL（Pelican-Sim 2.0 的 HTML 正文没有，但 abs 页 Comments 给出 zoushilong1024.github.io）；核实项目主页时先读 abs 页 Comments，再读 HTML 正文，两处都要看。 |
+| 2026-12-19 | gh_push.py 逐文件 PUT 只增改、不删远端孤儿文件：本地清理掉的旧图表（05_metric_mismatch）仍留在远端 assets/charts/。它不被主页引用故不影响呈现，但要保持仓库整洁需手动 `gh api -X DELETE repos/.../contents/<path> -f sha=<sha> -f message=...`。回读核验时除了看"该有的在不在"，也要留意"不该有的还在不在"。 |
 
 ---
 
