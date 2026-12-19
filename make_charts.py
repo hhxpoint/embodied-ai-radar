@@ -148,6 +148,46 @@ def chart_radar(d):
     save(fig, "04_capability_radar.png")
 
 
+def chart_interface_ladder(d):
+    """接口层消融阶梯图（2026-12-19 新增）。
+
+    展示同一个预训练先验下，只改变『先验如何接到动作』的接口设计，
+    成功率出现的数量级差异。每个 group 是一条从左到右递增的消融链，
+    最后一步（本文方法）用蓝色高亮，其余用灰色。绝对值来自 data.json 的 _src。
+    """
+    if "interface_ladder" not in d:
+        return
+    cfg = d["interface_ladder"]
+    groups = cfg["groups"]
+    fig, axes = plt.subplots(1, len(groups), figsize=(13.5, 5.4))
+    if len(groups) == 1:
+        axes = [axes]
+    for ax, g in zip(axes, groups):
+        steps = g["steps"]
+        labels = [s["label"] for s in steps]
+        vals = [s["value"] for s in steps]
+        colors = [GREY] * (len(vals) - 1) + [BLUE]
+        x = list(range(len(vals)))
+        bars = ax.bar(x, vals, 0.58, color=colors)
+        for i, (b, v) in enumerate(zip(bars, vals)):
+            ax.text(b.get_x() + b.get_width() / 2, v + 1.5, f"{v:.2f}", ha="center",
+                    color=INK, fontsize=11, fontweight="bold")
+        # 标注最后一步相对第一步的增益
+        gain = vals[-1] - vals[0]
+        ax.annotate(f"Δ +{gain:.2f}pp", xy=(x[-1], vals[-1]), xytext=(x[0], vals[-1] * 0.55),
+                    arrowprops=dict(arrowstyle="->", color=ORANGE, lw=2),
+                    color=ORANGE, fontsize=13, fontweight="bold", ha="center")
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=9)
+        ax.set_ylabel("成功率 (%)", color=INK)
+        ax.set_ylim(0, max(vals) * 1.2)
+        ax.set_title(g["title"], color=INK, fontsize=11.5, fontweight="bold", loc="left", pad=10)
+        style(ax)
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.90))
+    save(fig, "06_interface_ladder.png")
+
+
 def chart_metric_mismatch(d):
     """指标背离图：同一方法在不同指标上的反向变化（2026-12-18 新增）。
 
@@ -210,12 +250,20 @@ def main():
         print("缺少 charts/data.json，跳过图表生成")
         return
     d = json.loads(DATA.read_text(encoding="utf-8"))
+    # 生成前清空旧图（2026-12-19 进化）：assets/charts 只反映最新一期，
+    # 历史笔记已各自归档到 notes/<slug>/assets/charts/，删除全局旧图不影响历史。
+    # 否则昨日图表类型（如 05_metric_mismatch）会残留在今日主页。
+    CHART_DIR.mkdir(parents=True, exist_ok=True)
+    for old in CHART_DIR.iterdir():
+        if old.suffix in {".png", ".svg"}:
+            old.unlink()
     print("生成图表:")
     for key, fn in [
         ("domain_distribution", chart_domain_distribution),
         ("success_compare", chart_success_compare),
         ("timeline", chart_timeline),
         ("radar", chart_radar),
+        ("interface_ladder", chart_interface_ladder),
         ("metric_mismatch", chart_metric_mismatch),
     ]:
         if key in d:
@@ -223,6 +271,10 @@ def main():
     if args.archive:
         dest = ROOT / "notes" / args.archive / "assets" / "charts"
         dest.mkdir(parents=True, exist_ok=True)
+        # 归档前清空目标目录旧图，避免重复运行时残留失效图表（2026-12-19）
+        for stale in dest.iterdir():
+            if stale.suffix in {".png", ".svg"}:
+                stale.unlink()
         for f in sorted(CHART_DIR.iterdir()):
             if f.suffix in {".png", ".svg"}:
                 shutil.copy2(f, dest / f.name)
