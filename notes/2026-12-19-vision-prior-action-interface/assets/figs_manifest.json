@@ -1,0 +1,74 @@
+[
+  {
+    "arxiv": "2612.26898",
+    "html_version": "2612.26898v1",
+    "figures": [
+      {
+        "file": "2612.26898__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.26898v1/pipeline.png",
+        "caption_en": "Figure 2: Overview of WAIM. A shared video branch jointly predicts future RGB observation sequences and action-image sequences representing end-effector trajectories and gripper states. Each embodiment has its own action decoder that reads shared visual features together with language and proprioceptive conditions to predict embodiment-specific numerical actions.",
+        "bytes": 406455
+      },
+      {
+        "file": "2612.26898__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.26898v1/data.png",
+        "caption_en": "Figure 3: Cross-embodiment training data mixture for WAIM. The inner ring shows the relative sizes of the original data sources, while the outer ring shows the actual sampling proportions used during training after data balancing.",
+        "bytes": 377747
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.24998",
+    "html_version": "2612.24998v1",
+    "figures": [
+      {
+        "file": "2612.24998__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.24998v1/figure1_v7.png",
+        "caption_en": "Figure 1: A glance of Sage-DexMan. (a) Existing world action models (WAMs) learn the video–action link implicitly. For dexterous hands, actions affect pixels only through finger articulation and hand–object contact, both only partly visible, so the model predicts plausible futures with wrong actions, a failure fatal to dexterous manipulation. (b) Sage-DexMan grounds them in 3D point flow and hand topology chained by physical laws, so every action answers for the motion it creates.",
+        "bytes": 781287
+      },
+      {
+        "file": "2612.24998__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.24998v1/figure2_1206_cropped.png",
+        "caption_en": "Figure 2: Overview of Sage-DexMan. (1) Interaction–Articulation Modality Incorporation adds 3D point flow and hand topology to video and actions, and tokenizes each modality with a dedicated encoder. (2) Visual-Aligned Geometric Encoding places geometric tokens in the video’s spatiotemporal coordinate system and uses Joint Attention for cross-modal interaction. (3) Physical Chain Consistency Learning constrains joint denoising with photometric, local-motion, and kinematic objectives along the physical grounding chain. At inference, Sage-DexMan jointly generates all four modalities and executes only the action chunk.",
+        "bytes": 286474
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.24082",
+    "html_version": "2612.24082v1",
+    "figures": [
+      {
+        "file": "2612.24082__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.24082v1/figure1.png",
+        "caption_en": "Figure 1: Visual representations carry manipulation. The loop emphasizes the computational path studied in this paper: visual representations connect fine-grained grounding to robot actions, while language specifies the task objective and selects the relevant evidence.",
+        "bytes": 444592
+      },
+      {
+        "file": "2612.24082__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.24082v1/vis_simu.png",
+        "caption_en": "Figure 3: Fine-grained visual grounding separates the successful and failed RoboTwin rollouts. In click alarmclock, π0.5\\pi_{0.5} misses the click target while our policy localizes it precisely. In hanging mug, π0.5\\pi_{0.5} does not rotate the mug handle into alignment with the hanging rod while our policy does. In lift pot, π0.5\\pi_{0.5} misses the two handles while our policy places both grippers on the correct grasp regions.",
+        "bytes": 440016
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.28983",
+    "html_version": "2612.28983v1",
+    "figures": [
+      {
+        "file": "2612.28983__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.28983v1/teaser3.png",
+        "caption_en": "Figure 1: Overview of Pelican-Sim 2.0. The left panel traces training from visual dynamics to individual and joint control of movement and manipulation. The right panels show the simulator’s capabilities and the Tri-stream DiT. Across WorldOracle, HTEWorld, WorldSimProbe, and TriWorldBench, Pelican-Sim 2.0 outperforms state-of-the-art baselines on all eight metrics in the radar chart.",
+        "bytes": 1407496
+      },
+      {
+        "file": "2612.28983__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.28983v1/framework.png",
+        "caption_en": "Figure 2: Pelican-Sim 2.0 framework. (a) Training sources provide RGB video (VV) alone or paired with waypoint video (WW), manipulation video (MM), or both. (b) Agentic keyframe memory retrieves up to four past keyframes per clip and supplies their features to the RGB expert through gated attention. (c) The Tri-stream DiT couples three specialized experts through task-masked joint self-attention. The two action experts exchange information through the RGB stream. (d) Task-specific masks govern token visibility for image-conditioned video prediction, action-conditioned simulation, joint observation–action prediction, and video-to-action transfer.",
+        "bytes": 630481
+      }
+    ]
+  }
+]
