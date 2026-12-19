@@ -1,61 +1,196 @@
 {
-  "_note": "所有数字来自 notes/ 中已核实论文，每个数值的 _src 写明来源与口径。更新图表时必须同步更新来源笔记，禁止编造。雷达图与时间线的定性归纳已在图题/图注注明。",
-
+  "_note": "所有数字来自 notes/ 中已核实论文，每个数值的 _src 写明来源与口径。本期为 2026-12-19 视觉先验接口层主题（WAIM/Sage-DexMan/Vision-First/Pelican-Sim 2.0）。本期为 2026-12-19 视觉先验接口层主题（WAIM/Sage-DexMan/Vision-First/Pelican-Sim 2.0），新增第 6 类接口层消融阶梯图；雷达图与时间线的定性归纳已在图题/图注注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
-    {"name": "Agentic Robotics 与 Harness (D03)", "count": 1, "_src": "2026-12-17 笔记主领域（历史快照已归档）"},
-    {"name": "视觉-语言-动作模型 VLA (D01)", "count": 1, "_src": "今日 2026-12-18 笔记主领域 D01：本期四篇均以 VLA/WAM 策略表征为核心"},
-    {"name": "技能共享与开源生态 (D10)", "count": 1, "_src": "2026-12-17 笔记 tag"},
-    {"name": "具身推理与空间智能 (D07)", "count": 1, "_src": "2026-12-17 笔记 tag"},
-    {"name": "人形机器人全身控制 (D04)", "count": 1, "_src": "2026-12-17 笔记 tag"},
-    {"name": "世界模型与世界动作模型 WAM (D02)", "count": 1, "_src": "今日笔记 tag：arXiv:2612.18449 RAS-WAM"},
-    {"name": "跨本体泛化与迁移 (D06)", "count": 1, "_src": "今日笔记 tag：arXiv:2612.22208 KA-VLA"},
-    {"name": "数据集、Benchmark 与评测 (D08)", "count": 1, "_src": "今日笔记 tag：arXiv:2612.17870 GiL-Bench"}
+    {
+      "name": "Agentic Robotics 与 Harness (D03)",
+      "count": 1,
+      "_src": "2026-12-17 笔记主领域（历史快照已归档）"
+    },
+    {
+      "name": "视觉-语言-动作模型 VLA (D01)",
+      "count": 1,
+      "_src": "2026-12-18 笔记主领域（历史快照已归档）"
+    },
+    {
+      "name": "世界模型与世界动作模型 WAM (D02)",
+      "count": 1,
+      "_src": "今日 2026-12-19 笔记主领域 D02：四篇均以视频/视觉先验到动作的接口为核心"
+    },
+    {
+      "name": "跨本体泛化与迁移 (D06)",
+      "count": 1,
+      "_src": "今日笔记 tag：arXiv:2612.26898 WAIM 跨本体 7000 小时"
+    },
+    {
+      "name": "机器人操作与灵巧手 (D05)",
+      "count": 1,
+      "_src": "今日笔记 tag：arXiv:2612.24998 Sage-DexMan 灵巧手"
+    },
+    {
+      "name": "具身推理与空间智能 (D07)",
+      "count": 1,
+      "_src": "今日笔记 tag：arXiv:2612.24082 PE-Spatial 空间特征"
+    },
+    {
+      "name": "数据集、Benchmark 与评测 (D08)",
+      "count": 1,
+      "_src": "今日笔记 tag：arXiv:2612.28983 Pelican-Sim 2.0 四个世界模型 benchmark"
+    }
   ],
-
   "success_compare": [
-    {"label": "KA-VLA\nX-RoboTwin held-out", "baseline": 54.3, "method": 64.3, "_src": "arXiv:2612.22208 摘要：held-out target 54.3%→64.3%，同 benchmark 同协议，可比"},
-    {"label": "RAS-WAM\nLIBERO-Plus", "baseline": 50.25, "method": 58.67, "_src": "arXiv:2612.18449 正文 Table 1：50.25%→58.67%，+8.42pp，α_reg=0.75"},
-    {"label": "RAS-WAM\nRoboTwin 5任务", "baseline": 82.2, "method": 86.6, "_src": "arXiv:2612.18449 正文 Table 2：82.20%→86.60%，+4.40pp，5任务均值"},
-    {"label": "GLA\nLIBERO-Plus OOD", "baseline": 88.5, "method": 92.9, "_src": "arXiv:2612.18079 正文 A.2：GLA 92.9%，领先最强基线 MolmoAct2 4.4pp；基线 88.5% 为按增益反推的示意值"}
+    {
+      "label": "WAIM\nLIBERO-Plus OOD",
+      "baseline": 74.1,
+      "method": 86.86,
+      "_src": "arXiv:2612.26898 正文：1k→7k 小时同一方法 LIBERO-Plus 74.10%→86.86%，同 benchmark 同协议，可比"
+    },
+    {
+      "label": "WAIM\n跨本体 held-out 任务",
+      "baseline": 26.2,
+      "method": 60.8,
+      "_src": "arXiv:2612.26898 正文 Table 4：baseline→WAIM 零样本迁移 26.2%→60.8%，同 5 个 held-out 任务，可比"
+    },
+    {
+      "label": "Sage-DexMan\n仿真 22 任务",
+      "baseline": 47.6,
+      "method": 53.2,
+      "_src": "arXiv:2612.24998 正文 Table 1：最强基线 Cosmos 3 47.6%→Sage-DexMan 53.2%，+5.6pp，可比"
+    },
+    {
+      "label": "Sage-DexMan\n真机 6 任务",
+      "baseline": 45.8,
+      "method": 62.5,
+      "_src": "arXiv:2612.24998 正文 Table 2：Cosmos 3 45.8%→Sage-DexMan 62.5%，+16.7pp，可比"
+    }
   ],
-
   "timeline": [
-    {"year": 2022.0, "y": 0.35, "label": "端到端 VLA", "_src": "领域背景，非本期论文数字；定性归纳"},
-    {"year": 2024.0, "y": -0.35, "label": "通用 VLA + 动作块", "_src": "领域背景，非本期论文数字；定性归纳"},
-    {"year": 2025.0, "y": 0.35, "label": "世界动作模型 WAM", "_src": "领域背景，非本期论文数字；定性归纳"},
-    {"year": 2026.25, "y": -0.35, "label": "Fast-WAM 零开销推理", "_src": "arXiv:2612.18449 引言引用 Fast-WAM (2026-03-17)"},
-    {"year": 2026.95, "y": 0.35, "label": "表征与评价反思（本期）", "_src": "本期四篇论文提交日期 2026-12-11/14；定性归纳"}
+    {
+      "year": 2021.0,
+      "y": 0.35,
+      "label": "端到端 VLA",
+      "_src": "领域背景，非本期论文数字；定性归纳"
+    },
+    {
+      "year": 2024.0,
+      "y": -0.35,
+      "label": "通用 VLA + 动作块",
+      "_src": "领域背景，非本期论文数字；定性归纳"
+    },
+    {
+      "year": 2025.0,
+      "y": 0.35,
+      "label": "世界动作模型 WAM",
+      "_src": "领域背景，非本期论文数字；定性归纳"
+    },
+    {
+      "year": 2026.25,
+      "y": -0.35,
+      "label": "视频先验隐式接动作",
+      "_src": "领域背景；WAM 联合预测视频+动作，对应关系隐式学习"
+    },
+    {
+      "year": 2026.96,
+      "y": 0.35,
+      "label": "接口层显式化（本期）",
+      "_src": "本期四篇提交日期 2026-12-15/16/17；定性归纳"
+    }
   ],
-
   "radar": {
-    "_note": "0-5 为定性归纳示意（跨本体泛化/数据效率/推理效率/交互适应/评测严谨），非论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片。",
-    "dims": ["跨本体泛化", "数据效率", "推理效率", "交互适应", "评测严谨"],
+    "_note": "0-5 为定性归纳示意（数据规模/跨本体/接口显式度/推理效率/评测严谨），非论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片。",
+    "dims": [
+      "数据规模",
+      "跨本体泛化",
+      "接口显式度",
+      "推理效率",
+      "评测严谨"
+    ],
     "series": [
-      {"name": "KA-VLA", "values": [5, 3, 3, 1, 4], "_src": "arXiv:2612.22208：POE 运动学 token 面向未见本体；需 mid-training；静态操作任务；X-RoboTwin 评估"},
-      {"name": "GLA", "values": [4, 5, 3, 2, 5], "_src": "arXiv:2612.18079：14.1k 小时视频无需动作标注；6 个仿真 benchmark + 真机 OMY/AI Worker"},
-      {"name": "RAS-WAM", "values": [2, 4, 5, 2, 5], "_src": "arXiv:2612.18449：推理计算量不变、LQG 理论分析 + 400 clips 视频诊断"},
-      {"name": "GiL", "values": [2, 4, 4, 5, 5], "_src": "arXiv:2612.17870：2608 真机评估单元、3074 演示、24 种四步排列；异步推理"}
+      {
+        "name": "WAIM",
+        "values": [
+          5,
+          5,
+          4,
+          3,
+          5
+        ],
+        "_src": "arXiv:2612.26898：7000h 跨本体、SOTA 四 benchmark、action-image 显式接口、MoE 多解码器"
+      },
+      {
+        "name": "Sage-DexMan",
+        "values": [
+          3,
+          2,
+          5,
+          3,
+          4
+        ],
+        "_src": "arXiv:2612.24998：22 仿真+6 真机任务、物理链最显式（3D flow+topology+FK）、灵巧手"
+      },
+      {
+        "name": "Vision-First",
+        "values": [
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "_src": "arXiv:2612.24082：无大规模具身预训练、DINO-v3+PE-Spatial、LIBERO 96.95%、分层 readout"
+      },
+      {
+        "name": "Pelican-Sim 2.0",
+        "values": [
+          4,
+          4,
+          3,
+          3,
+          5
+        ],
+        "_src": "arXiv:2612.28983：三阶段训练、导航/驾驶/操作统一、四个世界模型 benchmark 8 项 SOTA"
+      }
     ]
   },
-
-  "metric_mismatch": {
-    "_note": "本图揭示『指标错配』：同一方法在不同指标上可能反向变化。所有绝对值来自 arXiv 原文，方向含义见标签。",
-    "ras_wam": {
-      "title": "RAS-WAM：控制更好，整帧视频反而更差",
-      "_src": "arXiv:2612.18449 正文 Table 1 与 Section 4.3，α_reg=0.75 vs Fast-WAM",
-      "items": [
-        {"label": "控制成功率\nLIBERO-Plus (%)", "before": 50.25, "after": 58.67, "good_direction": "up"},
-        {"label": "整帧 SSIM ↑", "before": 0.875, "after": 0.871, "good_direction": "up"},
-        {"label": "整帧 FVD ↓", "before": 31.23, "after": 36.57, "good_direction": "down"}
-      ]
-    },
-    "gil": {
-      "title": "GiL：静态成功率相同，重定向能力分化",
-      "_src": "arXiv:2612.17870 摘要与 Figure 6 图注（158/192 相同；34/60 vs 51/60；差 28.3pp）",
-      "items": [
-        {"label": "静态抓取\nGR00T N1.5 / N1.6 (%)", "before": 82.3, "after": 82.3, "good_direction": "up"},
-        {"label": "中途重定向\nGR00T N1.5 / N1.6 (%)", "before": 56.7, "after": 85.0, "good_direction": "up"}
-      ]
-    }
+  "interface_ladder": {
+    "_note": "2026-12-19 新增图表类型：接口层消融阶梯。同一预训练先验下，只改变『先验如何接到动作』的接口设计，成功率出现数量级差异。所有绝对值来自 arXiv 原文对应表格，_src 已注明。",
+    "title": "接口层消融：同一个先验，换接口差出一个数量级",
+    "groups": [
+      {
+        "title": "WAIM · 动作表示接口（LIBERO-Plus 平均成功率 %）",
+        "_src": "arXiv:2612.26898 正文 Table 6 动作表示消融：末端位姿 60.10%、光流 63.40%、动作图像 74.10%",
+        "steps": [
+          {
+            "label": "末端位姿",
+            "value": 60.1
+          },
+          {
+            "label": "光流",
+            "value": 63.4
+          },
+          {
+            "label": "动作图像（本文）",
+            "value": 74.1
+          }
+        ]
+      },
+      {
+        "title": "Vision-First · 视觉主干初始化（LIBERO 平均成功率 %）",
+        "_src": "arXiv:2612.24082 正文 Table 3：零初始化+LoRA 6.30%、零初始化+全量微调 94.45%、checkpoint 初始化 MoT 96.95%",
+        "steps": [
+          {
+            "label": "零初始化+LoRA",
+            "value": 6.3
+          },
+          {
+            "label": "零初始化+全量微调",
+            "value": 94.45
+          },
+          {
+            "label": "checkpoint 初始化 MoT（本文）",
+            "value": 96.95
+          }
+        ]
+      }
+    ]
   }
 }
