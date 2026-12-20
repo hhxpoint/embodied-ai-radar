@@ -75,6 +75,9 @@ def load_notes():
             )
         body = m.group(2)
         wc = len(re.sub(r"\s", "", body))
+        # 2026-12-20：抽取八段模板的「本期一句话」，让主页直接呈现当天主张
+        om = re.search(r"##\s*一、本期一句话\s*\n+([^\n]+)", body)
+        oneliner = om.group(1).strip() if om else ""
         if wc < 1500:
             errors.append(f"{p.name}: 正文中文字符数 {wc} 偏少（建议 ≥2500 字）")
         notes.append(
@@ -87,6 +90,7 @@ def load_notes():
                 "domain": fm.get("domain", ""),
                 "tags": fm.get("tags", ""),
                 "words": wc,
+                "oneliner": oneliner,
             }
         )
     notes.sort(key=lambda x: x["date"], reverse=True)
@@ -167,6 +171,9 @@ def build_readme(notes):
         lines.append(
             f"`{n['date']}` · {DOMAIN_NAMES.get(n['domain'], n['domain'])} · 约 {n['words']} 字"
         )
+        if n.get("oneliner"):
+            lines.append("")
+            lines.append(f"> {n['oneliner']}")
     else:
         lines.append("（暂无笔记）")
     lines.append("")
@@ -246,10 +253,12 @@ def build_index_html(notes):
     for n in notes:
         title = n["title"].replace("<", "&lt;").replace(">", "&gt;")
         domain = DOMAIN_NAMES.get(n["domain"], n["domain"])
+        oneliner = n.get("oneliner", "").replace("<", "&lt;").replace(">", "&gt;")
+        lead = f'<div class="lead">{oneliner}</div>' if oneliner else ""
         rows.append(
             f'<article class="note"><div class="meta">{n["date"]} · {domain}</div>'
             f'<h2><a href="notes/{n["name"]}">{title}</a></h2>'
-            f'<div class="words">约 {n["words"]} 字</div></article>'
+            f'<div class="words">约 {n["words"]} 字</div>{lead}</article>'
         )
     body = "\n".join(rows) if rows else "<p>暂无笔记</p>"
     return f"""<!DOCTYPE html>
@@ -264,7 +273,7 @@ def build_index_html(notes):
 .sub{{color:var(--muted);margin-bottom:40px}}.note{{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:20px 22px;margin-bottom:16px}}
 .note .meta{{color:var(--accent);font-size:13px;font-weight:600}}.note h2{{font-size:19px;margin:8px 0 4px}}
 .note h2 a{{color:var(--fg);text-decoration:none}}.note h2 a:hover{{color:var(--accent)}}
-.note .words{{color:var(--muted);font-size:13px}}footer{{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--border);padding-top:16px}}
+.note .words{{color:var(--muted);font-size:13px}}.note .lead{{color:var(--fg);font-size:14px;margin-top:8px;opacity:.85}}footer{{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--border);padding-top:16px}}
 .charts{{margin:32px 0 40px}}.charts h2{{font-size:20px;margin:0 0 16px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}}
 .grid figure{{margin:0;border:1px solid var(--border);background:var(--card);border-radius:10px;padding:12px;text-align:center}}
