@@ -188,6 +188,59 @@ def chart_interface_ladder(d):
     save(fig, "06_interface_ladder.png")
 
 
+def chart_wm_insertion_map(d):
+    """世界模型插入位置矩阵（2026-12-20 新增）。
+
+    当本期多篇论文共用同一个组件、但把它插在控制栈的不同位置时，
+    用「论文 × 插入角色」矩阵替代通用成功率对照：彩色格标出该文把
+    可微世界模型放在哪一层，格内写原文关键数字，一眼看出同一组件
+    的四种用法与各自的收益口径。数字口径互不相同，图下注明不可横比。
+    """
+    if "wm_insertion_map" not in d:
+        return
+    import textwrap
+    from matplotlib.patches import Rectangle
+
+    cfg = d["wm_insertion_map"]
+    roles = cfg["roles"]
+    rows = cfg["rows"]
+    cols = len(roles)
+    palette = [BLUE, TEAL, PURPLE, ORANGE, PINK, GREY]
+
+    fig, ax = plt.subplots(figsize=(13.6, 5.9))
+    ax.set_xlim(-4.0, cols + 0.1)
+    ax.set_ylim(-0.55, len(rows) + 1.05)
+    ax.axis("off")
+
+    for j, role in enumerate(roles):
+        ax.text(j + 0.5, len(rows) + 0.55, role, ha="center", va="center",
+                fontsize=10.5, fontweight="bold", color=INK)
+        ax.plot([j, j + 1], [len(rows) + 0.08, len(rows) + 0.08],
+                color=palette[j % len(palette)], lw=3, solid_capstyle="round")
+
+    for i, row in enumerate(rows):
+        y = len(rows) - 1 - i
+        ax.text(-0.18, y + 0.5, row["name"], ha="right", va="center",
+                fontsize=10.5, fontweight="bold", color=INK)
+        for j, cell in enumerate(row["cells"]):
+            active = cell.get("active", False)
+            face = palette[j % len(palette)] if active else "#f1f5f9"
+            ax.add_patch(Rectangle((j + 0.03, y + 0.06), 0.94, 0.88,
+                                   facecolor=face, edgecolor="none", zorder=1))
+            # 长数字按单元格宽度折行，避免溢出到相邻格（2026-12-20 踩坑）
+            wrapped = "\n".join(textwrap.fill(line, width=13) for line in cell["text"].split("\n"))
+            fs = 8.3 if wrapped.count("\n") >= 3 else 9.2
+            ax.text(j + 0.5, y + 0.5, wrapped, ha="center", va="center",
+                    fontsize=fs, fontweight="bold" if active else "normal",
+                    color=INK if active else GREY, zorder=2)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left")
+    fig.text(0.01, 0.025,
+             "彩色格 = 该论文把可微世界模型插入的位置；格内为该文原文关键数字。不同任务与协议，数字口径不同，不可直接横向比较。",
+             color=INK, fontsize=9)
+    save(fig, "07_wm_insertion_map.png")
+
+
 def chart_metric_mismatch(d):
     """指标背离图：同一方法在不同指标上的反向变化（2026-12-18 新增）。
 
@@ -265,6 +318,7 @@ def main():
         ("radar", chart_radar),
         ("interface_ladder", chart_interface_ladder),
         ("metric_mismatch", chart_metric_mismatch),
+        ("wm_insertion_map", chart_wm_insertion_map),
     ]:
         if key in d:
             fn(d)
