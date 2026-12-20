@@ -1,0 +1,74 @@
+[
+  {
+    "arxiv": "2612.23596",
+    "html_version": "2612.23596v1",
+    "figures": [
+      {
+        "file": "2612.23596__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.23596v1/parkour_pipeline.png",
+        "caption_en": "Figure 2: Overview of Super Visual Mimic. A. Data collection. The motion tracker and visual policy act in parallel simulated environments through a shared motor decoder. B. World model learning. A terrain-aware differentiable world model is fitted to the collected transitions. C. Joint policy optimization. Both policies are optimized on imagined rollouts; depth is rendered from imagined states, and policy gradients propagate through the learned dynamics but not the renderer.",
+        "bytes": 181150
+      },
+      {
+        "file": "2612.23596__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.23596v1/parkour_capabilities.png",
+        "caption_en": "Figure 1: Parkour with a visual policy. We train a single depth-based generalist policy that performs highly dynamic motions, from vaults and hurdles to high climbs and drop-and-rolls.",
+        "bytes": 174201
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.24638",
+    "html_version": "2612.24638v1",
+    "figures": [
+      {
+        "file": "2612.24638__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.24638v1/figures/framework_overview_state_inputs.png",
+        "caption_en": "Fig. 1: Training and deployment framework. (A) Motion tracking and reconstruction learn a shared control latent. (B) The path encoder learns through distillation with the teacher and action decoder frozen. (C) World-model tracking and motion constraints jointly refine the path encoder and both decoders. At deployment, the path encoder and action decoder generate joint commands from measured states, local paths, and state histories. Dashed arrows indicate supervision.",
+        "bytes": 499083
+      },
+      {
+        "file": "2612.24638__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.24638v1/figures/fig2_path_motion_relation.png",
+        "caption_en": "Fig. 2: Relationship among the original path command, the perturbed path command, and the executed pelvis trajectory.",
+        "bytes": 232443
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.22962",
+    "html_version": "2612.22962v1",
+    "figures": [
+      {
+        "file": "2612.22962__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.22962v1/method_supersafe.png",
+        "caption_en": "Fig. 2: Overview of SuperSafe. A world model is learned from simulation rollouts to assist in solving the epigraph-form constrained optimal control problem. An initial budget z0z_{0} is chosen to train a budget-conditioned policy. Then the optimal budget is extracted from the value function and distilled for deployment.",
+        "bytes": 308157
+      },
+      {
+        "file": "2612.22962__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.22962v1/safe_humanoid_tpose.png",
+        "caption_en": "Fig. 4: Spherical safety constraints. Constraints are formulated as spheres attached to the tracked bodies.",
+        "bytes": 130203
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.23185",
+    "html_version": "2612.23185v1",
+    "figures": [
+      {
+        "file": "2612.23185__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.23185v1/fig1_teaser.png",
+        "caption_en": "Figure 1: Human, Meta-Human, Humanoid. A4R reconstructs a robot-independent Meta-Human and its surroundings from third-person video. CWBR maps this interaction to a whole-body reference for the AgiBot A3 Ultra. DWMC tracks the reference in MuJoCo by adjusting body and finger commands at 50​Hz50\\,\\text{Hz}.",
+        "bytes": 2329575
+      },
+      {
+        "file": "2612.23185__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.23185v1/fig2_sec3_metahuman.png",
+        "caption_en": "Figure 3: A4R reconstructs the Meta-Human and the shared room (Section 3.1). (a) Monocular depth, masks, and 4D priors refined under AI visual critics. (b) Shared-room metric registration (Equation 1) and cavity-preserving convex decomposition keeping closed handles open. (c) Agent-authored dual-layer room decoupling collision boxes from textured visual panels under a four-gate clearance audit. (d) Contact-consistent 4D temporal tracking coupling object pose, object-frame articulated hands, and world-fixed whole-body fitting.",
+        "bytes": 1334310
+      }
+    ]
+  }
+]
