@@ -1,0 +1,86 @@
+[
+  {
+    "arxiv": "2612.29375",
+    "html_version": "2612.29375v1",
+    "figures": [
+      {
+        "file": "2612.29375__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.29375v1/figures/tikz/benchmark-overview-figure/benchmarks/libero_stove_moka.png",
+        "caption_en": "Figure 1: Simulation benchmarks. Example scenes from the main static camera of each simulation benchmark: LIBERO (single-arm Franka; LIBERO-Long tasks shown, frames from the public demonstrations), RoboDojo (bimanual ARX-X5), RoboLab (Franka in the DROID setup, cluttered tabletop scenes) and MolmoSpaces (Franka in procedurally generated house scenes).",
+        "bytes": 45086
+      },
+      {
+        "file": "2612.29375__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.29375v1/libero_pertubations_overview.png",
+        "caption_en": "Figure 20: LIBERO-Plus and LIBERO-PRO mostly perturb the scene before the episode starts, whereas LIBERO-MAX changes it during the episode. All panels show the main static camera for the same LIBERO-Spatial task (“pick up the black bowl between the plate and the ramekin and place it on the plate”). LIBERO-Plus: the default scene and six of its seven perturbation dimensions. LIBERO-PRO: the clean scene and nine perturbation categories; for the runtime object move we show the scene before and after the move. LIBERO-MAX: the scene after each of the eight events. Before the event, the scene matches the clean LIBERO-PRO panel, except for the distractor burst, whose episode starts from a LIBERO-Plus object-layout variant. We omit the language perturbations of LIBERO-Plus and LIBERO-PRO, which leave the scene unchanged, and the object-shape category of LIBERO-PRO, whose rendered scene is identical to the clean scene in our evaluation. LIBERO-Plus panels are early frames of evaluation rollouts. LIBERO-PRO and LIBERO-MAX panels are rendered without a policy, so the robot is at its start pose, and each LIBERO-MAX event, which normally fires when the gripper approaches an object, is triggered manually.",
+        "bytes": 1011489
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.29342",
+    "html_version": "2612.29342v1",
+    "figures": [
+      {
+        "file": "2612.29342__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.29342v1/teaser_swiftwam.png",
+        "caption_en": "Figure 1: SwiftWAM at a glance. Top: Real-time bimanual tabletop cleanup on COBOT MAGIC driven by a single RTX 4090 (0.63B SwiftWAM-Async). Bottom-left: Compact from-scratch architecture combining frozen visual features, 1-NFE rolling multi-horizon prediction, and a language-blind wrist Flow-IDM. Bottom-right: Cross-benchmark highlights on RoboTwin 2.0 C2R, zero-augmentation LIBERO-Para, and MIKASA-Robo-VLA hidden-cue memory (Ours uses SwiftWAM-Hist on MIKASA).",
+        "bytes": 431636
+      },
+      {
+        "file": "2612.29342__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.29342v1/method_arch.png",
+        "caption_en": "Figure 2: Overview of SwiftWAM and SwiftWAM-Async. (a) A frozen-feature rolling multi-horizon world model produces near-term visual plans 𝐙^tnear\\hat{\\mathbf{Z}}_{t}^{\\text{near}} for a lightweight language-blind wrist Flow-IDM. (b) Rolling noise schedule σ13​(u)\\sigma_{13}(u) (Eq. (1)) across dense near (+1+1 to +8+8) and sparse far (+16+16 to +64+64) slots per 1-NFE step. (c) Asynchronous decoupling overlaps WM updates with cached-plan IDM decoding, taking the WM off the critical path (Table 5).",
+        "bytes": 395873
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.29141",
+    "html_version": "2612.29141v1",
+    "figures": [
+      {
+        "file": "2612.29141__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.29141v1/figure2-pipeline-v10.png",
+        "caption_en": "Figure 2: Spec-WAM pipeline. Main and Drafter are replicas of one pretrained WAM on two GPUs. While the robot executes utu_{t}, Drafter prepares an autoregressive draft of the next video and actions. When feedback arrives, Main checks the draft’s video (1) and, in checked continuation, its action prefix (2), while Drafter starts recovery under the real observation. An accepted draft supplies ut+1u_{t+1} and cancels recovery; direct action reuse skips (2). On one GPU, recovery runs only after a rejected check (Section 5.4). The lower panels detail (1) and (2) (Section 4.3).",
+        "bytes": 314582
+      },
+      {
+        "file": "2612.29141__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.29141v1/self-draft-comparison.png",
+        "caption_en": "Figure 3: Autoregressive drafts can diverge from execution. Next Forcing examples show (a) an accepted draft that agrees with later observations and (c) a rejected draft compared with observations after recovery.",
+        "bytes": 701337
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.29037",
+    "html_version": "2612.29037v1",
+    "figures": [
+      {
+        "file": "2612.29037__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.29037v1/real-world-tasks.png",
+        "caption_en": "Figure 3: Four manipulation tasks on a Franka robot. From left to right, the robot turns an inverted bracket upright, inserts a cylinder into a circular hole in a wooden base, places produce from the tabletop into a basket, and stacks a red block on a blue block. Arrows indicate the intended motion and translucent objects show the target poses.",
+        "bytes": 1157201
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.28804",
+    "html_version": "2612.28804v1",
+    "figures": [
+      {
+        "file": "2612.28804__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.28804v1/framework_v19.png",
+        "caption_en": "Figure 2: Overview of SpikeWAM. (a) Stateful Sparse Perception: a frozen sigma-delta ViT encodes the goal ogo_{g} once and keeps its state, so each later observation transmits only sparse level changes ete_{t}. (b) Spiking Forward-Inverse Models: at each segment start t=st=s, the action head (inverse model) proposes KK action blocks, and the world model (forward model) rolls out NN candidate plans and scores each by its terminal goal cost. (c) Budgeted Shrinking-Horizon Planning: Spike Population Search (SPS) samples candidates around the nominal plan by a first-spike race, updates its neuron population by pairwise cost comparisons, and outputs the mean plan within N×RN\\times R evaluations. The controller executes Δ\\Delta actions, observes again (dashed loop), and refines the remaining plan toward the same segment endpoint.",
+        "bytes": 338425
+      },
+      {
+        "file": "2612.28804__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.28804v1/qualitative_v6.png",
+        "caption_en": "Figure 3: Budgeted visual goal-reaching with SpikeWAM. Paired columns compare LeWM and SpikeWAM across six tasks. Trajectories progress from top to bottom, with goal states below the dashed line. TT is the number of executed steps.",
+        "bytes": 1427657
+      }
+    ]
+  }
+]
