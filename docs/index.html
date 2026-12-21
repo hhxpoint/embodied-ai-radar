@@ -23,11 +23,12 @@
 <figure><img src="../assets/charts/02_success_compare.png" alt="02_success_compare"><figcaption>02_success_compare</figcaption></figure>
 <figure><img src="../assets/charts/03_paradigm_timeline.png" alt="03_paradigm_timeline"><figcaption>03_paradigm_timeline</figcaption></figure>
 <figure><img src="../assets/charts/04_capability_radar.png" alt="04_capability_radar"><figcaption>04_capability_radar</figcaption></figure>
-<figure><img src="../assets/charts/07_wm_insertion_map.png" alt="07_wm_insertion_map"><figcaption>07_wm_insertion_map</figcaption></figure></div><p class="sub">图表由 make_charts.py 生成，数据源 charts/data.json，每个数字可溯源至当日笔记。</p></section>
+<figure><img src="../assets/charts/08_speedup_logbar.png" alt="08_speedup_logbar"><figcaption>08_speedup_logbar</figcaption></figure></div><p class="sub">图表由 make_charts.py 生成，数据源 charts/data.json，每个数字可溯源至当日笔记。</p></section>
 <h2>全部笔记</h2>
+<article class="note"><div class="meta">2026-12-21 · 效率与边缘部署</div><h2><a href="notes/2026-12-21-wam-inference-stack-efficiency.md">省掉哪一半：世界动作模型推理栈上的四条成本裁剪路线</a></h2><div class="words">约 11034 字</div><div class="lead">同一天（2026-12-17）出现的五篇工作，把「世界动作模型（WAM）太贵」这个问题从一句抱怨拆成了一张可操作的清单：WAMology 用 200+ 策略、300 万+ 闭环试验画出「哪些组件在什么工况下真的有用」，而 SwiftWAM、Spec-WAM、DirectAct、SpikeWAM 则分别把训练配方、反馈调度、动作头和视觉编码器/搜索这四层成本砍掉——本期主张是：**WAM 的效率突破不是把模型统一变小，而是先证明某个计算在目标工况下是冗余的，再只删那一层**。</div></article>
 <article class="note"><div class="meta">2026-12-20 · 人形机器人与全身控制</div><h2><a href="notes/2026-12-20-differentiable-wm-humanoid-control.md">可微世界模型插进控制回路：人形机器人全身控制的四条路线在同一周汇合</a></h2><div class="words">约 11556 字</div><div class="lead">同一周里四篇论文把同一个组件——**可微世界模型**——分别插进了人形控制回路的训练想象、策略梯度、安全证书和接触残差四个位置，把"全身控制必须靠海量并行仿真加老师-学生蒸馏"的默认路线，拆成了四条成本更低、约束更显式的新路线。</div></article>
 <article class="note"><div class="meta">2026-12-19 · 世界模型与世界动作模型 (WAM)</div><h2><a href="notes/2026-12-19-vision-prior-action-interface.md">视觉先验已经够强，卡住机器人的是那层'接口'：从 WAIM 到 Sage-DexMan 的接口层之争</a></h2><div class="words">约 10481 字</div><div class="lead">如果说昨天我们确认了"动作表征是被低估的杠杆"，那么今天这四篇论文把追问推进了一层：**当视觉/视频基础模型的先验已经强到"冻结就能用"时，真正决定机器人能不能动的，是预训练先验与物理动作之间那层"接口"怎么设计**——是把动作也画进图像里、还是用物理定律把视频和动作焊死、还是干脆冻结视觉主干只让语言做条件。接口切在哪里，成了新的一代架构分水岭。</div></article>
 <article class="note"><div class="meta">2026-12-18 · 视觉-语言-动作模型 (VLA)</div><h2><a href="notes/2026-12-18-action-representation-lever.md">动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线</a></h2><div class="words">约 10247 字</div><div class="lead">当行业还在比拼 VLA 参数量和机器人数据规模时，本周四篇论文从四个方向同时给出同一个反证：**真正决定泛化上限的，是动作如何被表征、被监督、被评测，而不是模型有多大**。</div></article>
 <article class="note"><div class="meta">2026-12-17 · Agentic Robotics 与 Harness</div><h2><a href="notes/2026-12-17-agentic-robotics-harness-rise.md">当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能</a></h2><div class="words">约 10414 字</div></article>
-<footer>共 4 篇 · 内容仅供学习研究参考，引用请标注原始论文与链接。</footer>
+<footer>共 5 篇 · 内容仅供学习研究参考，引用请标注原始论文与链接。</footer>
 </div></body></html>
