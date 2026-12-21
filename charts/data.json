@@ -1,5 +1,5 @@
 {
-  "_note": "本期 2026-12-20：可微世界模型在人形全身控制中的四种插入位置（Super Visual Mimic / Motion Priors / SuperSafe / Human-Meta-Human-Humanoid）。每个数值的 _src 写明 arXiv 原文位置与口径；雷达图与时间线的定性归纳已在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-21：世界动作模型（WAM）推理栈的四条成本裁剪路线（SwiftWAM / Spec-WAM / DirectAct / SpikeWAM），外加 WAMology 组件消融作为判断基准。每个数值的 _src 写明 arXiv 原文位置与口径；雷达图与时间线为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
     {
       "name": "Agentic Robotics 与 Harness (D03)",
@@ -19,144 +19,148 @@
     {
       "name": "人形机器人与全身控制 (D04)",
       "count": 1,
-      "_src": "今日 2026-12-20 笔记主领域 D04：四篇均以人形全身控制的可微世界模型为核心"
+      "_src": "2026-12-20 笔记主领域（历史快照已归档）"
+    },
+    {
+      "name": "效率与边缘部署 (D09)",
+      "count": 1,
+      "_src": "今日 2026-12-21 笔记主领域 D09：五篇论文都以 WAM 的推理/训练成本与实时闭环为核心"
     }
   ],
   "success_compare": [
     {
-      "label": "PHP benchmark\nSuper Visual Mimic",
-      "baseline": 67.5,
-      "method": 100.0,
-      "_src": "arXiv:2612.23596 §4.2/Fig.4 与附录 B.1：复现 PHP 基线 40.8 GPU-hours 后 27/40=67.5%，本文 1.3–1.6 GPU-hours 完成 40/40=100%；训练预算不同，此处对照的是『达到的完成数』而非等预算效率"
+      "label": "DirectAct\nRoboTwin (%)",
+      "baseline": 91.26,
+      "method": 91.03,
+      "_src": "arXiv:2612.29037 Introduction 与 Table 1：十步 FlowMatching 91.26% vs DirectAct 91.03%，同一 Fast-WAM/RoboTwin 协议；差值 0.23pp，摘要表述为『不足 0.25 个百分点』"
     },
     {
-      "label": "SuperSafe\nBall 躲避率 (%)",
-      "baseline": 37.0,
-      "method": 88.8,
-      "_src": "arXiv:2612.22962 正文 Table II（multi-motion，同一 40 条 LAFAN1）：ResSafe 37.0% → SuperSafe 88.8%，同协议可比"
+      "label": "SwiftWAM-Hist\nMIKASA 隐藏线索 (%)",
+      "baseline": 21.0,
+      "method": 66.4,
+      "_src": "arXiv:2612.29342 摘要与 Table 3：55M-WM SwiftWAM-Hist 66.4% vs 记忆增强基线 MME-VLA 21.0%，同一隐藏线索任务集"
     },
     {
-      "label": "SuperSafe\nGround Stick 躲避率 (%)",
-      "baseline": 4.2,
-      "method": 90.6,
-      "_src": "arXiv:2612.22962 正文 Table II（multi-motion，同一 40 条 LAFAN1）：ResSafe 4.2% → SuperSafe 90.6%，同协议可比"
+      "label": "SpikeWAM\nPushT D=10 (%)",
+      "baseline": 9.6,
+      "method": 92.8,
+      "_src": "arXiv:2612.28804 Table 2(a)：观察延迟 D=10 时，无世界模型的脉冲解码器最高 9.6% vs SpikeWAM 92.8%"
     },
     {
-      "label": "Human-Meta-Human-Humanoid\n12 条固定参考跟踪完成率 (%)",
-      "baseline": 0.0,
-      "method": 65.9,
-      "_src": "arXiv:2612.23185 正文 Table 4（S2，12 条固定参考，每条 64 次试验）：关节 PD 回放 0.0% → stabilized world-model controller（Phase II）65.9%，同参考集同协议"
+      "label": "SpikeWAM\nReacher D=10 (%)",
+      "baseline": 50.8,
+      "method": 93.6,
+      "_src": "arXiv:2612.28804 Table 2(a)：观察延迟 D=10 时，无世界模型的 ANN 解码器最高 50.8% vs SpikeWAM 93.6%"
+    },
+    {
+      "label": "WAMology\nRoboLab-120 (%)",
+      "baseline": 3.0,
+      "method": 38.0,
+      "_src": "arXiv:2612.29375 摘要与 Figure 3/4：在 DROID 上训练时，删掉视频损失使 RoboLab 成功率从 38% 降到 3%；此处 baseline=删损失、method=完整 WAM，与上面四行的方向相反，是『不能删』的反例"
     }
   ],
   "timeline": [
     {
-      "year": 2021.0,
-      "y": 0.35,
-      "label": "端到端 VLA",
-      "_src": "领域背景，非本期论文数字；定性归纳"
-    },
-    {
       "year": 2024.0,
-      "y": -0.35,
-      "label": "老师-学生蒸馏",
-      "_src": "领域背景；Super Visual Mimic §4.2 将其作为两阶段基线，定性归纳"
-    },
-    {
-      "year": 2025.0,
       "y": 0.35,
-      "label": "模型基强化学习",
-      "_src": "领域背景；Super Visual Mimic §1 称 model-based 方法已让人形控制高效，定性归纳"
+      "label": "视频预训练 WAM",
+      "_src": "领域背景，非本期论文数字；WAMology §1 将其作为主流起点，定性归纳"
     },
     {
-      "year": 2026.25,
+      "year": 2025.5,
       "y": -0.35,
-      "label": "可微 WM 单阶段视觉控制",
-      "_src": "arXiv:2612.23596，2026-12-15 提交；单阶段联合优化 tracker 与 visual policy"
+      "label": "flow-matching 动作头",
+      "_src": "领域背景；DirectAct §1 称迭代去噪是 WAM/VLA 的常规动作生成方式，定性归纳"
     },
     {
-      "year": 2026.96,
+      "year": 2026.55,
       "y": 0.35,
-      "label": "WM 四种插入角色（本期）",
-      "_src": "本期四篇提交日期 2026-12-14/15/16；定性归纳，非论文数字"
+      "label": "组件消融定边界",
+      "_src": "arXiv:2612.29375，2026-12-17 提交：200+ 策略、300 万+ 闭环试验，拆出视频预训练/视频损失/未来条件三组件"
+    },
+    {
+      "year": 2026.85,
+      "y": -0.35,
+      "label": "推理栈四路裁剪（本期）",
+      "_src": "本期四篇均 2026-12-17 提交：训练配方/调度/动作头/视觉-搜索四个不同裁剪点；定性归纳，非论文数字"
     }
   ],
   "radar": {
-    "_note": "0-5 为定性归纳示意（训练效率/部署实时性/安全约束/接触与数据扩展/真机验证），非论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
+    "_note": "0-5 为定性归纳示意（无预训练依赖/低延迟/低能耗/泛化保持/真机验证），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
     "dims": [
-      "训练效率",
-      "部署实时性",
-      "安全/约束",
-      "接触与数据扩展",
+      "无大模型预训练依赖",
+      "低延迟/高频闭环",
+      "低能耗算力",
+      "泛化能力保持",
       "真机验证"
     ],
     "series": [
       {
-        "name": "Super Visual Mimic",
-        "values": [5, 3, 2, 4, 1],
-        "_src": "arXiv:2612.23596：1.3–1.6 GPU-h 达 40/40、7.6 GPU-h 达 166.7/185；50Hz 训练设定但论文以跨仿真器零样本迁移为主，未见真机部署结果"
+        "name": "WAMology",
+        "values": [4, 2, 4, 5, 5],
+        "_src": "arXiv:2612.29375：1.3B 仅用 DROID、训练算力少 15×，8 项真机零样本 20 条件/任务；但 4 步去噪、15Hz rollout，非低延迟路线"
       },
       {
-        "name": "Motion Priors",
-        "values": [3, 5, 2, 3, 5],
-        "_src": "arXiv:2612.24638：47h 人类动捕、100 对轨迹误差降 49%/58%；29-DoF A3 真机 RK3588 上 2.286ms 均值推理"
+        "name": "SwiftWAM",
+        "values": [5, 5, 4, 4, 4],
+        "_src": "arXiv:2612.29342：冻结紧凑视觉特征从零训练、1-NFE 滚动预测、单张 4090 上 15–30Hz；COBOT MAGIC 双臂真机 60.0–93.3% / 69 次试验"
       },
       {
-        "name": "SuperSafe",
-        "values": [3, 3, 5, 2, 5],
-        "_src": "arXiv:2612.22962：前向不变集安全证书、40 条 LAFAN1 单策略、Unitree G1 真机零样本迁移；训练成本论文未给 GPU 小时"
+        "name": "Spec-WAM",
+        "values": [2, 4, 2, 4, 4],
+        "_src": "arXiv:2612.29141：免训练但仍复用预训练 WAM（双 GPU 副本）；147ms 反馈-动作延迟，Franka-FR3 上 1.78× 降延迟，三 WAM 上保持原生成功率"
       },
       {
-        "name": "Human-Meta-Human-Humanoid",
-        "values": [2, 3, 3, 5, 1],
-        "_src": "arXiv:2612.23185：125 段单目视频→85 条全身参考、10,880 次 MuJoCo 试验 76.7%；论文明确『All humanoid results are from simulation』"
+        "name": "DirectAct",
+        "values": [2, 4, 3, 4, 5],
+        "_src": "arXiv:2612.29037：保留骨干与动作专家架构、单次前向；动作专家 7.74–9.47× 但整策略仅 1.19–1.98×；四项 Franka 真机任务与十步基线相近"
+      },
+      {
+        "name": "SpikeWAM",
+        "values": [4, 3, 5, 3, 0],
+        "_src": "arXiv:2612.28804：脉冲前向-逆模型 + sigma-delta 冻结视觉编码器，581×  modelled energy、13.4mJ/episode；实验为 LeWM/OGBench 仿真目标达成，未见实体机器人"
       }
     ]
   },
-  "wm_insertion_map": {
-    "_note": "2026-12-20 新增第 7 类图表类型：世界模型插入位置矩阵。同一组件（可微世界模型）被四篇论文插在控制栈的四个不同位置；格子内为各原文关键数字，口径互不相同、不可直接横向比较。",
-    "title": "可微世界模型的四种插入位置：同一组件，四种角色",
-    "roles": [
-      "想象 rollout\n训练加速",
-      "学生状态\n梯度桥",
-      "前向不变集\n安全证书",
-      "物体/接触\n残差跟踪"
-    ],
-    "rows": [
+  "speedup_logbar": {
+    "title": "省在哪一层：五篇 WAM 工作的成本裁剪点（倍数口径不同，不可横比）",
+    "note": "对数轴仅用于让数量级差异可见。各数字优化的对象不同：训练算力、参数量、反馈延迟、动作专家耗时、想象转移数、建模能耗——倍数越大往往代表优化环节越局部，不等于端到端系统快这么多。来源见今日笔记文献卡片。",
+    "items": [
       {
-        "name": "Super Visual Mimic",
-        "cells": [
-          {"text": "1.3–1.6 GPU-h\n40/40", "active": true, "_src": "arXiv:2612.23596 §4.2/Fig.4：想象 rollout 中训练，1.3–1.6 GPU-hours 完成 40/40 PHP 试验"},
-          {"text": "—", "active": false, "_src": "该论文未以学生状态梯度桥为主张"},
-          {"text": "—", "active": false, "_src": "该论文未给安全证书"},
-          {"text": "—", "active": false, "_src": "该论文面向跑酷地形，非物体接触残差"}
-        ]
+        "label": "WAMology · 训练算力",
+        "layer": "整体训练",
+        "factor": 15,
+        "_src": "arXiv:2612.29375 摘要/§6：1.3B 配方与次优模型相比，机器人阶段训练算力约少 15×（2.5 ZFLOPs vs 约 38 ZFLOPs）"
       },
       {
-        "name": "Motion Priors",
-        "cells": [
-          {"text": "—", "active": false, "_src": "该论文主张在闭环中优化，但未报 GPU 小时"},
-          {"text": "Epose 6.48→2.69 cm\n(−58.4%)", "active": true, "_src": "arXiv:2612.24638 Table II：学生访问状态上的可微世界模型梯度，100 对轨迹，全身位置误差降 58.4%"},
-          {"text": "—", "active": false, "_src": "该论文未给安全证书"},
-          {"text": "—", "active": false, "_src": "该论文面向 path-conditioned 行走，非物体接触"}
-        ]
+        "label": "SwiftWAM · 骨干参数 12.4B→0.85B",
+        "layer": "训练/参数",
+        "factor": 14.6,
+        "_src": "arXiv:2612.29342 摘要/Table 2：0.85B SwiftWAM 匹配或超过 12.4B Fast-WAM；14.6 为 12.4/0.85 的参数量比值（非加速比），原文未把该比值称为 speedup"
       },
       {
-        "name": "SuperSafe",
-        "cells": [
-          {"text": "—", "active": false, "_src": "该论文未以训练加速为主张"},
-          {"text": "—", "active": false, "_src": "该论文的 WM 用于值函数与安全约束，非蒸馏梯度桥"},
-          {"text": "8.53% vs 59.44%\ncertified 碰撞率", "active": true, "_src": "arXiv:2612.22962 Table III：Ball 场景 18,312 次攻击，状态在 Cψ 内碰撞率 8.53%，之外 59.44%"},
-          {"text": "—", "active": false, "_src": "该论文安全约束为球体包络，非物体接触残差"}
-        ]
+        "label": "Spec-WAM · 真机反馈延迟",
+        "layer": "调度",
+        "factor": 1.78,
+        "_src": "arXiv:2612.29141 §5.5：Franka-FR3 上 OpenWAM 平均延迟 452.24ms → 254.65ms（1.78×），免训练推测式推理"
       },
       {
-        "name": "Human-Meta-Human-Humanoid",
-        "cells": [
-          {"text": "—", "active": false, "_src": "该论文未以训练加速为主张"},
-          {"text": "—", "active": false, "_src": "该论文的世界模型用于半隐式物体-接触预测，非策略蒸馏"},
-          {"text": "—", "active": false, "_src": "该论文无前向不变集证书"},
-          {"text": "SR 0%→65.9%\n12 条固定参考", "active": true, "_src": "arXiv:2612.23185 Table 4：SE(2) 不变残差策略 + 半隐式物体-接触世界模型，S2 上 12 条固定参考平均完成率 65.9%，关节 PD 回放 0%"}
-        ]
+        "label": "DirectAct · 动作专家耗时",
+        "layer": "动作头",
+        "factor": 9.47,
+        "_src": "arXiv:2612.29037 摘要/Table 7：相对十步 flow matching，真机动作专家加速 9.47×；整策略仅 1.19–1.98×"
+      },
+      {
+        "label": "SpikeWAM · 想象转移数",
+        "layer": "视觉/搜索",
+        "factor": 43.9,
+        "_src": "arXiv:2612.28804 摘要/Table 1：Dev-500 上相对默认 LeWM 规划器， imagined transitions 减少 43.9×"
+      },
+      {
+        "label": "SpikeWAM · 建模能耗",
+        "layer": "视觉/搜索",
+        "factor": 581,
+        "_src": "arXiv:2612.28804 摘要/Table 1：Dev-500 上 modelled energy 降低 581×，13.4mJ/episode；为仿真中的建模能耗估算，非整机功耗实测"
       }
     ]
   }
