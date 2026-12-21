@@ -21,6 +21,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 from matplotlib import font_manager
 
 ROOT = Path(__file__).resolve().parent
@@ -94,12 +95,16 @@ def chart_success_compare(d):
         for b in bars:
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1, f"{b.get_height():.1f}", ha="center", color=INK, fontsize=9)
     ax.set_xticks(list(x))
-    ax.set_xticklabels(labels, fontsize=9)
+    ax.set_xticklabels(labels, fontsize=8.5)
     ax.set_ylabel("成功率 (%)", color=INK)
-    ax.set_ylim(0, 105)
-    ax.legend(frameon=False, loc="upper left")
+    ax.set_ylim(0, 108)
+    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=9)
     ax.set_title("本期论文关键成功率 · 方法 vs 基线（注意基准口径不同）", color=INK, fontsize=14, fontweight="bold", loc="left", pad=14)
     style(ax)
+    # 标签/口径说明放到图底脚注，避免数据与 x 轴文字相互覆盖（2026-12-21 修复）
+    fig.text(0.01, 0.015, "每组均为同一任务/协议内的比较；跨组基准不同，且 WAMology 一组是『删组件 vs 完整模型』，不可横向比较绝对值。",
+             color=INK, fontsize=8.5)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     save(fig, "02_success_compare.png")
 
 
@@ -241,6 +246,45 @@ def chart_wm_insertion_map(d):
     save(fig, "07_wm_insertion_map.png")
 
 
+def chart_speedup_logbar(d):
+    """成本裁剪倍数图（2026-12-21 新增，第 8 类）。
+
+    当多篇论文都声称「更快/更省」，但优化的是控制栈上完全不同的环节时，
+    用对数轴横向条形展示各自被削减的环节与倍数，并按环节上色。
+    图题与脚注明确写出「口径不同、不可横比」——倍数大小反映的往往是
+    被优化环节的局部性，而不是端到端能力高低。
+    """
+    if "speedup_logbar" not in d:
+        return
+    cfg = d["speedup_logbar"]
+    items = cfg["items"]
+    palette = {"训练/参数": BLUE, "调度": TEAL, "动作头": ORANGE,
+               "视觉/搜索": PURPLE, "整体训练": GREY}
+    fig, ax = plt.subplots(figsize=(11.5, 6.4))
+    y = list(range(len(items)))
+    factors = [it["factor"] for it in items]
+    colors = [palette.get(it["layer"], GREY) for it in items]
+    bars = ax.barh(y, factors, height=0.54, color=colors)
+    for i, (b, it) in enumerate(zip(bars, items)):
+        ax.text(it["factor"] * 1.12, i, f"{it['factor']:g}×", va="center",
+                color=INK, fontsize=10.5, fontweight="bold")
+    ax.set_xscale("log")
+    ax.set_xlim(1, max(factors) * 2.4)
+    ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 500, 1000])
+    ax.xaxis.set_major_formatter(mticker.ScalarFormatter())
+    ax.set_yticks(y)
+    ax.set_yticklabels([it["label"] for it in items], fontsize=9.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("相对基线倍数（对数轴）", color=INK, fontsize=10)
+    ax.set_title(cfg["title"], color=INK, fontsize=14.5, fontweight="bold", loc="left", pad=14)
+    style(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, alpha=0.7)
+    fig.text(0.01, 0.025, cfg["note"], color=INK, fontsize=8.8)
+    fig.tight_layout(rect=(0, 0.075, 1, 0.94))
+    save(fig, "08_speedup_logbar.png")
+
+
 def chart_metric_mismatch(d):
     """指标背离图：同一方法在不同指标上的反向变化（2026-12-18 新增）。
 
@@ -319,6 +363,7 @@ def main():
         ("interface_ladder", chart_interface_ladder),
         ("metric_mismatch", chart_metric_mismatch),
         ("wm_insertion_map", chart_wm_insertion_map),
+        ("speedup_logbar", chart_speedup_logbar),
     ]:
         if key in d:
             fn(d)
