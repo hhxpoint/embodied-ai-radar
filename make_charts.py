@@ -102,8 +102,9 @@ def chart_success_compare(d):
     ax.set_title("本期论文关键成功率 · 方法 vs 基线（注意基准口径不同）", color=INK, fontsize=14, fontweight="bold", loc="left", pad=14)
     style(ax)
     # 标签/口径说明放到图底脚注，避免数据与 x 轴文字相互覆盖（2026-12-21 修复）
-    fig.text(0.01, 0.015, "每组均为同一任务/协议内的比较；跨组基准不同，且 WAMology 一组是『删组件 vs 完整模型』，不可横向比较绝对值。",
-             color=INK, fontsize=8.5)
+    # 口径说明从 data.json 读取，避免写死上一期内容（2026-12-22 修复：脚注曾残留 WAMology 字样）
+    note = d.get("success_compare_note", "每组均为同一任务/协议内的比较；跨组基准不同，不可横向比较绝对值。")
+    fig.text(0.01, 0.015, note, color=INK, fontsize=8.5)
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     save(fig, "02_success_compare.png")
 
@@ -285,6 +286,70 @@ def chart_speedup_logbar(d):
     save(fig, "08_speedup_logbar.png")
 
 
+def chart_supervision_funnel(d):
+    """监督蒸馏漏斗 + 跨论文数据规模图（2026-12-22 新增，第 9 类）。
+
+    左panel：把人类视频变成可用动作监督的逐阶段留存率（对数轴横向条），
+    直观呈现「原始数据便宜、可用监督稀缺」——本期最反直觉的核实数字。
+    右panel：五篇论文的数据规模，用不同口径标签区分预训练语料/标注器训练数据，
+    防止把不同性质的小时数误读成同一指标。
+    """
+    if "supervision_funnel" not in d:
+        return
+    cfg = d["supervision_funnel"]
+    funnel = cfg["funnel"]
+    scale = cfg["scale"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.9), gridspec_kw={"width_ratios": [1.12, 1]})
+
+    # 左：蒸馏漏斗（留存率，对数轴）
+    ax = axes[0]
+    y = list(range(len(funnel)))
+    retains = [it["retain"] for it in funnel]
+    colors = [BLUE, TEAL, ORANGE, PINK]
+    bars = ax.barh(y, retains, height=0.56, color=colors)
+    for i, (b, it) in enumerate(zip(bars, funnel)):
+        ax.text(it["retain"] * 1.10, i, f"{it['retain']:g}%  ·  {it['hours_text']}",
+                va="center", color=INK, fontsize=10, fontweight="bold")
+    ax.set_xscale("log")
+    ax.set_xlim(1, 260)
+    ax.set_xticks([1, 5, 10, 38, 100])
+    ax.xaxis.set_major_formatter(mticker.ScalarFormatter())
+    ax.set_yticks(y)
+    ax.set_yticklabels([it["label"] for it in funnel], fontsize=9.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("相对原始语料时长留存率 (%) · 对数轴", color=INK, fontsize=9.5)
+    ax.set_title("左：三阶段蒸馏只留下 5.68% 可用时长", color=INK, fontsize=12, fontweight="bold", loc="left", pad=10)
+    style(ax)
+    ax.grid(axis="y", visible=False)
+
+    # 右：跨论文数据规模（对数轴，口径标签）
+    ax = axes[1]
+    y2 = list(range(len(scale)))
+    hours = [it["hours"] for it in scale]
+    palette2 = [BLUE, TEAL, PURPLE, ORANGE, GREY]
+    bars2 = ax.barh(y2, hours, height=0.56, color=palette2[: len(hours)])
+    for i, (b, it) in enumerate(zip(bars2, scale)):
+        ax.text(it["hours"] * 1.12, i, f"{it['hours'] / 1000:g}K h · {it['note']}",
+                va="center", color=INK, fontsize=9.5, fontweight="bold")
+    ax.set_xscale("log")
+    ax.set_xlim(5000, 600000)
+    ax.set_xticks([10000, 20000, 50000, 100000])
+    ax.xaxis.set_major_formatter(mticker.ScalarFormatter())
+    ax.set_yticks(y2)
+    ax.set_yticklabels([it["label"] for it in scale], fontsize=9.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("人类视频/经验规模（小时，对数轴）", color=INK, fontsize=9.5)
+    ax.set_title("右：五篇的数据规模（口径不同）", color=INK, fontsize=12, fontweight="bold", loc="left", pad=10)
+    style(ax)
+    ax.grid(axis="y", visible=False)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left")
+    fig.text(0.01, 0.025, cfg["note"], color=INK, fontsize=8.4)
+    fig.tight_layout(rect=(0, 0.085, 1, 0.92))
+    save(fig, "09_supervision_funnel.png")
+
+
 def chart_metric_mismatch(d):
     """指标背离图：同一方法在不同指标上的反向变化（2026-12-18 新增）。
 
@@ -364,6 +429,7 @@ def main():
         ("metric_mismatch", chart_metric_mismatch),
         ("wm_insertion_map", chart_wm_insertion_map),
         ("speedup_logbar", chart_speedup_logbar),
+        ("supervision_funnel", chart_supervision_funnel),
     ]:
         if key in d:
             fn(d)
