@@ -1,0 +1,92 @@
+[
+  {
+    "arxiv": "2612.29351",
+    "html_version": "2612.29351v1",
+    "figures": [
+      {
+        "file": "2612.29351__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.29351v1/data_processing_pipeline.png",
+        "caption_en": "Figure 4: Action grading and VQA generation from egocentric recordings. Top: episodes are graded by median retargeting error, retaining L1–L2 for action supervision. Bottom: frames with both wrists in view yield nine question types, illustrated through object semantics, spatial understanding, and target/motion queries.",
+        "bytes": 414779
+      },
+      {
+        "file": "2612.29351__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.29351v1/model_architecture.png",
+        "caption_en": "Figure 6: EgoCraft couples a Qwen3.5-VL backbone with a flow-matching Joint DiT under supervision-aware sample routing. Left: routing of action–vision, vision-only (via learnable state and action tokens), and VQA samples. Center: shared VLM conditioning paired with coupled visual and action denoising. Right: attention pattern combining VLM internal attention, layerwise cross-attention, and periodic joint self-attention.",
+        "bytes": 398102
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.25745",
+    "html_version": "2612.25745v1",
+    "figures": [
+      {
+        "file": "2612.25745__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.25745v1/data_pipeline_v40.png",
+        "caption_en": "Figure 2: Automated Internet video data preprocessing pipeline of Web-VLA. Starting from 1.5M hours of raw in-the-wild Internet videos, the pipeline sequentially performs coarse-grained manipulation clip extraction, event-level fine segmentation and 3D reconstruction, and quality filtering with distribution resampling, distilling an 85K-hour high-quality manipulation dataset rich in third-person viewpoints.",
+        "bytes": 760801
+      },
+      {
+        "file": "2612.25745__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.25745v1/stage1_dataset_overview.png",
+        "caption_en": "Figure 3: Overview of the Stage 1 in-the-wild Internet manipulation dataset. (a) Action–Object Distribution: over episodes with explicit action–object tags, the inner ring denotes broad action shares, the outer ring shows dominant interacted object shares within each action, and the outermost radial bars indicate within-action object proportions annotated with full-clip hours; (b) Interacted Objects: duration-weighted word cloud of fine-grained interacted objects; (c) Manipulation Actions: duration-weighted word cloud of fine-grained manipulation actions; (d) Top-30 Manipulation Tasks: duration distribution of the 30 largest action–object task combinations.",
+        "bytes": 901763
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.19892",
+    "html_version": "2612.19892v1",
+    "figures": [
+      {
+        "file": "2612.19892__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.19892v1/framework_v5.png",
+        "caption_en": "Fig. 1: Overview of Ego-MINT. (a) A unified tokenizer maps videos and actions into shared behavior tokens, from coarse intent to fine execution details. (b) The policy learns from reliable video token prefixes and all-scale action tokens, while robot actions train the action expert. (c) The policy predicts behavior tokens from coarse to fine, and the action expert converts them into robot actions using current observations.",
+        "bytes": 170401
+      },
+      {
+        "file": "2612.19892__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.19892v1/pick_bottles.png",
+        "caption_en": "Fig. 3: Real-world tasks. (a–d) Base tasks; (e–h) additional tasks for one-shot adaptation. Arrows illustrate the intended object motions.",
+        "bytes": 233375
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.24835",
+    "html_version": "2612.24835v1",
+    "figures": [
+      {
+        "file": "2612.24835__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.24835v1/teaser-v2.png",
+        "caption_en": "Figure 1: Anneal unifies geometric and semantic annotation of egocentric video on one timeline. From monocular or synchronized stereo egocentric video, one adapted Cosmos 3 world model produces (a) temporally grounded dual-slot bimanual action language (L:/R:/=), (b) metric-scale camera frusta and world-space 3D hand trajectories (MANO meshes fitted to predicted 21-joint skeletons for visualization, ordered t1→t4t_{1}\\!\\rightarrow\\!t_{4}), and (c) leading camera-space hand accuracy across all penalized metrics on ARCTIC (Table 1; axes normalized to best = 100).",
+        "bytes": 423817
+      },
+      {
+        "file": "2612.24835__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.24835v1/qualitative-wild.png",
+        "caption_en": "Figure 4: Qualitative comparison on in-the-wild egocentric video (Anneal in red, baseline in white). Across uncontrolled factory, food-counter, and checkout footage, whole-clip world-model modeling avoids three signature failure modes of existing hand estimators: (a) missing an occluded wearer hand while hallucinating hands onto foreground fabric (vs. MINT), (b) hallucinating a spurious hand onto cluttered dark cookware (vs. WiLoR), and (c) latching onto a bystander’s hands across a counter (vs. WiLoR).",
+        "bytes": 1082706
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.24933",
+    "html_version": "2612.24933v1",
+    "figures": [
+      {
+        "file": "2612.24933__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.24933v1/_teaser.png",
+        "caption_en": "Figure 1: HWM-0 overview. HWM-0 learns from diverse world experience at scale by integrating embodied understanding, world prediction, and action prediction within a unified world model. HWM-0 achieves leading performance across multiple robot benchmarks and exhibits improved action prediction as egocentric training data increases. Beyond benchmark performance, HWM-0 further demonstrates versatility in instruction following, agent-guided execution, and cross-embodiment deployment.",
+        "bytes": 598095
+      },
+      {
+        "file": "2612.24933__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.24933v1/model_architecture.png",
+        "caption_en": "Figure 2: HWM-0 architecture. HWM-0 integrates embodied understanding, world prediction, and action prediction within a unified multi-branch architecture. Task-grounded semantic representations condition both the video and action branches, while asymmetric world-action attention allows the action branch to leverage predictive visual features. The right-hand panels illustrate cross-modal attention patterns and modality-aligned RoPE, which aligns video and action tokens along a shared temporal axis.",
+        "bytes": 203264
+      }
+    ]
+  }
+]
