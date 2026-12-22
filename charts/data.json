@@ -1,5 +1,5 @@
 {
-  "_note": "本期 2026-12-21：世界动作模型（WAM）推理栈的四条成本裁剪路线（SwiftWAM / Spec-WAM / DirectAct / SpikeWAM），外加 WAMology 组件消融作为判断基准。每个数值的 _src 写明 arXiv 原文位置与口径；雷达图与时间线为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-22：人类视频到机器人动作监督的五条抽象层（Web-VLA / EgoCraft / Ego-MINT / Anneal / HWM-0）。每个数值的 _src 写明 arXiv 原文位置与口径；派生绝对值（如 1.5M×保留率）在 _src 显式标注为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
     {
       "name": "Agentic Robotics 与 Harness (D03)",
@@ -24,143 +24,163 @@
     {
       "name": "效率与边缘部署 (D09)",
       "count": 1,
-      "_src": "今日 2026-12-21 笔记主领域 D09：五篇论文都以 WAM 的推理/训练成本与实时闭环为核心"
+      "_src": "2026-12-21 笔记主领域（历史快照已归档）"
+    },
+    {
+      "name": "数据集、Benchmark 与评测 (D08)",
+      "count": 1,
+      "_src": "今日 2026-12-22 笔记主领域 D08：五篇都以『人类视频如何变成机器人监督信号』为核心，主领域归入数据集与评测"
     }
   ],
+  "success_compare_note": "四组均为 Web-VLA 同一 RoboTwin 2.0 C2R 基准内的消融比较，基线/方法口径见今日笔记；各组仅改动一个变量（数据来源/RSI/训练阶段），但绝对成功率仍受共同基线影响，跨期图表不可横比。",
   "success_compare": [
     {
-      "label": "DirectAct\nRoboTwin (%)",
-      "baseline": 91.26,
-      "method": 91.03,
-      "_src": "arXiv:2612.29037 Introduction 与 Table 1：十步 FlowMatching 91.26% vs DirectAct 91.03%，同一 Fast-WAM/RoboTwin 协议；差值 0.23pp，摘要表述为『不足 0.25 个百分点』"
+      "label": "Web-VLA\n从零训练 vs 完整",
+      "baseline": 38.8,
+      "method": 76.22,
+      "_src": "arXiv:2612.25745 §5.1 与 Table 2：同一 RoboTwin 2.0 C2R 50 任务平均，从零训练 38.80% vs 完整 Web-VLA 76.22%"
     },
     {
-      "label": "SwiftWAM-Hist\nMIKASA 隐藏线索 (%)",
-      "baseline": 21.0,
-      "method": 66.4,
-      "_src": "arXiv:2612.29342 摘要与 Table 3：55M-WM SwiftWAM-Hist 66.4% vs 记忆增强基线 MME-VLA 21.0%，同一隐藏线索任务集"
+      "label": "第三人称消融\nEgo Only vs Ego+Exo",
+      "baseline": 57.06,
+      "method": 65.02,
+      "_src": "arXiv:2612.25745 Table 2：均无 RSI、均 10% replay，唯一差别是 Stage 1 用 Ego Only 57.06% 还是 Ego+Exo 65.02%，第三人称视频净贡献 +7.96pp"
     },
     {
-      "label": "SpikeWAM\nPushT D=10 (%)",
-      "baseline": 9.6,
-      "method": 92.8,
-      "_src": "arXiv:2612.28804 Table 2(a)：观察延迟 D=10 时，无世界模型的脉冲解码器最高 9.6% vs SpikeWAM 92.8%"
+      "label": "RSI 消融\n无 RSI vs 完整",
+      "baseline": 65.02,
+      "method": 76.22,
+      "_src": "arXiv:2612.25745 Table 2：同为 Ego+Exo 与 10% replay，去掉 agent-guided RSI 65.02% vs 完整 76.22%"
     },
     {
-      "label": "SpikeWAM\nReacher D=10 (%)",
-      "baseline": 50.8,
-      "method": 93.6,
-      "_src": "arXiv:2612.28804 Table 2(a)：观察延迟 D=10 时，无世界模型的 ANN 解码器最高 50.8% vs SpikeWAM 93.6%"
-    },
-    {
-      "label": "WAMology\nRoboLab-120 (%)",
-      "baseline": 3.0,
-      "method": 38.0,
-      "_src": "arXiv:2612.29375 摘要与 Figure 3/4：在 DROID 上训练时，删掉视频损失使 RoboLab 成功率从 38% 降到 3%；此处 baseline=删损失、method=完整 WAM，与上面四行的方向相反，是『不能删』的反例"
+      "label": "中期训练消融\n仅 Stage1 vs S1+S2",
+      "baseline": 54.24,
+      "method": 65.02,
+      "_src": "arXiv:2612.25745 Table 2：Stage 1 Only(Ego+Exo) 54.24% vs Stage 1+Stage 2(Ego+Exo,10% replay) 65.02%"
     }
   ],
   "timeline": [
     {
-      "year": 2024.0,
+      "year": 2023.0,
       "y": 0.35,
-      "label": "视频预训练 WAM",
-      "_src": "领域背景，非本期论文数字；WAMology §1 将其作为主流起点，定性归纳"
+      "label": "遥操作示范为主",
+      "_src": "领域背景定性归纳，非本期论文数字；Web-VLA §1 将 teleoperation 列为高成本、低场景覆盖的传统来源"
     },
     {
-      "year": 2025.5,
+      "year": 2025.0,
       "y": -0.35,
-      "label": "flow-matching 动作头",
-      "_src": "领域背景；DirectAct §1 称迭代去噪是 WAM/VLA 的常规动作生成方式，定性归纳"
+      "label": "第一人称视频+重定向",
+      "_src": "领域背景定性归纳；EgoCraft §1 与 Ego-MINT §1 均把 egocentric video 作为上一阶段主流低成本来源"
     },
     {
-      "year": 2026.55,
+      "year": 2026.29,
       "y": 0.35,
-      "label": "组件消融定边界",
-      "_src": "arXiv:2612.29375，2026-12-17 提交：200+ 策略、300 万+ 闭环试验，拆出视频预训练/视频损失/未来条件三组件"
+      "label": "3D 先验+大规模过滤",
+      "_src": "arXiv:2612.25745（2026-12-16 提交）：1.5M→85K 小时，3D 手部运动估计+质量过滤+分布重采样；定性定位"
     },
     {
-      "year": 2026.85,
+      "year": 2026.96,
       "y": -0.35,
-      "label": "推理栈四路裁剪（本期）",
-      "_src": "本期四篇均 2026-12-17 提交：训练配方/调度/动作头/视觉-搜索四个不同裁剪点；定性归纳，非论文数字"
+      "label": "世界模型当标注器（本期）",
+      "_src": "arXiv:2612.24835 / 2612.24933（2026-12-15 提交）：冻结世界模型单次前向产出几何+语义监督；定性归纳，非论文数字"
     }
   ],
   "radar": {
-    "_note": "0-5 为定性归纳示意（无预训练依赖/低延迟/低能耗/泛化保持/真机验证），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
+    "_note": "0-5 为定性归纳示意（数据规模/几何监督/语义监督/跨本体/真机验证），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
     "dims": [
-      "无大模型预训练依赖",
-      "低延迟/高频闭环",
-      "低能耗算力",
-      "泛化能力保持",
+      "人类视频数据规模",
+      "几何监督强度",
+      "语义监督强度",
+      "跨本体泛化",
       "真机验证"
     ],
     "series": [
       {
-        "name": "WAMology",
-        "values": [4, 2, 4, 5, 5],
-        "_src": "arXiv:2612.29375：1.3B 仅用 DROID、训练算力少 15×，8 项真机零样本 20 条件/任务；但 4 步去噪、15Hz rollout，非低延迟路线"
+        "name": "Web-VLA",
+        "values": [5, 5, 3, 5, 4],
+        "_src": "arXiv:2612.25745：85K 小时带 3D 手部姿态的互联网数据（几何强），事件级文本描述（语义中），RoboTwin C2R 76.22% 与桌臂/灵巧手真机 OOD"
       },
       {
-        "name": "SwiftWAM",
-        "values": [5, 5, 4, 4, 4],
-        "_src": "arXiv:2612.29342：冻结紧凑视觉特征从零训练、1-NFE 滚动预测、单张 4090 上 15–30Hz；COBOT MAGIC 双臂真机 60.0–93.3% / 69 次试验"
+        "name": "EgoCraft",
+        "values": [5, 3, 5, 3, 4],
+        "_src": "arXiv:2612.29351：100K+ 小时第一人称 + 33.18M VQA 对（语义强）、动作分级 L1-L2 过滤（几何中），RoboCasa365 58.56% 与真机灵巧操作"
       },
       {
-        "name": "Spec-WAM",
-        "values": [2, 4, 2, 4, 4],
-        "_src": "arXiv:2612.29141：免训练但仍复用预训练 WAM（双 GPU 副本）；147ms 反馈-动作延迟，Franka-FR3 上 1.78× 降延迟，三 WAM 上保持原生成功率"
+        "name": "Ego-MINT",
+        "values": [4, 3, 4, 5, 4],
+        "_src": "arXiv:2612.19892：11,128 小时异构数据，人手映射虚拟夹爪 + 粗到细行为词表，LIBERO/RoboTwin/RoboCasa365 OOD 更强"
       },
       {
-        "name": "DirectAct",
-        "values": [2, 4, 3, 4, 5],
-        "_src": "arXiv:2612.29037：保留骨干与动作专家架构、单次前向；动作专家 7.74–9.47× 但整策略仅 1.19–1.98×；四项 Franka 真机任务与十步基线相近"
+        "name": "Anneal",
+        "values": [4, 5, 4, 2, 2],
+        "_src": "arXiv:2612.24835：20,000 小时训练标注器，单次前向出双手 3D 姿态+相机轨迹+动作语言（几何强），但本身是标注器而非机器人策略，跨本体/真机针对性弱"
       },
       {
-        "name": "SpikeWAM",
-        "values": [4, 3, 5, 3, 0],
-        "_src": "arXiv:2612.28804：脉冲前向-逆模型 + sigma-delta 冻结视觉编码器，581×  modelled energy、13.4mJ/episode；实验为 LeWM/OGBench 仿真目标达成，未见实体机器人"
+        "name": "HWM-0",
+        "values": [5, 3, 4, 5, 3],
+        "_src": "arXiv:2612.24933：100K+ 小时人类/机器人/仿真统一世界模型，单 checkpoint 跨五个 benchmark、cross-embodiment 部署；真机为演示性验证"
       }
     ]
   },
-  "speedup_logbar": {
-    "title": "省在哪一层：五篇 WAM 工作的成本裁剪点（倍数口径不同，不可横比）",
-    "note": "对数轴仅用于让数量级差异可见。各数字优化的对象不同：训练算力、参数量、反馈延迟、动作专家耗时、想象转移数、建模能耗——倍数越大往往代表优化环节越局部，不等于端到端系统快这么多。来源见今日笔记文献卡片。",
-    "items": [
+  "supervision_funnel": {
+    "title": "从 150 万小时到 8.5 万小时：可用动作监督的蒸馏漏斗",
+    "note": "左：Web-VLA 三阶段时长保留率均为 arXiv:2612.25745 §3.1 原文逐字数字；括号内小时数由 1.5M×保留率派生（末级 85,242.59 小时为原文精确值）。右：五篇论文人类视频语料规模，口径不同（预训练语料/标注器训练数据/异构混合），对数轴仅供量级对照，不可当作同一指标横比。",
+    "funnel": [
       {
-        "label": "WAMology · 训练算力",
-        "layer": "整体训练",
-        "factor": 15,
-        "_src": "arXiv:2612.29375 摘要/§6：1.3B 配方与次优模型相比，机器人阶段训练算力约少 15×（2.5 ZFLOPs vs 约 38 ZFLOPs）"
+        "label": "原始互联网视频",
+        "retain": 100.0,
+        "hours_text": "1.5M h",
+        "_src": "arXiv:2612.25745 §3.1：collect 1.5M hours of Internet videos following HowTo100M pre-filtering protocol"
       },
       {
-        "label": "SwiftWAM · 骨干参数 12.4B→0.85B",
-        "layer": "训练/参数",
-        "factor": 14.6,
-        "_src": "arXiv:2612.29342 摘要/Table 2：0.85B SwiftWAM 匹配或超过 12.4B Fast-WAM；14.6 为 12.4/0.85 的参数量比值（非加速比），原文未把该比值称为 speedup"
+        "label": "Phase1 片段抽取",
+        "retain": 38.14,
+        "hours_text": "≈572K h",
+        "_src": "arXiv:2612.25745 §3.1 Phase1：retaining 38.14% of the raw corpus duration；小时数为 1.5M×38.14% 派生"
       },
       {
-        "label": "Spec-WAM · 真机反馈延迟",
-        "layer": "调度",
-        "factor": 1.78,
-        "_src": "arXiv:2612.29141 §5.5：Franka-FR3 上 OpenWAM 平均延迟 452.24ms → 254.65ms（1.78×），免训练推测式推理"
+        "label": "Phase2 分割+3D重建",
+        "retain": 33.61,
+        "hours_text": "≈504K h",
+        "_src": "arXiv:2612.25745 §3.1 Phase2：retaining 33.61% of the raw corpus duration；小时数为 1.5M×33.61% 派生"
       },
       {
-        "label": "DirectAct · 动作专家耗时",
-        "layer": "动作头",
-        "factor": 9.47,
-        "_src": "arXiv:2612.29037 摘要/Table 7：相对十步 flow matching，真机动作专家加速 9.47×；整策略仅 1.19–1.98×"
+        "label": "Phase3 过滤+重采样",
+        "retain": 5.68,
+        "hours_text": "85,242.59 h",
+        "_src": "arXiv:2612.25745 §3.1 Phase3：41,872,748 episodes, totaling 85,242.59 hours, final duration retention rate of 5.68%"
+      }
+    ],
+    "scale": [
+      {
+        "label": "Web-VLA",
+        "hours": 85000,
+        "note": "预训练语料",
+        "_src": "arXiv:2612.25745 摘要：85K hours distilled with explicit action supervision"
       },
       {
-        "label": "SpikeWAM · 想象转移数",
-        "layer": "视觉/搜索",
-        "factor": 43.9,
-        "_src": "arXiv:2612.28804 摘要/Table 1：Dev-500 上相对默认 LeWM 规划器， imagined transitions 减少 43.9×"
+        "label": "EgoCraft",
+        "hours": 100000,
+        "note": "预训练语料",
+        "_src": "arXiv:2612.29351 摘要：pre-trained on over 100,000 hours of egocentric human videos"
       },
       {
-        "label": "SpikeWAM · 建模能耗",
-        "layer": "视觉/搜索",
-        "factor": 581,
-        "_src": "arXiv:2612.28804 摘要/Table 1：Dev-500 上 modelled energy 降低 581×，13.4mJ/episode；为仿真中的建模能耗估算，非整机功耗实测"
+        "label": "HWM-0",
+        "hours": 100000,
+        "note": "异构混合经验",
+        "_src": "arXiv:2612.24933 摘要：learns from over 100,000 hours of human, robot, and simulated experience"
+      },
+      {
+        "label": "Anneal",
+        "hours": 20000,
+        "note": "标注器训练",
+        "_src": "arXiv:2612.24835 摘要：Scaling training data to 20,000 hours cuts wrist error by 61%"
+      },
+      {
+        "label": "Ego-MINT",
+        "hours": 11128,
+        "note": "异构混合数据",
+        "_src": "arXiv:2612.19892 摘要：trained on 11,128 h of heterogeneous robot and human data"
       }
     ]
   }
