@@ -2,6 +2,13 @@
 
 > 仅记高层执行摘要与跨次复用要点，不放全文。完整规范见仓库 PLAYBOOK.md。
 
+## 2026-12-21
+
+- 产出：`notes/2026-12-21-wam-inference-stack-efficiency.md`（D09，4764 中文字），主线「省掉哪一半」——五篇 12-17 提交的工作（arXiv:2612.29375 WAMology / 2612.29342 SwiftWAM / 2612.29141 Spec-WAM / 2612.29037 DirectAct / 2612.28804 SpikeWAM）把「WAM 太贵」拆成组件必要性地图 + 训练配方/调度/动作头/视觉搜索四条裁剪路线；核心判断是「可删性是工况属性而非组件属性，局部加速倍数不等于端到端收益」。
+- 图：4 张 arXiv 原图（SwiftWAM Fig1、Spec-WAM Fig2、DirectAct Fig3、SpikeWAM Fig2）+ 3 张自绘图表。新增第 8 类 `speedup_logbar`（对数轴成本裁剪倍数图，按环节分层配色 + 口径脚注）；修复 `success_compare` 五组长标签重叠（短标签 + 图例居中 + 图底脚注）。
+- 入库：git push 报 443 Connection reset，直接跑 `python gh_push.py` 兜底成功（124 文件，0 失败）；手动删除远端孤儿 `07_wm_insertion_map.png/svg`；gh api 回读全部通过（远端图表仅剩本期 5 张）。
+- 沉淀进 PLAYBOOK：4 条经验（图注编号陷阱第四次命中 / TikZ-SVG 主图抓不到 / 长标签重叠修复 / HTML 首页无单位如实标注）、1 条进化日志、自绘图表规范新增第 8 类画法。
+
 ## 2026-12-20
 
 - 产出：`notes/2026-12-20-differentiable-wm-humanoid-control.md`（D04，5420 中文字），主线「可微世界模型插进控制回路」——四篇论文（arXiv:2612.23596 Super Visual Mimic / 2612.24638 Motion Priors / 2612.22962 SuperSafe / 2612.23185 Human-Meta-Human-Humanoid）把同一组件分别插在想象训练/梯度桥/安全证书/接触残差四个位置；核心判断是共同假设为「不必生成逼真未来，只需在决策关心的量上局部可微」，真正分歧是可微边界画在哪一层。
@@ -28,9 +35,9 @@
 1. **解释器**：默认 python 3.13 无 matplotlib；跑 `make_charts.py` 必须用 `C:/Users/卒星轩/AppData/Local/Programs/Python/Python310/python.exe`。`fetch_paper_figs.py` / `sync_to_github.py` 用默认 python 即可。
 2. **归档**：生成图表后跑 `python <Python310> make_charts.py --archive <今日slug>`，笔记插图一律用自己目录 `assets/charts/` 的快照，勿用全局路径。
 3. **图注编号**：figs_manifest.json 的 `figN` 是抓取序号，以 caption_en 内「Figure N」为原文编号，且开图肉眼核对。
-4. **去重**：已收录清单现含 12-17（Agentic Robotics/Harness, D03）、12-18（动作表征, D01）、12-19（视觉先验接口层, D02）、12-20（可微世界模型人形全身控制, D04）；7 天内勿让这四主题再做主角。
+4. **去重**：已收录清单现含 12-17（Agentic Robotics/Harness, D03）、12-18（动作表征, D01）、12-19（视觉先验接口层, D02）、12-20（可微世界模型人形全身控制, D04）、12-21（WAM 推理栈效率, D09）；7 天内勿让这五主题再做主角。
 5. **push**：git push 大概率失败（可能是 443 重置，也可能是 fetch first 远端领先），不要重试，直接 `python gh_push.py`（约 8 分钟）。注意 gh_push 不删远端孤儿文件，本地清理掉的旧图表仍留远端，需手动 `gh api -X DELETE .../contents/<path> -f sha=<sha>`。
 6. **大文件同步**：PLAYBOOK.md 的 base64 超过命令行长度限制（Argument list too long），必须用 Python 构造 JSON 经 `--input -` 管道传给 `gh api -X PUT`，勿用 `-f content=`。
-7. **图表清理**：make_charts.py 已在 main() 与 --archive 前清空旧图，全局 assets/charts 只反映最新一期；图表类型现有 7 类（01-04 + 05 metric_mismatch + 06 interface_ladder + 07 wm_insertion_map），当天无对应数据就别在 data.json 放该 key，不要硬凑。
+7. **图表清理**：make_charts.py 已在 main() 与 --archive 前清空旧图，全局 assets/charts 只反映最新一期；图表类型现有 8 类（01-04 + 05 metric_mismatch + 06 interface_ladder + 07 wm_insertion_map + 08 speedup_logbar），当天无对应数据就别在 data.json 放该 key，不要硬凑。数据里没有 speedup_logbar 时该图不生成。
 8. **机构核实**：arXiv abs 页不列单位，WebFetch HTML 首页逐字取作者单位；正文 Table caption 与数值比摘要更适合核对细节数字。
 9. **孤儿图表**：gh_push 不删远端文件；每次 push 后检查远端 `assets/charts/`，把本地已清理的旧图用 `gh api -X DELETE` 带 sha 删除（12-19 的 05、12-20 的 06 都出现过）。
