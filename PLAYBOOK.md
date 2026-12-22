@@ -287,6 +287,7 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 2026-12-22 | 单位核实新位置：arXiv HTML 末尾的「Contributors and Affiliations」段落会完整列出机构（EgoCraft 的 AgiBot/清华/北航/上交/中科院/Maniformer 就在这里），比首页作者行更全；部分论文首页只给编号（Anneal 的「1,2」）且正文不展开映射，此时只写首页已逐字出现的机构，不推测编号对应。 |
 | 2026-12-22 | 数字核实技巧：对关键数字用 WebFetch 让工具「search full text for these specific numbers and quote verbatim context」，能一次拿到 §3.1 的 38.14%/33.61%/5.68% 与 Table 2 全表，比逐段翻页高效；但 π0.5 等基线的绝对分数常在 Figure 里而非表格，原文未列出就如实写「未列，不引用」。 |
 | 2026-12-22 | 生成图表前 data.json 的口径脚注若写死上一期内容会被沿用（success_compare 脚注曾残留「WAMology 删组件」字样）。已把脚注改为从 data.json 的 success_compare_note 字段读取，新增 optional 字段即可，不再改脚本硬编码。 |
+| 2026-12-22 | 孤儿图表再次出现：gh_push 不删远端文件，昨日 08_speedup_logbar.png/svg 仍留在远端 assets/charts/（本地已清空）。push 后回读须检查该目录，用 `gh api -X DELETE ... -f sha=<sha>` 逐文件删；本期已删 08 的 png/svg。 |
 
 ---
 
