@@ -2,6 +2,13 @@
 
 > 仅记高层执行摘要与跨次复用要点，不放全文。完整规范见仓库 PLAYBOOK.md。
 
+## 2026-12-22
+
+- 产出：`notes/2026-12-22-human-video-supervision.md`（D08，5894 中文字），主线「把人类视频编译成机器人动作」——五篇 12-12~12-17 提交的工作（arXiv:2612.25745 Web-VLA / 2612.29351 EgoCraft / 2612.19892 Ego-MINT / 2612.24835 Anneal / 2612.24933 HWM-0）把「人类视频→机器人动作」从采集问题变成编译问题，分别在几何层/语义层/行为词表层/标注器层/世界模型层给出五个编译目标；核心判断是「胜负手从采更多数据转移到编译成哪种监督信号，抽象层选择是工况-dependent 取舍」。反共识点：主动丢弃数据（EgoCraft 只留 L1-L2、Web-VLA 只留 5.68%）与编译器本身值得单独 scale（Anneal 20K h wrist error −61% 未饱和）。
+- 图：4 张 arXiv 原图（Web-VLA Fig2 数据流水线、EgoCraft Fig4 动作分级+VQA、Ego-MINT Fig1 行为词表、Anneal Fig1 标注器 teaser）+ 3 张自绘图表。新增第 9 类 `supervision_funnel`（三阶段留存率对数轴漏斗 + 跨论文数据规模双 panel）；修复 success_compare 脚注硬编码上一期内容 bug（改为 data.json 的 success_compare_note 字段读取）。
+- 入库：git push 报 fetch first，直接跑 `python gh_push.py` 兜底成功（147 文件 0 失败）；回读发现远端孤儿 08_speedup_logbar.png/svg，已用 gh api -X DELETE 带 sha 删除；PLAYBOOK 经验账本补充条目后单独 PUT 同步。gh api 回读全部通过（远端笔记/assets/图表/README/PLAYBOOK/index 均含当天更新）。
+- 沉淀进 PLAYBOOK：5 条经验（图注编号陷阱第五次命中 / HTML 末尾 Contributors and Affiliations 取全机构 / WebFetch 全文搜数字逐字引用 / 图注脚注数据驱动 / 孤儿图表再删）、1 条进化日志、自绘图表规范新增第 9 类画法。
+
 ## 2026-12-21
 
 - 产出：`notes/2026-12-21-wam-inference-stack-efficiency.md`（D09，4764 中文字），主线「省掉哪一半」——五篇 12-17 提交的工作（arXiv:2612.29375 WAMology / 2612.29342 SwiftWAM / 2612.29141 Spec-WAM / 2612.29037 DirectAct / 2612.28804 SpikeWAM）把「WAM 太贵」拆成组件必要性地图 + 训练配方/调度/动作头/视觉搜索四条裁剪路线；核心判断是「可删性是工况属性而非组件属性，局部加速倍数不等于端到端收益」。
