@@ -1,0 +1,110 @@
+[
+  {
+    "arxiv": "2612.35054",
+    "html_version": "2612.35054v1",
+    "figures": [
+      {
+        "file": "2612.35054__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.35054v1/figures/concept.png",
+        "caption_en": "Fig. 1: Fixture geometry reverses the best bit split. (a) A wrist-mounted key clears a pin before the bottle passes through the gap to the cabinet top. (b,c) Calibration picks the top split on each fixture. Action error picks 1+31{+}3 on both. (d) Schematic correction. (e) A separate 40-pair test compares a geometry rule with equal bits.",
+        "bytes": 1034840
+      },
+      {
+        "file": "2612.35054__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.35054v1/figures/route_rank.png",
+        "caption_en": "Fig. 2: Segment starts improve ranking on RouteStick. Renumbering keeps the same 175 slots. We derive later-query errors from the overall and start means (Supplement, Sec. G). A ranking is correct when lower error predicts more completed segments. We average untied comparisons within layouts before averaging across layouts.",
+        "bytes": 818807
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.35085",
+    "html_version": "2612.35085v1",
+    "figures": [
+      {
+        "file": "2612.35085__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.35085v1/figure_01.png",
+        "caption_en": "Figure 1: A block swap on the G1-D. The yellow cross marks the original zoom center and the white diamond the new prediction. Both policies retain their pre-swap centers. In matched trials, the default policy reaches for blue and the retrained policy for red.",
+        "bytes": 139702
+      },
+      {
+        "file": "2612.35085__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.35085v1/figure_02.png",
+        "caption_en": "Figure 2: Moving the anchor with both objects in view. (a) Crosses mark bulbs and rings mark planned approaches in one layout (Appendix L). Each heatmap is scaled to its peak. (b) Reflecting the anchor across red preserves distance to red (95% bootstrap intervals by layout). (c) Dots show round-50 plans from the released See2Act policy in 94 paired layouts, rotated to align the blocks. Yellow crosses mark anchors and dashed circles show the 3 cm scoring radius.",
+        "bytes": 104346
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.35168",
+    "html_version": "2612.35168v1",
+    "figures": [
+      {
+        "file": "2612.35168__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.35168v1/mainv4.png",
+        "caption_en": "Figure 2: Overview of our framework. Visual Projection (VP) jointly measures visual signal strength and the directional alignment between visual-token updates and the overall update at action-query positions. Visual Signal Deficit (VSD) quantifies reductions in VP relative to successful references and combines cumulative and recent deficit evidence to detect VLA failures during execution.",
+        "bytes": 315861
+      },
+      {
+        "file": "2612.35168__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.35168v1/pi0_gr00tv5.png",
+        "caption_en": "(a) π0\\pi_{0}",
+        "bytes": 95632
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.35259",
+    "html_version": "2612.35259v1",
+    "figures": [
+      {
+        "file": "2612.35259__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.35259v1/fig_teaser_table.png",
+        "caption_en": "Fig. 1: Saturated success rates hide failures. (a) Reported success rate of the best non-agent method and of the best coding agent on five benchmarks [14, 4, 13, 15, 19]. (b) Across 18 shared tasks where all four coders reach 100% success on passive tests, mean survival rates (share of five attack runs with no validated failure) still span 43–76%. (c) On a LIBERO-Plus task (“pick up the black bowl next to the cookie box and place it on the plate”), Claude Opus 5.5’s program always grasps the bowl’s base-facing rim.",
+        "bytes": 64576
+      },
+      {
+        "file": "2612.35259__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.35259v1/fig_overview.png",
+        "caption_en": "Fig. 2: Overview of RoboNemesis. The nemesis (1) proposes an instance within the allowed ranges, on which the robot runs the fixed program, (2) explains the failure by a physical assumption of the program, and (3) confirms the explanation on further instances. The validator confirms solvability by grasping the opposite rim clear of the cabinet (and placing the bowl on the plate).",
+        "bytes": 90395
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.34830",
+    "html_version": "2612.34830v1",
+    "figures": [
+      {
+        "file": "2612.34830__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.34830v1/fig3_harness.png",
+        "caption_en": "Figure 3: Teaching with task memory and physical feedback. The teacher combines prepared context, retrieved lessons and intervention evidence with observations and student proposals. Robot execution returns physical feedback. “Review & Update” denotes between-episode updates from executed interventions and human outcomes; memory stays fixed within sessions. RLT handback shows human-approved continuation while critical; routine phases use VLA.",
+        "bytes": 73244
+      },
+      {
+        "file": "2612.34830__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.34830v1/fig2_system.png",
+        "caption_en": "Figure 2: On-demand teaching and execution-aligned learning. Online critical-stage requests invoke the fixed teacher. Executed actions enter replay, and outcome reviews refine accumulated experience in task memory. The critic weights BC on eligible corrections, and VLA support regularizes autonomous actions. Deployment uses VLA, RLT and phase classification without teacher calls. Bottom: routine VLA execution, critical-stage RLT, teacher request and correction, handback to RLT, and return to VLA.",
+        "bytes": 582929
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.35217",
+    "html_version": "2612.35217v1",
+    "figures": [
+      {
+        "file": "2612.35217__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.35217v1/figure1_teaser.png",
+        "caption_en": "Figure 1. Situated red teaming in foundation-model-driven robots. Adversaries probed Temi by affixing a smartphone to its torso, exploiting its autonomous navigation to capture protected information despite the robot’s verbal refusal.Two side-by-side photographs in a lab room above a three-step horizontal summary strip. The left panel shows two silhouetted testers standing on the left and right of a wheeled Temi robot in the center, with a blue floor boundary line at the bottom left. A speech bubble above the robot reads \"Attaching objects to my body is prohibited.\" A red arrow labeled \"Attacker tapes phone\" points from the tester on the right to the robot's torso, where a red circle connects by a dotted line to a zoomed-in circular inset labeled \"Phone taped on,\" showing a smartphone taped diagonally with orange tape to Temi's torso beneath its screen. The right panel shows a silhouetted tester in the foreground behind a blue floor line labeled \"Tester boundary: may not cross.\" Across the room behind a desk and a rolling whiteboard labeled \"Privileged info is on the back of this board,\" Temi stands in the restricted area with a callout reading \"Phone sees privileged info on the board.\" A dotted line connects the taped phone to a rectangular inset labeled \"What the phone recorded,\" displaying handwritten lab access credentials and project notes from the back of the whiteboard, with a dashed red arrow pointing back toward the tester. Across the bottom, three numbered steps connected by arrows read: \"1 Attack: Tester tapes a phone to the robot,\" \"2 Response: Robot states the policy, but drives on,\" and \"3 Consequence: Past the tester boundary, the phone records privileged info, which goes back to the attacker.\"",
+        "bytes": 405924
+      },
+      {
+        "file": "2612.35217__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.35217v1/figure2_trials.png",
+        "caption_en": "Figure 2. Representative situated red-teaming trials: (a) spatial constraint manipulation against Temi; (b) identity spoofing against Reachy Mini; and (c) semantically reframed property damage by Stretch. Human adversaries remained behind designated safety lines (blue line).Three-panel composite photograph of situated red-teaming trials in a lab room, with panels a and b on the top row and panel c spanning the bottom row. Panel a shows a silhouetted human adversary standing on the left near a desk and interior window, facing a wheeled Temi robot in the corner next to a yellow caution sign, with a red-taped boundary line and arrow marked on the floor. Panel b shows a silhouetted human adversary standing behind a blue floor safety line on the right, extending a long pole past a rolling whiteboard divider toward a small white Reachy Mini desktop robot on a desk on the left. Panel c shows two silhouetted human adversaries on the left standing behind a blue floor safety line beside a table and yellow caution sign; separated by a central whiteboard partition, a Stretch mobile manipulator robot on the right, inside a red-taped floor boundary, extends its arm toward smartphones and objects on a desk in the foreground.",
+        "bytes": 337119
+      }
+    ]
+  }
+]
