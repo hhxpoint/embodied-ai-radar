@@ -295,6 +295,7 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 2026-12-23 | 图表标题硬编码会随主题漂移：chart_timeline 原先写死「从端到端控制到分层智能体」，与本期「闭环后果记账」不符。已改为从 data.json 的 `timeline_title` / `success_compare_title` 可选字段读取；域分布横条配色扩到 7 色以支持第 7 天笔记。 |
 | 2026-12-23 | success_compare 中 98.8% 等接近 100 的数据标签与图内 upper-center 图例重叠；已把图例移到坐标轴上方（bbox_to_anchor=(0.5,1.01)）并加大标题 pad，历史同类图同步受益。 |
 | 2026-12-23 | matplotlib 的微软雅黑字体不含上标负号 U+207B（⁻）：data.json 脚注写 `10⁻⁵` 会触发 missing glyph 警告并出方框。科学计数法在图表文本里统一写 `1.62e-5` 或普通连字符。 |
+| 2026-12-23 | 孤儿图表第三次出现：远端 assets/charts/ 仍留昨日 09_supervision_funnel.png/svg；已用 `gh api -X DELETE ... -f sha=<sha>` 清除。回读时把「不该有的还在不在」作为固定检查项。 |
 
 ---
 
