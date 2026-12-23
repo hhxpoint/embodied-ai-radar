@@ -1,187 +1,126 @@
 {
-  "_note": "本期 2026-12-22：人类视频到机器人动作监督的五条抽象层（Web-VLA / EgoCraft / Ego-MINT / Anneal / HWM-0）。每个数值的 _src 写明 arXiv 原文位置与口径；派生绝对值（如 1.5M×保留率）在 _src 显式标注为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-23：从开环动作误差到闭环后果的六篇工作（2612.35054 / 2612.35085 / 2612.35168 / 2612.35259 / 2612.34830 / 2612.35217）。每个数值的 _src 写明 arXiv 原文位置与口径；归一化与派生量均在 _src 显式标注为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
-    {
-      "name": "Agentic Robotics 与 Harness (D03)",
-      "count": 1,
-      "_src": "2026-12-17 笔记主领域（历史快照已归档）"
-    },
-    {
-      "name": "视觉-语言-动作模型 VLA (D01)",
-      "count": 1,
-      "_src": "2026-12-18 笔记主领域（历史快照已归档）"
-    },
-    {
-      "name": "世界模型与世界动作模型 WAM (D02)",
-      "count": 1,
-      "_src": "2026-12-19 笔记主领域（历史快照已归档）"
-    },
-    {
-      "name": "人形机器人与全身控制 (D04)",
-      "count": 1,
-      "_src": "2026-12-20 笔记主领域（历史快照已归档）"
-    },
-    {
-      "name": "效率与边缘部署 (D09)",
-      "count": 1,
-      "_src": "2026-12-21 笔记主领域（历史快照已归档）"
-    },
-    {
-      "name": "数据集、Benchmark 与评测 (D08)",
-      "count": 1,
-      "_src": "今日 2026-12-22 笔记主领域 D08：五篇都以『人类视频如何变成机器人监督信号』为核心，主领域归入数据集与评测"
-    }
+    {"name": "Agentic Robotics 与 Harness (D03)", "count": 1, "_src": "2026-12-17 笔记主领域（历史快照已归档）"},
+    {"name": "视觉-语言-动作模型 VLA (D01)", "count": 1, "_src": "2026-12-18 笔记主领域（历史快照已归档）"},
+    {"name": "世界模型与世界动作模型 WAM (D02)", "count": 1, "_src": "2026-12-19 笔记主领域（历史快照已归档）"},
+    {"name": "人形机器人与全身控制 (D04)", "count": 1, "_src": "2026-12-20 笔记主领域（历史快照已归档）"},
+    {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域（历史快照已归档）"},
+    {"name": "数据集、Benchmark 与评测 (D08)·12-22", "count": 1, "_src": "2026-12-22 笔记主领域（历史快照已归档）"},
+    {"name": "数据集、Benchmark 与评测 (D08)·12-23", "count": 1, "_src": "今日 2026-12-23 笔记主领域 D08：六篇共同把『成功率/动作误差』换为『闭环后果与可恢复性』，属评测协议与失效度量，与主领域 D08 一致；主题与 12-22 的人类视频监督编译不同"}
   ],
-  "success_compare_note": "四组均为 Web-VLA 同一 RoboTwin 2.0 C2R 基准内的消融比较，基线/方法口径见今日笔记；各组仅改动一个变量（数据来源/RSI/训练阶段），但绝对成功率仍受共同基线影响，跨期图表不可横比。",
+  "success_compare_note": "前两组为 PARIS 教师禁用下的五任务 250 次试验成功率；后两组为 VSD 的失败检测 balanced accuracy（bACC，非任务成功率）。四组任务、指标与基线均不同，不可横向比较绝对值；每组只在自身协议内对照。",
   "success_compare": [
     {
-      "label": "Web-VLA\n从零训练 vs 完整",
-      "baseline": 38.8,
-      "method": 76.22,
-      "_src": "arXiv:2612.25745 §5.1 与 Table 2：同一 RoboTwin 2.0 C2R 50 任务平均，从零训练 38.80% vs 完整 Web-VLA 76.22%"
+      "label": "PARIS vs GSBR\n无纠错 (250次)",
+      "baseline": 76.8,
+      "method": 98.8,
+      "_src": "arXiv:2612.34830 §4.2 与 Table 1：四个物理任务族 + 仿真插销各 50 次，教师禁用，Full PARIS 247/250=98.8% vs GSBR 无纠错 192/250=76.8%（+22.0pp）"
     },
     {
-      "label": "第三人称消融\nEgo Only vs Ego+Exo",
-      "baseline": 57.06,
-      "method": 65.02,
-      "_src": "arXiv:2612.25745 Table 2：均无 RSI、均 10% replay，唯一差别是 Stage 1 用 Ego Only 57.06% 还是 Ego+Exo 65.02%，第三人称视频净贡献 +7.96pp"
+      "label": "PARIS vs π0.5\n微调基线 (250次)",
+      "baseline": 73.2,
+      "method": 98.8,
+      "_src": "arXiv:2612.34830 §4.2 与 Table 1：同上五任务协议，任务微调 π0.5 基线 183/250=73.2% vs Full PARIS 98.8%（+25.6pp）"
     },
     {
-      "label": "RSI 消融\n无 RSI vs 完整",
-      "baseline": 65.02,
-      "method": 76.22,
-      "_src": "arXiv:2612.25745 Table 2：同为 Ego+Exo 与 10% replay，去掉 agent-guided RSI 65.02% vs 完整 76.22%"
+      "label": "VSD vs Mahalanobis\nRoboTwin π0 (bACC)",
+      "baseline": 84.26,
+      "method": 94.91,
+      "_src": "arXiv:2612.35168 Table 1：RoboTwin 上 π0 策略（SR 72.00%）失败检测 bACC，Mahalanobis 84.26% vs VSD 94.91%；无额外神经检测器训练"
     },
     {
-      "label": "中期训练消融\n仅 Stage1 vs S1+S2",
-      "baseline": 54.24,
-      "method": 65.02,
-      "_src": "arXiv:2612.25745 Table 2：Stage 1 Only(Ego+Exo) 54.24% vs Stage 1+Stage 2(Ego+Exo,10% replay) 65.02%"
+      "label": "VSD vs PCA-KMeans\n真机 π0.5 (bACC)",
+      "baseline": 79.24,
+      "method": 90.50,
+      "_src": "arXiv:2612.35168 Figure 4 真机双臂三阶段任务：π0.5（SR 67.86%）失败检测 bACC，PCA-KMeans 79.24% vs VSD 90.50%（+11.26pp，原文述最强基线 +11.3pp）"
     }
   ],
+  "success_compare_title": "闭环诊断与纠错带来的增益 · 方法 vs 基线（前两项成功率、后两项 bACC，不可横比）",
+  "timeline_title": "度量范式演进 · 从固定集成功率到闭环后果记账",
   "timeline": [
     {
       "year": 2023.0,
       "y": 0.35,
-      "label": "遥操作示范为主",
-      "_src": "领域背景定性归纳，非本期论文数字；Web-VLA §1 将 teleoperation 列为高成本、低场景覆盖的传统来源"
+      "label": "固定测试集成功率",
+      "_src": "领域背景定性归纳；arXiv:2612.35259 §1 指出机器人基准长期以固定实例上的成功率排序策略"
     },
     {
       "year": 2025.0,
       "y": -0.35,
-      "label": "第一人称视频+重定向",
-      "_src": "领域背景定性归纳；EgoCraft §1 与 Ego-MINT §1 均把 egocentric video 作为上一阶段主流低成本来源"
+      "label": "基准饱和与程序过拟合",
+      "_src": "领域背景定性归纳；arXiv:2612.35259 Fig.1 显示编码智能体在五个基准上逼近 100% 成功率，固定集失去排序力"
     },
     {
-      "year": 2026.29,
+      "year": 2026.975,
       "y": 0.35,
-      "label": "3D 先验+大规模过滤",
-      "_src": "arXiv:2612.25745（2026-12-16 提交）：1.5M→85K 小时，3D 手部运动估计+质量过滤+分布重采样；定性定位"
+      "label": "主动测试与在线失败检测",
+      "_src": "arXiv:2612.35259 / 2612.35168（2026-12-21 提交）：nemesis+validator 主动构造有效失败；VP/VSD 无训练检测动作视觉信号亏空；定性定位"
     },
     {
-      "year": 2026.96,
+      "year": 2026.985,
       "y": -0.35,
-      "label": "世界模型当标注器（本期）",
-      "_src": "arXiv:2612.24835 / 2612.24933（2026-12-15 提交）：冻结世界模型单次前向产出几何+语义监督；定性归纳，非论文数字"
+      "label": "按闭环后果记账（本期）",
+      "_src": "arXiv:2612.35054 / 2612.35085 / 2612.34830 / 2612.35217（2026-12-21 提交）：以 (GJ/τ)²、自证视角、按需纠错与具身红队重定义可靠性；定性归纳，非论文数字"
     }
   ],
   "radar": {
-    "_note": "0-5 为定性归纳示意（数据规模/几何监督/语义监督/跨本体/真机验证），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
+    "_note": "0-5 为定性归纳示意（闭环后果建模 / 在线可诊断性 / 主动测试与攻击 / 纠错恢复 / 部署零额外开销），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
     "dims": [
-      "人类视频数据规模",
-      "几何监督强度",
-      "语义监督强度",
-      "跨本体泛化",
-      "真机验证"
+      "闭环后果建模",
+      "在线可诊断性",
+      "主动测试/攻击",
+      "纠错与恢复",
+      "部署零额外开销"
     ],
     "series": [
       {
-        "name": "Web-VLA",
-        "values": [5, 5, 3, 5, 4],
-        "_src": "arXiv:2612.25745：85K 小时带 3D 手部姿态的互联网数据（几何强），事件级文本描述（语义中），RoboTwin C2R 76.22% 与桌臂/灵巧手真机 OOD"
+        "name": "Action Error ≠ Consequence",
+        "values": [5, 3, 2, 2, 5],
+        "_src": "arXiv:2612.35054：推导 (GJ/τ)² 闭环逆向注水规则并在 2-byte 记忆/码本上验证后果反转；本身是记忆分配规则，不含主动攻击或在线纠错执行"
       },
       {
-        "name": "EgoCraft",
-        "values": [5, 3, 5, 3, 4],
-        "_src": "arXiv:2612.29351：100K+ 小时第一人称 + 33.18M VQA 对（语义强）、动作分级 L1-L2 过滤（几何中），RoboCasa365 58.56% 与真机灵巧操作"
+        "name": "Self-Fulfilling Views",
+        "values": [4, 4, 3, 3, 4],
+        "_src": "arXiv:2612.35085：诊断主动视角造成的自证捷径（19/20、480/480），用 anchor conflict 重训修复；诊断与修复均依赖训练侧改数据，不改部署接口"
       },
       {
-        "name": "Ego-MINT",
-        "values": [4, 3, 4, 5, 4],
-        "_src": "arXiv:2612.19892：11,128 小时异构数据，人手映射虚拟夹爪 + 粗到细行为词表，LIBERO/RoboTwin/RoboCasa365 OOD 更强"
+        "name": "When Visual Signals Fade",
+        "values": [3, 5, 1, 3, 5],
+        "_src": "arXiv:2612.35168：training-free VP/VSD 读 action-query 视觉更新，真机 bACC 90.50%，并演示 VSD 引导的自改进；不做主动对抗测试"
       },
       {
-        "name": "Anneal",
-        "values": [4, 5, 4, 2, 2],
-        "_src": "arXiv:2612.24835：20,000 小时训练标注器，单次前向出双手 3D 姿态+相机轨迹+动作语言（几何强），但本身是标注器而非机器人策略，跨本体/真机针对性弱"
+        "name": "RoboNemesis",
+        "values": [5, 4, 5, 1, 5],
+        "_src": "arXiv:2612.35259：nemesis 构造有效失败 + validator 验证可解，490 个满分程序 66%-75% 被攻破；定位测试/评测而非在线修复"
       },
       {
-        "name": "HWM-0",
-        "values": [5, 3, 4, 5, 3],
-        "_src": "arXiv:2612.24933：100K+ 小时人类/机器人/仿真统一世界模型，单 checkpoint 跨五个 benchmark、cross-embodiment 部署；真机为演示性验证"
+        "name": "PARIS",
+        "values": [5, 4, 1, 5, 4],
+        "_src": "arXiv:2612.34830：按需教师纠错 + critic 加权 BC 更新 RLT，教师禁用 247/250=98.8%，部署 0 teacher calls（但需保留 RLT 与阶段分类器）"
+      },
+      {
+        "name": "Agents of Chaos",
+        "values": [5, 4, 5, 2, 3],
+        "_src": "arXiv:2612.35217：两周 8 队 78 次现场人类红队，55 次（70.5%）触发约束违背；提供审计协议与数据集，修复非本文重点"
       }
     ]
   },
-  "supervision_funnel": {
-    "title": "从 150 万小时到 8.5 万小时：可用动作监督的蒸馏漏斗",
-    "note": "左：Web-VLA 三阶段时长保留率均为 arXiv:2612.25745 §3.1 原文逐字数字；括号内小时数由 1.5M×保留率派生（末级 85,242.59 小时为原文精确值）。右：五篇论文人类视频语料规模，口径不同（预训练语料/标注器训练数据/异构混合），对数轴仅供量级对照，不可当作同一指标横比。",
-    "funnel": [
-      {
-        "label": "原始互联网视频",
-        "retain": 100.0,
-        "hours_text": "1.5M h",
-        "_src": "arXiv:2612.25745 §3.1：collect 1.5M hours of Internet videos following HowTo100M pre-filtering protocol"
-      },
-      {
-        "label": "Phase1 片段抽取",
-        "retain": 38.14,
-        "hours_text": "≈572K h",
-        "_src": "arXiv:2612.25745 §3.1 Phase1：retaining 38.14% of the raw corpus duration；小时数为 1.5M×38.14% 派生"
-      },
-      {
-        "label": "Phase2 分割+3D重建",
-        "retain": 33.61,
-        "hours_text": "≈504K h",
-        "_src": "arXiv:2612.25745 §3.1 Phase2：retaining 33.61% of the raw corpus duration；小时数为 1.5M×33.61% 派生"
-      },
-      {
-        "label": "Phase3 过滤+重采样",
-        "retain": 5.68,
-        "hours_text": "85,242.59 h",
-        "_src": "arXiv:2612.25745 §3.1 Phase3：41,872,748 episodes, totaling 85,242.59 hours, final duration retention rate of 5.68%"
-      }
-    ],
-    "scale": [
-      {
-        "label": "Web-VLA",
-        "hours": 85000,
-        "note": "预训练语料",
-        "_src": "arXiv:2612.25745 摘要：85K hours distilled with explicit action supervision"
-      },
-      {
-        "label": "EgoCraft",
-        "hours": 100000,
-        "note": "预训练语料",
-        "_src": "arXiv:2612.29351 摘要：pre-trained on over 100,000 hours of egocentric human videos"
-      },
-      {
-        "label": "HWM-0",
-        "hours": 100000,
-        "note": "异构混合经验",
-        "_src": "arXiv:2612.24933 摘要：learns from over 100,000 hours of human, robot, and simulated experience"
-      },
-      {
-        "label": "Anneal",
-        "hours": 20000,
-        "note": "标注器训练",
-        "_src": "arXiv:2612.24835 摘要：Scaling training data to 20,000 hours cuts wrist error by 61%"
-      },
-      {
-        "label": "Ego-MINT",
-        "hours": 11128,
-        "note": "异构混合数据",
-        "_src": "arXiv:2612.19892 摘要：trained on 11,128 h of heterogeneous robot and human data"
-      }
-    ]
+  "metric_reversal": {
+    "title": "度量反转：开环动作误差更小，闭环后果反而更差",
+    "note": "左：arXiv:2612.35054 Table II / §IV-B，RoboMME RouteStick 的两种压缩记忆；纵轴为各指标内以该指标较大值=100 的归一化（派生，仅用于显示排序交叉），真实原值标于点旁，箭头表示指标越优方向。右：arXiv:2612.35054 §VI-B，3+1（偏路线）相对 1+3（偏腕角）的无接触放置增益随夹具几何从 +52.08pp 反转为 −10.42pp（交互 +62.50pp，p=1.62e-5）。",
+    "slope": {
+      "metrics": ["段首选靶误差\n(mm ↓)", "全段平均误差\n(mm ↓)", "完成回合\n(/128 ↑)"],
+      "series": [
+        {"name": "175 重编号槽位", "values": [25.41, 9.85, 53], "_src": "arXiv:2612.35054 Table II / §IV-B：Renumbered 175，段首 25.41mm、全段平均 9.85mm、完成 53/128"},
+        {"name": "16 原始槽位", "values": [31.13, 7.84, 17], "_src": "arXiv:2612.35054 Table II / §IV-B：Original 16，段首 31.13mm、全段平均 7.84mm、完成 17/128"}
+      ]
+    },
+    "reversal": {
+      "labels": ["夹具 A\n窄轨 / 小销", "夹具 B\n宽轨 / 大销"],
+      "values": [52.08, -10.42],
+      "interaction": 62.50,
+      "_src": "arXiv:2612.35054 §VI-B：+52.08pp 与 −10.42pp 为 3+1 相对 1+3 的无接触放置率差，交互 +62.50pp [42.57, 82.43]，p=1.62×10⁻⁵"
+    }
   }
 }
