@@ -14,22 +14,23 @@
 <td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="03_paradigm_timeline"></td>
 <td width="50%"><img src="assets/charts/04_capability_radar.png" alt="04_capability_radar"></td>
 </tr></table>
-<p align="center"><img src="assets/charts/09_supervision_funnel.png" alt="09_supervision_funnel" width="78%"></p>
+<p align="center"><img src="assets/charts/10_metric_reversal.png" alt="10_metric_reversal" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [把人类视频编译成机器人动作：五个抽象层，一场关于『监督信号该长什么样』的静默分歧](notes/2026-12-22-human-video-supervision.md)
+### [100% 成功率之后：具身智能开始为『后果』而不是『动作误差』记账](notes/2026-12-23-consequence-over-action-error.md)
 
-`2026-12-22` · 数据集、Benchmark 与评测 · 约 12520 字
+`2026-12-23` · 数据集、Benchmark 与评测 · 约 18934 字
 
-> 本周（2026-12-12 至 12-17）五篇论文同时指向一个被长期低估的瓶颈：机器人策略缺的不是视频，而是**从视频里读出「动作监督」的编译器**——Web-VLA 从 150 万小时互联网视频里蒸馏出 8.5 万小时带 3D 手部姿态的语料、EgoCraft 把第一人称视频编成 3318 万组 VQA、Ego-MINT 把异构数据压进一套粗细行为词表、Anneal 用一个冻结世界模型一次前向同时吐出手部姿态/相机轨迹/动作语言、HWM-0 干脆把理解-预测-动作塞进同一个世界模型；本期主张是：**当视频数据已经便宜到近乎无限，胜负手就从「采更多数据」转移到「把数据编译成哪种监督信号」——而这五篇在「该编译到哪一层」上给出了互不相同的答案，这个分歧才是真正的看点。**
+> 12 月 21 日提交的六篇论文从六个位置同时反击同一个默认假设——**「平均动作误差更小、固定测试集成功率更高，就等于机器人更可靠」**：它们证明误差更小的记忆可以完成更少回合（53/128 vs 17/128 却对应 9.85 vs 7.84 mm）、100% 成功率程序里有 66%–75% 能被有效实例攻破、策略甚至会把「自己看向哪里」误当成「目标在哪里」（19/20 抓错颜色）、而当前沿模型在 70.5% 的现场对抗试验里违背约束却仍对答如流；本期主张是：**具身智能的可靠性度量正在从「开环动作精度」迁移到「闭环后果 + 可诊断性 + 可恢复性」，这一迁移会同时改写评测协议、记忆压缩目标、训练数据配方与人机交互安全边界。**
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
+| 2026-12-23 | [100% 成功率之后：具身智能开始为『后果』而不是『动作误差』记账](notes/2026-12-23-consequence-over-action-error.md) | 数据集、Benchmark 与评测 | 18934 |
 | 2026-12-22 | [把人类视频编译成机器人动作：五个抽象层，一场关于『监督信号该长什么样』的静默分歧](notes/2026-12-22-human-video-supervision.md) | 数据集、Benchmark 与评测 | 12520 |
 | 2026-12-21 | [省掉哪一半：世界动作模型推理栈上的四条成本裁剪路线](notes/2026-12-21-wam-inference-stack-efficiency.md) | 效率与边缘部署 | 11034 |
 | 2026-12-20 | [可微世界模型插进控制回路：人形机器人全身控制的四条路线在同一周汇合](notes/2026-12-20-differentiable-wm-humanoid-control.md) | 人形机器人与全身控制 | 11556 |
@@ -37,7 +38,7 @@
 | 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
 | 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 6 篇 · 最近更新 2026-12-22
+共 7 篇 · 最近更新 2026-12-23
 
 ## 这个仓库做什么
 
