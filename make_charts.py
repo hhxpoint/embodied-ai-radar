@@ -70,7 +70,7 @@ def chart_domain_distribution(d):
     names = [x["name"] for x in items][::-1]
     vals = [x["count"] for x in items][::-1]
     fig, ax = plt.subplots(figsize=(9, 5.2))
-    bars = ax.barh(names, vals, color=[BLUE, TEAL, PURPLE, ORANGE, PINK, GREY][: len(vals)])
+    bars = ax.barh(names, vals, color=[BLUE, TEAL, PURPLE, ORANGE, PINK, GREY, "#0891b2"][: len(vals)])
     for b, v in zip(bars, vals):
         ax.text(v + 0.05, b.get_y() + b.get_height() / 2, str(v), va="center", color=INK, fontsize=11, fontweight="bold")
     ax.set_xlabel("笔记篇数", color=INK)
@@ -98,14 +98,16 @@ def chart_success_compare(d):
     ax.set_xticklabels(labels, fontsize=8.5)
     ax.set_ylabel("成功率 (%)", color=INK)
     ax.set_ylim(0, 108)
-    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=9)
-    ax.set_title("本期论文关键成功率 · 方法 vs 基线（注意基准口径不同）", color=INK, fontsize=14, fontweight="bold", loc="left", pad=14)
+    # 图例置于坐标轴上方，避免与 98.8% 等接近 100 的数据标签重叠（2026-12-23 修复）
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=9)
+    ax.set_title(d.get("success_compare_title", "本期论文关键成功率 · 方法 vs 基线（注意基准口径不同）"),
+                 color=INK, fontsize=13.5, fontweight="bold", loc="left", pad=30)
     style(ax)
     # 标签/口径说明放到图底脚注，避免数据与 x 轴文字相互覆盖（2026-12-21 修复）
     # 口径说明从 data.json 读取，避免写死上一期内容（2026-12-22 修复：脚注曾残留 WAMology 字样）
     note = d.get("success_compare_note", "每组均为同一任务/协议内的比较；跨组基准不同，不可横向比较绝对值。")
     fig.text(0.01, 0.015, note, color=INK, fontsize=8.5)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.tight_layout(rect=(0, 0.06, 1, 0.96))
     save(fig, "02_success_compare.png")
 
 
@@ -122,7 +124,8 @@ def chart_timeline(d):
     ax.set_yticks([])
     ax.axhline(0, color=GREY, linewidth=2, zorder=1)
     ax.set_xlabel("年份", color=INK)
-    ax.set_title("具身智能范式演进 · 从端到端控制到分层智能体", color=INK, fontsize=14, fontweight="bold", loc="left", pad=14)
+    ax.set_title(d.get("timeline_title", "具身智能范式演进 · 从端到端控制到分层智能体"),
+                 color=INK, fontsize=14, fontweight="bold", loc="left", pad=14)
     style(ax)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", visible=False)
@@ -404,6 +407,72 @@ def chart_metric_mismatch(d):
     save(fig, "05_metric_mismatch.png")
 
 
+def chart_metric_reversal(d):
+    """度量反转图（2026-12-23 新增，第 10 类）。
+
+    当论文的核心论断是『开环代理指标（动作误差/固定集成功率）与闭环后果
+    给出相反排序』时，用左 panel 斜率图呈现同一组对象在两个指标上的排序
+    交叉（各指标内以最大值=100 归一化，原始值写在数据标签），右 panel 用
+    正向/反向双柱呈现物理条件变化导致的最优方案翻转。归一化派生值必须在
+    _src 与图底脚注声明，避免被误读为原始分数。
+    """
+    if "metric_reversal" not in d:
+        return
+    cfg = d["metric_reversal"]
+    slope = cfg["slope"]
+    rev = cfg["reversal"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.8), gridspec_kw={"width_ratios": [1.18, 1]})
+
+    # 左：排序交叉斜率图（各指标内以最大值=100 归一化，派生）
+    ax = axes[0]
+    metrics = slope["metrics"]
+    xs = list(range(len(metrics)))
+    colors = [BLUE, ORANGE]
+    for idx, ser in enumerate(slope["series"]):
+        raw = ser["values"]
+        colmax = [max(s["values"][j] for s in slope["series"]) for j in range(len(metrics))]
+        norm = [raw[j] / colmax[j] * 100 for j in range(len(metrics))]
+        ax.plot(xs, norm, marker="o", markersize=9, linewidth=2.6, color=colors[idx], label=ser["name"])
+        for j, (v, nv) in enumerate(zip(raw, norm)):
+            dy = -14 if ((idx == 0 and j == 0) or (idx == 1 and j > 0)) else 8
+            ax.annotate(f"{v:g}", (xs[j], nv), xytext=(0, dy), textcoords="offset points",
+                        ha="center", color=colors[idx], fontsize=9.5, fontweight="bold")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(metrics, fontsize=9.5)
+    ax.set_ylim(0, 122)
+    ax.set_ylabel("各指标内相对最大值 (%) · 派生归一化", color=INK, fontsize=9.5)
+    ax.set_title("左：同一对记忆，误差排序与完成排序交叉", color=INK, fontsize=12, fontweight="bold", loc="left", pad=10)
+    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=9)
+    style(ax)
+    ax.grid(axis="x", visible=False)
+
+    # 右：夹具几何改变导致的最优分配翻转
+    ax = axes[1]
+    vals = rev["values"]
+    y = list(range(len(vals)))
+    bar_colors = [BLUE if v >= 0 else ORANGE for v in vals]
+    ax.barh(y, vals, height=0.46, color=bar_colors)
+    ax.axvline(0, color=INK, linewidth=1.2, alpha=0.7)
+    for i, v in enumerate(vals):
+        ax.text(v + (2.0 if v >= 0 else -2.0), i, f"{v:+.2f}pp", va="center",
+                ha="left" if v >= 0 else "right", color=INK, fontsize=10.5, fontweight="bold")
+    ax.set_yticks(y)
+    ax.set_yticklabels(rev["labels"], fontsize=9.5)
+    ax.invert_yaxis()
+    ax.set_xlim(-26, 68)
+    ax.set_xlabel("3+1（偏路线）相对 1+3（偏腕角）的无接触放置增益 (pp)", color=INK, fontsize=9)
+    ax.set_title(f"右：物理裕度改变，最优 bit 分配反转（交互 +{rev['interaction']:g}pp）",
+                 color=INK, fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    style(ax)
+    ax.grid(axis="y", visible=False)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left")
+    fig.text(0.01, 0.022, cfg["note"], color=INK, fontsize=8.4)
+    fig.tight_layout(rect=(0, 0.09, 1, 0.92))
+    save(fig, "10_metric_reversal.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -430,6 +499,7 @@ def main():
         ("wm_insertion_map", chart_wm_insertion_map),
         ("speedup_logbar", chart_speedup_logbar),
         ("supervision_funnel", chart_supervision_funnel),
+        ("metric_reversal", chart_metric_reversal),
     ]:
         if key in d:
             fn(d)
