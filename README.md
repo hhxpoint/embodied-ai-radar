@@ -7,29 +7,30 @@
 ## 数据速览
 
 <table><tr>
-<td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="01_domain_distribution"></td>
-<td width="50%"><img src="assets/charts/02_success_compare.png" alt="02_success_compare"></td>
+<td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="已收录笔记 · 按子领域分布"></td>
+<td width="50%"><img src="assets/charts/02_success_compare.png" alt="显式接触信号带来的增益 · 方法 vs 基线（任务/指标口径不同，不可横比）"></td>
 </tr></table>
 <table><tr>
-<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="03_paradigm_timeline"></td>
-<td width="50%"><img src="assets/charts/04_capability_radar.png" alt="04_capability_radar"></td>
+<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="接触信号范式演进 · 从视觉隐式拟合到全栈一等公民"></td>
+<td width="50%"><img src="assets/charts/04_capability_radar.png" alt="本期代表工作 · 多维能力对照（定性归纳）"></td>
 </tr></table>
-<p align="center"><img src="assets/charts/10_metric_reversal.png" alt="10_metric_reversal" width="78%"></p>
+<p align="center"><img src="assets/charts/11_contact_clock_ladder.png" alt="第 11 类 · 接触时钟阶梯：五篇把触觉权限放在了哪一层时间尺度" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [100% 成功率之后：具身智能开始为『后果』而不是『动作误差』记账](notes/2026-12-23-consequence-over-action-error.md)
+### [让接触成为一等公民：五篇同日工作正在为具身操作重写感知、表征、控制与时钟](notes/2026-12-24-contact-first-class.md)
 
-`2026-12-23` · 数据集、Benchmark 与评测 · 约 18934 字
+`2026-12-24` · 机器人操作与灵巧手 · 约 17193 字
 
-> 12 月 21 日提交的六篇论文从六个位置同时反击同一个默认假设——**「平均动作误差更小、固定测试集成功率更高，就等于机器人更可靠」**：它们证明误差更小的记忆可以完成更少回合（53/128 vs 17/128 却对应 9.85 vs 7.84 mm）、100% 成功率程序里有 66%–75% 能被有效实例攻破、策略甚至会把「自己看向哪里」误当成「目标在哪里」（19/20 抓错颜色）、而当前沿模型在 70.5% 的现场对抗试验里违背约束却仍对答如流；本期主张是：**具身智能的可靠性度量正在从「开环动作精度」迁移到「闭环后果 + 可诊断性 + 可恢复性」，这一迁移会同时改写评测协议、记忆压缩目标、训练数据配方与人机交互安全边界。**
+> 2026 年 12 月 22 日提交的五篇工作从视频标注、跨传感器表征、多接触代数估计、真机力反馈 RL 与触觉 Agent 五个位置同时行动，把「接触」从视觉端到端策略里一个隐式拟合的副产品，提升为具有独立时间尺度与控制权限的一等信号——胜负手不再是「给 VLA 多塞一路触觉 token」，而是**把触觉权限放在哪一层时钟上**。
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
+| 2026-12-24 | [让接触成为一等公民：五篇同日工作正在为具身操作重写感知、表征、控制与时钟](notes/2026-12-24-contact-first-class.md) | 机器人操作与灵巧手 | 17193 |
 | 2026-12-23 | [100% 成功率之后：具身智能开始为『后果』而不是『动作误差』记账](notes/2026-12-23-consequence-over-action-error.md) | 数据集、Benchmark 与评测 | 18934 |
 | 2026-12-22 | [把人类视频编译成机器人动作：五个抽象层，一场关于『监督信号该长什么样』的静默分歧](notes/2026-12-22-human-video-supervision.md) | 数据集、Benchmark 与评测 | 12520 |
 | 2026-12-21 | [省掉哪一半：世界动作模型推理栈上的四条成本裁剪路线](notes/2026-12-21-wam-inference-stack-efficiency.md) | 效率与边缘部署 | 11034 |
@@ -38,7 +39,7 @@
 | 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
 | 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 7 篇 · 最近更新 2026-12-23
+共 8 篇 · 最近更新 2026-12-24
 
 ## 这个仓库做什么
 
