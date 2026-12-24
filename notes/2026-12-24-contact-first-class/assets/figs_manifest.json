@@ -1,0 +1,86 @@
+[
+  {
+    "arxiv": "2612.37035",
+    "html_version": "2612.37035v1",
+    "figures": [
+      {
+        "file": "2612.37035__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.37035v1/TouchICL-Method.png",
+        "caption_en": "Figure 2: TouchICL framework. (a) CCC selects intervals by coverage gain per token, retaining more endpoints near contact transitions. (b) ARG uses the selected clips, live observations, and execution history to guide the frozen VLM’s choice of coarse or fine motion. (c) During fine motion, a local monitor matches live touch against full-rate demonstrations and interrupts anomalous chunks. The VLM can select a skill proactively and must do so after an interruption. R1–R4 illustrate skills from the evolving library.",
+        "bytes": 909026
+      },
+      {
+        "file": "2612.37035__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.37035v1/visualization.png",
+        "caption_en": "Figure 3: Closed-loop manipulation with tactile feedback. Qualitative comparisons under matched random seeds. (a) Bottle placement with fewer VLM calls. (b) HDMI insertion with high-frequency tactile interruption. (c) Gear assembly with tactile recovery skills. (d) Weight classification via active load verification. Short white dashed arrows show the direction of motion. In (b), dark dashed lines link each contact region to its inset.",
+        "bytes": 957351
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.36765",
+    "html_version": "2612.36765v1",
+    "figures": [
+      {
+        "file": "2612.36765__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.36765v1/caft_overview.png",
+        "caption_en": "Figure 1: Overview of CAFT. Top: sensor-specific raw signals are mapped through calibration into a common contact-force representation; representative O6 and G20 examples are shown. Bottom: fingertip-local sensing-site positions and a measured contact history. Right: a shared encoder produces tactile tokens for downstream manipulation policies. Raw signals are shown only to illustrate the calibration stage; the shared encoder receives calibrated force measurements. The Hall-effect row and normalization inset are conceptual illustrations: Hall-effect sensing is not experimentally evaluated, and all experiments use the shared physical normalization in Sec. 3.2. Hand poses and sensing-site geometry are illustrative.",
+        "bytes": 456057
+      },
+      {
+        "file": "2612.36765__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.36765v1/caft_architecture.png",
+        "caption_en": "Figure 2: CAFT architecture. Calibrated scalar and three-component force arrays are paired with fingertip-local sensing-site positions, availability masks, and observation history. A shared spatial encoder and causal temporal Transformer produce tactile tokens that are integrated into FTP-1 or ACT-based policies. The two policy branches illustrate alternative integrations; sensor arrays are schematic.",
+        "bytes": 206469
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.37032",
+    "html_version": "2612.37032v1",
+    "figures": [
+      {
+        "file": "2612.37032__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.37032v1/overview.png",
+        "caption_en": "Fig. 1: Overview of Touch-AoE. (A) We define the task of predicting the Ego Hand Interface (EHI). (B) FeelFormer estimates four fields from RGB and camera intrinsics. (C) Public data support training and testing. Two systems collect geometric and tactile ground truth for Touch-AoE GT, our independent evaluation set. (D) Bidirectional pairing shares labels across bare and gloved views. (E) FeelFormer Annotations cover 2,000 hours of egocentric video, approximately 500 hours per source. (F) We test whether these annotations make human video useful for dexterous robot learning. Ego pretraining improves both hand pose and tactile response prediction on a real dexterous hand.",
+        "bytes": 235032
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.37085",
+    "html_version": "2612.37085v1",
+    "figures": [
+      {
+        "file": "2612.37085__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.37085v1/Overview.png",
+        "caption_en": "Fig. 1: Overview of ForceSteer for force-aware real-world VLA reinforcement learning. In contact-rich manipulation, visual observations alone are often insufficient to capture fine-grained contact conditions, so the robot must use interaction feedback to adapt its actions during execution. ForceSteer addresses this by incorporating recent force/torque feedback into latent noise steering and compliance control, enabling the frozen VLA policy to be improved through lightweight reinforcement learning. The right panel visualizes the effect of force awareness: compared with vision-only steering, force-conditioned adaptation leads to more stable contact behavior and better regulated interaction forces during manipulation.",
+        "bytes": 262184
+      },
+      {
+        "file": "2612.37085__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.37085v1/Method.png",
+        "caption_en": "Fig. 2: Overview of ForceSteer. Visual observations, proprioceptive states, and recent force/torque measurements are encoded as the context for an autoregressive noise model. A causal Transformer predicts latent noise blocks for the frozen flow-matching VLA generator, which maps the steered noise to a full action horizon before the current action chunk is executed. In parallel, the damping network uses the recent force/torque history to predict a 6-D damping vector for the admittance controller that executes the current action chunk. During training, the action critic’s value estimates are distilled into the noise critic, which guides the joint SAC update of the noise policy and damping network.",
+        "bytes": 151571
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.36878",
+    "html_version": "2612.36878v1",
+    "figures": [
+      {
+        "file": "2612.36878__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.36878v1/algorithm_overview_numbered.png",
+        "caption_en": "Figure 2: Algorithm PPDPR overview. General workflow of the proposed algorithm and key equations employed for a robot arm as part of a humanoid interfacing with the torso via a 6-DOF F/T sensor. Contact points are denoted by 𝒑i\\boldsymbol{p}_{i}, and the corresponding contact wrenches by 𝓕ext,i\\boldsymbol{\\mathcal{F}}_{\\mathrm{ext},i}. The robot measures joint positions 𝒒\\boldsymbol{q}, joint velocities 𝒒˙\\dot{\\boldsymbol{q}}, and estimates generalized external joint forces 𝝉ext\\boldsymbol{\\tau}_{\\mathrm{ext}}. The robot also maintains knowledge of its surface geometry 𝓢\\boldsymbol{\\mathcal{S}}, where index ii refers to the surface of link ii only. Contact links lil_{i} are validated by intersecting the force line of action, given by (𝑺​(𝒇)T)#​𝒎+λ​𝒇\\left(\\boldsymbol{S}(\\boldsymbol{f})^{\\mathrm{T}}\\right)^{\\#}\\boldsymbol{m}+\\lambda\\boldsymbol{f}, with the corresponding link surface 𝓢li\\boldsymbol{\\mathcal{S}}_{l_{i}}. The Jacobians 𝑱⁡(li)\\boldsymbol{J}(l_{i}) associated with the verified contact links are employed to estimate the contact wrenches 𝓕ext,i=(𝒇ext,iT𝒎ext,iT)T\\boldsymbol{\\mathcal{F}}_{\\mathrm{ext},i}=\\begin{pmatrix}\\boldsymbol{f}_{\\mathrm{ext},i}^{\\mathrm{T}}&\\boldsymbol{m}_{\\mathrm{ext},i}^{\\mathrm{T}}\\end{pmatrix}^{\\mathrm{T}}, and the resulting force lines of action are further intersected with the contact link geometry to determine the final contact location.",
+        "bytes": 314864
+      },
+      {
+        "file": "2612.36878__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.36878v1/technology_roadmap.png",
+        "caption_en": "Figure 1: Evolution of physical interaction capabilities. In the top row, the monitoring capabilities required to achieve various interaction capabilities are presented from left to right in order of increasing complexity and capability. These capabilities are mapped to corresponding technical requirements, which are then associated with current and future robot classes based on their tactile sensing configurations and the algorithms necessary to fully exploit them. The bottom row highlights commercially available systems representative of these robot classes, where applicable. (A) Illustrates current generations of robotic systems. (B) Depicts envisioned future generations capable of fully leveraging the potential of the proposed approach. While the figure primarily focuses on robotic arms, as these represent the most commonly available commercial systems, the outlined capabilities are equally applicable to more complex platforms, such as humanoids.",
+        "bytes": 473057
+      }
+    ]
+  }
+]
