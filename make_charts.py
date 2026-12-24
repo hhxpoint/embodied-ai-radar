@@ -70,7 +70,7 @@ def chart_domain_distribution(d):
     names = [x["name"] for x in items][::-1]
     vals = [x["count"] for x in items][::-1]
     fig, ax = plt.subplots(figsize=(9, 5.2))
-    bars = ax.barh(names, vals, color=[BLUE, TEAL, PURPLE, ORANGE, PINK, GREY, "#0891b2"][: len(vals)])
+    bars = ax.barh(names, vals, color=[BLUE, TEAL, PURPLE, ORANGE, PINK, GREY, "#0891b2", "#b45309"][: len(vals)])
     for b, v in zip(bars, vals):
         ax.text(v + 0.05, b.get_y() + b.get_height() / 2, str(v), va="center", color=INK, fontsize=11, fontweight="bold")
     ax.set_xlabel("笔记篇数", color=INK)
@@ -473,6 +473,60 @@ def chart_metric_reversal(d):
     save(fig, "10_metric_reversal.png")
 
 
+def chart_contact_clock_ladder(d):
+    """接触时钟阶梯图（2026-12-24 新增，第 11 类）。
+
+    当本期多篇论文的共同论断是「触觉的价值取决于它落在哪个时间尺度的控制环上」
+    时，用对数轴时间尺度阶梯 + 双环连接线 + 原文关键增益，直接可视化跨论文的
+    「离线监督 → 策略 token → 反射中断 → 底层顺应」分工。换算得到的秒数必须在
+    _src 与脚注里显式标注派生，且明确横轴不是性能分数、不可横比。
+    """
+    if "contact_clock_ladder" not in d:
+        return
+    cfg = d["contact_clock_ladder"]
+    items = cfg["items"]
+    palette = [PURPLE, ORANGE, TEAL, BLUE]
+    fig, ax = plt.subplots(figsize=(13.5, 6.0))
+    y = list(range(len(items)))
+    for i, (it, col) in enumerate(zip(items, palette)):
+        t = it["t"]
+        if "t2" in it:
+            # 同一框架的快慢双环：用横向连线连接反射时钟与慢环时钟
+            ax.plot([t, it["t2"]], [i, i], color=col, lw=6, alpha=0.30,
+                    solid_capstyle="round", zorder=2)
+            ax.scatter([t, it["t2"]], [i, i], s=150, color=col, zorder=4, edgecolors="white", linewidths=1.2)
+            ax.text(t, i - 0.24, f"{t:g} s", ha="center", va="top", color=INK,
+                    fontsize=9, fontweight="bold")
+            ax.text(it["t2"], i - 0.24, f"{it['t2']:g} s", ha="center", va="top", color=INK,
+                    fontsize=9, fontweight="bold")
+            xend = it["t2"]
+        else:
+            ax.plot([1e-3, t], [i, i], color=col, lw=6, alpha=0.28,
+                    solid_capstyle="round", zorder=2)
+            ax.scatter([t], [i], s=190, color=col, zorder=4, edgecolors="white", linewidths=1.2)
+            ax.text(t, i - 0.24, it["t_text"], ha="center", va="top", color=INK,
+                    fontsize=9, fontweight="bold")
+            xend = t
+        # 增益文本放在右侧独立注释列，避免与对数轴数据标签重叠
+        ax.text(2.0e7, i, f"{it['layer']}\n{it['gain']}", va="center", ha="left",
+                color=INK, fontsize=9, fontweight="bold", clip_on=False)
+    ax.set_xscale("log")
+    ax.set_xlim(1e-3, 1.2e7)
+    ax.set_xticks([1e-3, 1e-2, 1e-1, 1, 10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7])
+    ax.set_xticklabels(["1e-3", "1e-2", "0.1", "1", "10", "100", "1e3", "1e4", "1e5", "1e6", "1e7"], fontsize=9)
+    ax.set_yticks(y)
+    ax.set_yticklabels([it["label"] for it in items], fontsize=10)
+    ax.invert_yaxis()
+    ax.set_xlabel("触觉权限生效/聚合的特征时间尺度（秒，对数轴；非性能分数）", color=INK, fontsize=9.5)
+    ax.set_title(cfg["title"], color=INK, fontsize=14, fontweight="bold", loc="left", pad=14)
+    style(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, alpha=0.7)
+    fig.text(0.01, 0.018, cfg["note"], color=INK, fontsize=8.2)
+    fig.tight_layout(rect=(0, 0.11, 0.66, 0.93))
+    save(fig, "11_contact_clock_ladder.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -500,6 +554,7 @@ def main():
         ("speedup_logbar", chart_speedup_logbar),
         ("supervision_funnel", chart_supervision_funnel),
         ("metric_reversal", chart_metric_reversal),
+        ("contact_clock_ladder", chart_contact_clock_ladder),
     ]:
         if key in d:
             fn(d)
