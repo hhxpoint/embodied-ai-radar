@@ -14,6 +14,8 @@
     4. push 失败时打印 gh api 兜底命令，不反复重试
 """
 import argparse
+import html
+import json
 import os
 import re
 import subprocess
@@ -111,6 +113,41 @@ DOMAIN_NAMES = {
 }
 
 
+CHART_LABELS = {
+    "01_domain_distribution": "已收录笔记 · 按子领域分布",
+    "02_success_compare": "本期关键成功率 · 方法 vs 基线（口径不同不可横比）",
+    "03_paradigm_timeline": "具身智能范式演进时间线",
+    "04_capability_radar": "本期代表工作 · 多维能力对照（定性归纳）",
+    "05_metric_mismatch": "指标背离图",
+    "06_interface_ladder": "接口层消融阶梯图",
+    "07_wm_insertion_map": "世界模型插入位置矩阵",
+    "08_speedup_logbar": "成本裁剪倍数图",
+    "09_supervision_funnel": "监督蒸馏漏斗图",
+    "10_metric_reversal": "度量反转图",
+    "11_contact_clock_ladder": "接触时钟阶梯：把触觉权限放在哪一层时间尺度",
+}
+
+
+def chart_label(stem):
+    """图表中文标题：优先取 data.json 当期 title，回退到静态中文名（2026-12-24 进化）。"""
+    data_path = ROOT / "charts" / "data.json"
+    if data_path.exists():
+        try:
+            d = json.loads(data_path.read_text(encoding="utf-8"))
+            key_map = {
+                "02_success_compare": "success_compare_title",
+                "03_paradigm_timeline": "timeline_title",
+                "11_contact_clock_ladder": "contact_clock_ladder",
+            }
+            k = key_map.get(stem)
+            if k and k in d:
+                v = d[k]
+                return v.get("title", v) if isinstance(v, dict) else v
+        except Exception:
+            pass
+    return CHART_LABELS.get(stem, stem)
+
+
 def build_readme(notes):
     total = len(notes)
     latest = notes[0]["date"] if notes else "—"
@@ -138,7 +175,7 @@ def build_readme(notes):
             lines.append('<table><tr>')
             for cf in chart_files[:2]:
                 lines.append(
-                    f'<td width="50%"><img src="assets/charts/{cf.name}" alt="{cf.stem}"></td>'
+                    f'<td width="50%"><img src="assets/charts/{cf.name}" alt="{chart_label(cf.stem)}"></td>'
                 )
             lines.append('</tr></table>')
             rest = chart_files[2:4]
@@ -146,16 +183,16 @@ def build_readme(notes):
                 lines.append('<table><tr>')
                 for cf in rest:
                     lines.append(
-                        f'<td width="50%"><img src="assets/charts/{cf.name}" alt="{cf.stem}"></td>'
+                        f'<td width="50%"><img src="assets/charts/{cf.name}" alt="{chart_label(cf.stem)}"></td>'
                     )
                 lines.append('</tr></table>')
             for cf in chart_files[4:]:
                 lines.append(
-                    f'<p align="center"><img src="assets/charts/{cf.name}" alt="{cf.stem}" width="78%"></p>'
+                    f'<p align="center"><img src="assets/charts/{cf.name}" alt="{chart_label(cf.stem)}" width="78%"></p>'
                 )
         else:
             for cf in chart_files:
-                lines.append(f"![{cf.stem}](assets/charts/{cf.name})")
+                lines.append(f"![{chart_label(cf.stem)}](assets/charts/{cf.name})")
         lines.append("")
         lines.append(
             "<sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>"
@@ -239,8 +276,8 @@ def build_index_html(notes):
     chart_html = ""
     if chart_files:
         cards = "\n".join(
-            f'<figure><img src="../assets/charts/{cf.name}" alt="{cf.stem}">'
-            f'<figcaption>{cf.stem}</figcaption></figure>'
+            f'<figure><img src="../assets/charts/{cf.name}" alt="{html.escape(chart_label(cf.stem), quote=True)}">'
+            f'<figcaption>{html.escape(chart_label(cf.stem))}</figcaption></figure>'
             for cf in chart_files[:5]
         )
         chart_html = (
