@@ -1,5 +1,5 @@
 {
-  "_note": "本期 2026-12-23：从开环动作误差到闭环后果的六篇工作（2612.35054 / 2612.35085 / 2612.35168 / 2612.35259 / 2612.34830 / 2612.35217）。每个数值的 _src 写明 arXiv 原文位置与口径；归一化与派生量均在 _src 显式标注为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-24：把『接触/触觉/力觉』当作一等公民的五篇工作（2612.37035 / 2612.36765 / 2612.37032 / 2612.37085 / 2612.36878，均 2026-12-22 提交）。每个数值的 _src 写明 arXiv 原文位置与口径；由原文数值换算/派生的量显式标注为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
     {"name": "Agentic Robotics 与 Harness (D03)", "count": 1, "_src": "2026-12-17 笔记主领域（历史快照已归档）"},
     {"name": "视觉-语言-动作模型 VLA (D01)", "count": 1, "_src": "2026-12-18 笔记主领域（历史快照已归档）"},
@@ -7,120 +7,150 @@
     {"name": "人形机器人与全身控制 (D04)", "count": 1, "_src": "2026-12-20 笔记主领域（历史快照已归档）"},
     {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域（历史快照已归档）"},
     {"name": "数据集、Benchmark 与评测 (D08)·12-22", "count": 1, "_src": "2026-12-22 笔记主领域（历史快照已归档）"},
-    {"name": "数据集、Benchmark 与评测 (D08)·12-23", "count": 1, "_src": "今日 2026-12-23 笔记主领域 D08：六篇共同把『成功率/动作误差』换为『闭环后果与可恢复性』，属评测协议与失效度量，与主领域 D08 一致；主题与 12-22 的人类视频监督编译不同"}
+    {"name": "数据集、Benchmark 与评测 (D08)·12-23", "count": 1, "_src": "2026-12-23 笔记主领域（历史快照已归档）"},
+    {"name": "机器人操作与灵巧手 (D05)·12-24", "count": 1, "_src": "今日 2026-12-24 笔记主领域 D05：五篇共同把接触/触觉/力觉提升为感知、表征、估计与控制的显式一等信号，属接触丰富操作与灵巧手操作，是 D05 首次作为主领域"}
   ],
-  "success_compare_note": "前两组为 PARIS 教师禁用下的五任务 250 次试验成功率；后两组为 VSD 的失败检测 balanced accuracy（bACC，非任务成功率）。四组任务、指标与基线均不同，不可横向比较绝对值；每组只在自身协议内对照。",
+  "success_compare_note": "六组任务、基线与指标口径均不同，不可横向比较绝对值；每组只在自身协议内对照基线→本文方法。第 6 组是三同时接触的接触位姿与力旋量解析成功率（非操作任务成功率），其余五组为任务成功率。",
   "success_compare": [
     {
-      "label": "PARIS vs GSBR\n无纠错 (250次)",
-      "baseline": 76.8,
-      "method": 98.8,
-      "_src": "arXiv:2612.34830 §4.2 与 Table 1：四个物理任务族 + 仿真插销各 50 次，教师禁用，Full PARIS 247/250=98.8% vs GSBR 无纠错 192/250=76.8%（+22.0pp）"
+      "label": "CAFT+FTP-1\nUniVTAC 仿真",
+      "baseline": 66.67,
+      "method": 95.33,
+      "_src": "arXiv:2612.36765 Abstract 与 Table 1：UniVTAC 六个仿真任务、每任务每策略 100 episodes 的均值成功率，FTP-1 66.67% vs CAFT+FTP-1 95.33%（+28.67pp）"
     },
     {
-      "label": "PARIS vs π0.5\n微调基线 (250次)",
-      "baseline": 73.2,
-      "method": 98.8,
-      "_src": "arXiv:2612.34830 §4.2 与 Table 1：同上五任务协议，任务微调 π0.5 基线 183/250=73.2% vs Full PARIS 98.8%（+25.6pp）"
+      "label": "CAFT+FTP-1\n真机 O6×3",
+      "baseline": 38.33,
+      "method": 53.33,
+      "_src": "arXiv:2612.36765 Abstract 与 Table 4：真机 O6 三项任务各 20 次试验合并成功率 38.33%（23/60）→ 53.33%（32/60）；原文提示 20 次/任务属探索性结果"
     },
     {
-      "label": "VSD vs Mahalanobis\nRoboTwin π0 (bACC)",
-      "baseline": 84.26,
-      "method": 94.91,
-      "_src": "arXiv:2612.35168 Table 1：RoboTwin 上 π0 策略（SR 72.00%）失败检测 bACC，Mahalanobis 84.26% vs VSD 94.91%；无额外神经检测器训练"
+      "label": "TouchICL\n49 仿真任务",
+      "baseline": 78.59,
+      "method": 85.92,
+      "_src": "arXiv:2612.37035 §4.2 与 Table 1(d)：UniVTAC(8)+TacMind(28)+OpenViTac(13) 共 49 任务、每任务 20 rollouts 的三基准非加权均值，GPT-6 Astra 同底座，TacTalent 78.59% vs TouchICL 85.92%"
     },
     {
-      "label": "VSD vs PCA-KMeans\n真机 π0.5 (bACC)",
-      "baseline": 79.24,
-      "method": 90.50,
-      "_src": "arXiv:2612.35168 Figure 4 真机双臂三阶段任务：π0.5（SR 67.86%）失败检测 bACC，PCA-KMeans 79.24% vs VSD 90.50%（+11.26pp，原文述最强基线 +11.3pp）"
+      "label": "TouchICL\n真机 RM75×4",
+      "baseline": 45.0,
+      "method": 85.0,
+      "_src": "arXiv:2612.37035 §4.3 与 Table 6：RealMan RM75 + Daimon 触觉，每任务 5 次共 20 次，9/20=45.0% vs 17/20=85.0%（+40pp）"
+    },
+    {
+      "label": "ForceSteer\n真机五任务",
+      "baseline": 47.3,
+      "method": 81.3,
+      "_src": "arXiv:2612.37085 §4.2 与 Table I：Monte 双臂 xArm，5 项装配/插入任务各 30 次，基础 force-aware VLA（低接触用 ForceVLA、持续力用 TA-VLA）47.3% vs ForceSteer 81.3%（+34.0pp）"
+    },
+    {
+      "label": "PPDPR\n三接触解析",
+      "baseline": 60.1,
+      "method": 94.7,
+      "_src": "arXiv:2612.36878 §5 与 Abstract：Franka Panda 211 次静态接触试验中的三同时接触解析成功率，rm-Code 60.1% vs PPDPR 94.7%（+34.6pp）；非操作任务成功率"
     }
   ],
-  "success_compare_title": "闭环诊断与纠错带来的增益 · 方法 vs 基线（前两项成功率、后两项 bACC，不可横比）",
-  "timeline_title": "度量范式演进 · 从固定集成功率到闭环后果记账",
+  "success_compare_title": "显式接触信号带来的增益 · 方法 vs 基线（任务/指标口径不同，不可横比）",
+  "timeline_title": "接触信号范式演进 · 从视觉隐式拟合到全栈一等公民",
   "timeline": [
     {
-      "year": 2023.0,
+      "year": 2022.0,
       "y": 0.35,
-      "label": "固定测试集成功率",
-      "_src": "领域背景定性归纳；arXiv:2612.35259 §1 指出机器人基准长期以固定实例上的成功率排序策略"
+      "label": "纯视觉端到端策略",
+      "_src": "领域背景定性归纳；arXiv:2612.37085 §1 指出视觉单一噪声引导缺少显式力/力矩反馈，难以刻画细粒度接触动态"
     },
     {
       "year": 2025.0,
       "y": -0.35,
-      "label": "基准饱和与程序过拟合",
-      "_src": "领域背景定性归纳；arXiv:2612.35259 Fig.1 显示编码智能体在五个基准上逼近 100% 成功率，固定集失去排序力"
+      "label": "动作块原子化 + 触觉当 token",
+      "_src": "领域背景定性归纳；arXiv:2612.37035 §1 指出现有触觉 ICL RUA 把触觉作为被动输入 token 追加，仍受块内盲区与上下文密度错配限制"
+    },
+    {
+      "year": 2026.96,
+      "y": 0.35,
+      "label": "接触传感器统一与视频触觉标注",
+      "_src": "arXiv:2612.36765 / 2612.37032（2026-12-22 提交）：跨传感器校准到共同力表示、从第一人称视频预测 EHI 四场；定性定位"
     },
     {
       "year": 2026.975,
-      "y": 0.35,
-      "label": "主动测试与在线失败检测",
-      "_src": "arXiv:2612.35259 / 2612.35168（2026-12-21 提交）：nemesis+validator 主动构造有效失败；VP/VSD 无训练检测动作视觉信号亏空；定性定位"
-    },
-    {
-      "year": 2026.985,
       "y": -0.35,
-      "label": "按闭环后果记账（本期）",
-      "_src": "arXiv:2612.35054 / 2612.35085 / 2612.34830 / 2612.35217（2026-12-21 提交）：以 (GJ/τ)²、自证视角、按需纠错与具身红队重定义可靠性；定性归纳，非论文数字"
+      "label": "按接触时钟重分配控制权限（本期）",
+      "_src": "arXiv:2612.37035 / 2612.37085 / 2612.36878（2026-12-22 提交）：200 ms 块内制动、30 Hz 顺应控制、实时代数多接触估计；定性归纳，非论文数字"
     }
   ],
   "radar": {
-    "_note": "0-5 为定性归纳示意（闭环后果建模 / 在线可诊断性 / 主动测试与攻击 / 纠错恢复 / 部署零额外开销），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
+    "_note": "0-5 为定性归纳示意（跨传感器统一 / 接触时序建模 / 高频闭环响应 / 数据可扩展性 / 部署侵入性低），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
     "dims": [
-      "闭环后果建模",
-      "在线可诊断性",
-      "主动测试/攻击",
-      "纠错与恢复",
-      "部署零额外开销"
+      "跨传感器统一",
+      "接触时序建模",
+      "高频闭环响应",
+      "数据可扩展性",
+      "部署侵入性低"
     ],
     "series": [
       {
-        "name": "Action Error ≠ Consequence",
-        "values": [5, 3, 2, 2, 5],
-        "_src": "arXiv:2612.35054：推导 (GJ/τ)² 闭环逆向注水规则并在 2-byte 记忆/码本上验证后果反转；本身是记忆分配规则，不含主动攻击或在线纠错执行"
+        "name": "Touch-AoE",
+        "values": [4, 5, 1, 5, 4],
+        "_src": "arXiv:2612.37032：EHI 在共享手网格上统一姿态/SIF/接触/相对触觉响应，2,000 h 第一人称视频标注并公开；属离线标注器，不承担在线高频闭环"
       },
       {
-        "name": "Self-Fulfilling Views",
-        "values": [4, 4, 3, 3, 4],
-        "_src": "arXiv:2612.35085：诊断主动视角造成的自证捷径（19/20、480/480），用 anchor conflict 重训修复；诊断与修复均依赖训练侧改数据，不改部署接口"
+        "name": "CAFT",
+        "values": [5, 4, 4, 3, 3],
+        "_src": "arXiv:2612.36765：把 O6 压阻标量法向力与 G20 视触觉三轴力校准到共同力表示 + 9 帧位置历史；需传感器校准与策略内编码器"
       },
       {
-        "name": "When Visual Signals Fade",
-        "values": [3, 5, 1, 3, 5],
-        "_src": "arXiv:2612.35168：training-free VP/VSD 读 action-query 视觉更新，真机 bACC 90.50%，并演示 VSD 引导的自改进；不做主动对抗测试"
+        "name": "PPDPR",
+        "values": [3, 4, 5, 2, 5],
+        "_src": "arXiv:2612.36878：仅用本体感受与已知几何的代数递推，支持任意数量 F/T 传感器，实时多接触解析；需已知运动学/连杆表面几何"
       },
       {
-        "name": "RoboNemesis",
-        "values": [5, 4, 5, 1, 5],
-        "_src": "arXiv:2612.35259：nemesis 构造有效失败 + validator 验证可解，490 个满分程序 66%-75% 被攻破；定位测试/评测而非在线修复"
+        "name": "ForceSteer",
+        "values": [2, 4, 5, 2, 4],
+        "_src": "arXiv:2612.37085：腕部 6 轴 F/T 进入自回归噪声引导与 30 Hz 阻尼顺应控制，冻结底座 VLA 做真机 RL；依赖特定力传感硬件与真机 RL 采样"
       },
       {
-        "name": "PARIS",
-        "values": [5, 4, 1, 5, 4],
-        "_src": "arXiv:2612.34830：按需教师纠错 + critic 加权 BC 更新 RLT，教师禁用 247/250=98.8%，部署 0 teacher calls（但需保留 RLT 与阶段分类器）"
-      },
-      {
-        "name": "Agents of Chaos",
-        "values": [5, 4, 5, 2, 3],
-        "_src": "arXiv:2612.35217：两周 8 队 78 次现场人类红队，55 次（70.5%）触发约束违背；提供审计协议与数据集，修复非本文重点"
+        "name": "TouchICL",
+        "values": [4, 5, 5, 4, 5],
+        "_src": "arXiv:2612.37035：training-free，CCC/ARG/块内 200 ms 中断 + 自进化触觉技能库，49 仿真任务 + 4 真机任务；依赖 GPT-6 Astra 级 VLM 与触觉传感器"
       }
     ]
   },
-  "metric_reversal": {
-    "title": "度量反转：开环动作误差更小，闭环后果反而更差",
-    "note": "左：arXiv:2612.35054 Table II / §IV-B，RoboMME RouteStick 的两种压缩记忆；纵轴为各指标内以该指标较大值=100 的归一化（派生，仅用于显示排序交叉），真实原值标于点旁，箭头表示指标越优方向。右：arXiv:2612.35054 §VI-B，3+1（偏路线）相对 1+3（偏腕角）的无接触放置增益随夹具几何从 +52.08pp 反转为 −10.42pp（交互 +62.50pp，p=1.62e-5）。",
-    "slope": {
-      "metrics": ["段首选靶误差\n(mm ↓)", "全段平均误差\n(mm ↓)", "完成回合\n(/128 ↑)"],
-      "series": [
-        {"name": "175 重编号槽位", "values": [25.41, 9.85, 53], "_src": "arXiv:2612.35054 Table II / §IV-B：Renumbered 175，段首 25.41mm、全段平均 9.85mm、完成 53/128"},
-        {"name": "16 原始槽位", "values": [31.13, 7.84, 17], "_src": "arXiv:2612.35054 Table II / §IV-B：Original 16，段首 31.13mm、全段平均 7.84mm、完成 17/128"}
-      ]
-    },
-    "reversal": {
-      "labels": ["夹具 A\n窄轨 / 小销", "夹具 B\n宽轨 / 大销"],
-      "values": [52.08, -10.42],
-      "interaction": 62.50,
-      "_src": "arXiv:2612.35054 §VI-B：+52.08pp 与 −10.42pp 为 3+1 相对 1+3 的无接触放置率差，交互 +62.50pp [42.57, 82.43]，p=1.62×10⁻⁵"
-    }
+  "contact_clock_ladder": {
+    "title": "第 11 类 · 接触时钟阶梯：五篇把触觉权限放在了哪一层时间尺度",
+    "note": "横轴为各论文触觉权限生效/聚合的特征时间尺度（秒，对数轴），非性能分数、不可横比。Touch-AoE 7.2e6 s 由 2,000 h 换算（派生）、CAFT 0.3 s 由 9 帧@30 Hz 相乘（派生）、TouchICL 0.2 s 为触觉告警后 200 ms 制动窗口而 316.75 s 为 Table 2 报告的 TacMind 每回合实测均值、ForceSteer 0.033 s 由 30 Hz 换算（派生）。PPDPR 仅声明实时代数递推、原文未报毫秒数，故不作横轴定位。",
+    "items": [
+      {
+        "label": "Touch-AoE · 离线视频触觉标注",
+        "t": 7200000.0,
+        "t_text": "2,000 h（7.2e6 s，派生换算）",
+        "layer": "离线监督",
+        "gain": "关节误差 −2.0 mm；cIoU +9.0pp",
+        "_src": "arXiv:2612.37032 Fig.1 caption：FeelFormer Annotations cover 2,000 hours of egocentric video, approximately 500 hours per source；摘要：reduce aligned joint error by 2.0 mm，raise response cIoU by 9.0 percentage points"
+      },
+      {
+        "label": "TouchICL · VLM 慢环 + 反射快环",
+        "t": 0.2,
+        "t2": 316.75,
+        "t_text": "0.2 s 制动 ↔ 316.75 s/回合",
+        "layer": "Agent 反射层",
+        "gain": "告警后制动 +6.86pp；峰值滑移减半",
+        "_src": "arXiv:2612.37035 §5 Table 5：within 200 ms，3.37→1.67 mm、4.38→1.81 deg，SR 68.00→74.86%；Table 2：TouchICL TacMind Time 316.75 s（36.82→13.68 calls 的 TacTalent 对比 737.42 s）"
+      },
+      {
+        "label": "CAFT · 策略内触觉 token 历史",
+        "t": 0.3,
+        "t_text": "9 帧 @ 30 Hz = 0.3 s",
+        "layer": "策略表征层",
+        "gain": "UniVTAC +28.67pp；真机 +15.0pp",
+        "_src": "arXiv:2612.36765 Appendix C.2：CAFT uses a 9-frame history ... History-based inputs are sampled at 30 Hz（0.3 s 为派生乘积）；Table 1：66.67→95.33%；Table 11：Pour Water 60→75%"
+      },
+      {
+        "label": "ForceSteer · 力反馈顺应执行",
+        "t": 0.033333,
+        "t_text": "30 Hz ≈ 0.033 s",
+        "layer": "底层控制层",
+        "gain": "47.3→81.3%；低接触峰值力 −55%",
+        "_src": "arXiv:2612.37085 §4.1：The robot operates at 30 Hz；§4.2：平均 SR 47.3→81.3%，三项低接触平均 MaxF 25.0→11.2 N（下降 55.2%，派生）"
+      }
+    ]
   }
 }
