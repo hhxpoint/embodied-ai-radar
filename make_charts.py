@@ -70,7 +70,9 @@ def chart_domain_distribution(d):
     names = [x["name"] for x in items][::-1]
     vals = [x["count"] for x in items][::-1]
     fig, ax = plt.subplots(figsize=(9, 5.2))
-    bars = ax.barh(names, vals, color=[BLUE, TEAL, PURPLE, ORANGE, PINK, GREY, "#0891b2", "#b45309"][: len(vals)])
+    # 配色循环取色（2026-12-25 改进）：原先硬切片 8 色，第 9 个条目会因颜色数不足报错；改为模循环
+    domain_palette = [BLUE, TEAL, PURPLE, ORANGE, PINK, GREY, "#0891b2", "#b45309", "#4d7c0f", "#9f1239"]
+    bars = ax.barh(names, vals, color=[domain_palette[i % len(domain_palette)] for i in range(len(vals))])
     for b, v in zip(bars, vals):
         ax.text(v + 0.05, b.get_y() + b.get_height() / 2, str(v), va="center", color=INK, fontsize=11, fontweight="bold")
     ax.set_xlabel("笔记篇数", color=INK)
@@ -106,8 +108,13 @@ def chart_success_compare(d):
     # 标签/口径说明放到图底脚注，避免数据与 x 轴文字相互覆盖（2026-12-21 修复）
     # 口径说明从 data.json 读取，避免写死上一期内容（2026-12-22 修复：脚注曾残留 WAMology 字样）
     note = d.get("success_compare_note", "每组均为同一任务/协议内的比较；跨组基准不同，不可横向比较绝对值。")
-    fig.text(0.01, 0.015, note, color=INK, fontsize=8.5)
-    fig.tight_layout(rect=(0, 0.06, 1, 0.96))
+    # 长脚注自动折行并按行数下压底边距（2026-12-25 改进）：原先单行 fig.text 在脚注超过
+    # 约 80 个汉字时会溢出图外被截断；改为 textwrap 折行 + 动态 rect，短脚注行为不变。
+    import textwrap
+    wrapped = textwrap.fill(note, width=76)
+    fig.text(0.01, 0.012, wrapped, color=INK, fontsize=8.3, linespacing=1.4)
+    nlines = wrapped.count("\n") + 1
+    fig.tight_layout(rect=(0, 0.04 + 0.042 * nlines, 1, 0.96))
     save(fig, "02_success_compare.png")
 
 
@@ -527,6 +534,106 @@ def chart_contact_clock_ladder(d):
     save(fig, "11_contact_clock_ladder.png")
 
 
+def chart_rsi_gate_ruler(d):
+    """RSI 闸门与尺子图（2026-12-25 新增，第 12 类）。
+
+    左panel：同一批配置在两把尺子（不限时成功率 vs 有截止时间的 anytime 分数）
+    下的斜率图——若排序交叉，说明「谁是最好的自我改进 harness」取决于计时口径。
+    右panel：哑铃图——横轴为各基座模型的零样本起点，灰点=零样本、蓝点=最佳
+    adaptive harness，箭头长度即 ΔRSI；另用橙色标出低于零样本的反例。
+    两 panel 口径不同、不可横比。数字全部来自 data.json 的 _src。
+    """
+    if "rsi_gate_ruler" not in d:
+        return
+    import textwrap
+
+    cfg = d["rsi_gate_ruler"]
+    ruler = cfg["ruler"]
+    gate = cfg["gate"]
+    colors = {"blue": BLUE, "teal": TEAL, "purple": PURPLE, "orange": ORANGE, "pink": PINK, "grey": GREY}
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.9), gridspec_kw={"width_ratios": [1.05, 1]})
+
+    # 左：两把尺子下的排序交叉（斜率图）
+    ax = axes[0]
+    xs = [0, 1]
+    # 两端数值标签贪心错位（2026-12-25 踩坑）：70.0/69.4/68.1 在纵轴上只差 1.9，
+    # 直接贴点会叠成一团；改为按值排序后保证最小间距并用同色细引线连回数据点。
+    min_gap = 3.8
+    for side in (0, 1):
+        ends = sorted(((p["values"][side], idx) for idx, p in enumerate(ruler["pairs"])), key=lambda t: t[0])
+        placed = []
+        for val, idx in ends:
+            y = val
+            if placed and y < placed[-1] + min_gap:
+                y = placed[-1] + min_gap
+            placed.append(y)
+        for (val, idx), y in zip(ends, placed):
+            p = ruler["pairs"][idx]
+            col = colors.get(p.get("color", "blue"), BLUE)
+            xtext = -0.10 if side == 0 else 1.10
+            ax.annotate(f"{val:g}", (side, val), xytext=(xtext, y), textcoords="data",
+                        ha="right" if side == 0 else "left", va="center", color=col,
+                        fontsize=10.5, fontweight="bold",
+                        arrowprops=dict(arrowstyle="-", color=col, lw=0.8, alpha=0.55,
+                                        shrinkA=2, shrinkB=4) if abs(y - val) > 0.4 else None)
+    for p in ruler["pairs"]:
+        vals = p["values"]
+        col = colors.get(p.get("color", "blue"), BLUE)
+        ax.plot(xs, vals, marker="o", markersize=9, linewidth=2.6, color=col, label=p["name"], zorder=3)
+    lo = min(min(p["values"]) for p in ruler["pairs"])
+    hi = max(max(p["values"]) for p in ruler["pairs"])
+    ax.set_xlim(-0.46, 1.46)
+    ax.set_ylim(max(0, (lo // 10) * 10 - 10), hi + 11)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(ruler["xlabels"], fontsize=10.5)
+    ax.set_ylabel("成功率 / anytime 分数 (%)", color=INK, fontsize=9.5)
+    ax.set_title(ruler["title"], color=INK, fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    ax.legend(frameon=False, loc="lower center", ncol=2, fontsize=8.6)
+    style(ax)
+    ax.grid(axis="x", visible=False)
+
+    # 右：基座能力闸门（哑铃图 + 反例）
+    ax = axes[1]
+    items = gate["items"]
+    for i, it in enumerate(items):
+        zs, best = it["zs"], it["best"]
+        gain = best - zs
+        ax.plot([i, i], [zs, best], color=BLUE, linewidth=5, alpha=0.30, solid_capstyle="round", zorder=2)
+        ax.scatter([i], [zs], s=120, color=GREY, zorder=4, edgecolors="white", linewidths=1.1)
+        ax.scatter([i], [best], s=150, color=BLUE, zorder=4, edgecolors="white", linewidths=1.1)
+        ax.text(i + 0.13, best, f"{best:g}", va="center", ha="left", color=BLUE, fontsize=10.5, fontweight="bold")
+        if gain >= 6:
+            ax.text(i + 0.13, zs + (best - zs) * 0.42, f"ΔRSI +{gain:.1f}pp", va="center", ha="left",
+                    color=INK, fontsize=9.2, fontweight="bold")
+        else:
+            # 增益很小时箭头线段几乎为零，Δ 标签移到右上方，避免与零样本标签相撞
+            ax.text(i + 0.04, best + 3.4, f"ΔRSI +{gain:.1f}pp", va="bottom", ha="left",
+                    color=INK, fontsize=9.2, fontweight="bold")
+        ax.text(i - 0.13, zs, f"零样本 {zs:g}", va="center", ha="right", color=GREY, fontsize=8.8, fontweight="bold")
+    # 反例：Gemini 4 Neon 上的 SEEK 低于零样本
+    neg = gate["negative"]
+    xi = len(items) - 1
+    ax.plot([xi, xi], [neg["zs"], neg["value"]], color=ORANGE, linewidth=3.2, linestyle=(0, (2, 1.4)), zorder=2)
+    ax.scatter([xi], [neg["value"]], s=130, color=ORANGE, zorder=4, edgecolors="white", linewidths=1.1)
+    ax.text(xi + 0.13, neg["value"], f"{neg['name']} {neg['value']:g}（ΔRSI {neg['delta']:g}pp）", va="center", ha="left",
+            color=ORANGE, fontsize=9.2, fontweight="bold")
+    ax.set_xlim(-0.55, len(items) - 0.52 + 0.72)
+    ax.set_ylim(0, 78)
+    ax.set_xticks(list(range(len(items))))
+    ax.set_xticklabels([f"{it['name']}\n最佳 {it['best_name']}" for it in items], fontsize=8.8)
+    ax.set_ylabel("OOD Macro 成功率 (%)", color=INK, fontsize=9.5)
+    ax.set_title(gate["title"], color=INK, fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    style(ax)
+    ax.grid(axis="x", visible=False)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left")
+    wrapped = textwrap.fill(cfg["note"], width=106)
+    fig.text(0.01, 0.02, wrapped, color=INK, fontsize=8.0, linespacing=1.45)
+    nlines = wrapped.count("\n") + 1
+    fig.tight_layout(rect=(0, 0.055 + 0.045 * nlines, 1, 0.92))
+    save(fig, "12_rsi_gate_ruler.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -555,6 +662,7 @@ def main():
         ("supervision_funnel", chart_supervision_funnel),
         ("metric_reversal", chart_metric_reversal),
         ("contact_clock_ladder", chart_contact_clock_ladder),
+        ("rsi_gate_ruler", chart_rsi_gate_ruler),
     ]:
         if key in d:
             fn(d)
