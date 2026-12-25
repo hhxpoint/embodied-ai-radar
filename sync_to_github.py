@@ -125,6 +125,7 @@ CHART_LABELS = {
     "09_supervision_funnel": "监督蒸馏漏斗图",
     "10_metric_reversal": "度量反转图",
     "11_contact_clock_ladder": "接触时钟阶梯：把触觉权限放在哪一层时间尺度",
+    "12_rsi_gate_ruler": "RSI 的闸门与尺子：收益不是 harness 的固有属性",
 }
 
 
@@ -138,6 +139,7 @@ def chart_label(stem):
                 "02_success_compare": "success_compare_title",
                 "03_paradigm_timeline": "timeline_title",
                 "11_contact_clock_ladder": "contact_clock_ladder",
+                "12_rsi_gate_ruler": "rsi_gate_ruler",
             }
             k = key_map.get(stem)
             if k and k in d:
