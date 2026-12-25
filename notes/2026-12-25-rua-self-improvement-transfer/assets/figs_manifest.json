@@ -1,0 +1,62 @@
+[
+  {
+    "arxiv": "2612.37516",
+    "html_version": "2612.37516v1",
+    "figures": [
+      {
+        "file": "2612.37516__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.37516v1/fig2_protocol.png",
+        "caption_en": "Figure 2: Evaluation protocol of RUA-Arena. Harnesses practice on development tasks, after which their artifacts are frozen and evaluated zero-shot on held-out splits through a shared RGB-only interface.",
+        "bytes": 470903
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40549",
+    "html_version": "2612.40549v1",
+    "figures": [
+      {
+        "file": "2612.40549__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40549v1/overview.png",
+        "caption_en": "Fig. 2: The agent works at development time (top), and the resulting program executes without a VLM (bottom). Top: a hypothesis becomes an option, and verification on fresh layouts admits the configuration that contains it, here with at most one episode below 50 points and a higher mean rate than the control (0.602 compared to 0.506 points/s). Bottom: the supervisor σ⁡(s)\\sigma(s) maps the garment state (blue: covered, orange: bare, grey: not seen) to a stage, whose queries return features (circles) or refusals (red).",
+        "bytes": 173694
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40330",
+    "html_version": "2612.40330v1",
+    "figures": [
+      {
+        "file": "2612.40330__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40330v1/figure1.png",
+        "caption_en": "Fig. 1: Overview of STARS*. One frontier model with fixed weights, GPT-6.2 Astra, carries out the disassembly from RGB views and the robot state, with no depth, camera calibration, or force sensing. The core Astra assigns each part to a new Astra, which reads CALIPER, a library of notes and routines, and has three decisions (circled) to reach the start pose. A code-based skill then removes and sorts the part without a model call, and the core Astra checks the result. The model wrote CALIPER in a recursive self-improvement (RSI) loop on one source board and revised it from measured pose errors. A second frontier model, Claude Fable 5.2, audited this process before CALIPER was frozen for testing.",
+        "bytes": 3053651
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.38306",
+    "html_version": "2612.38306v1",
+    "figures": [
+      {
+        "file": "2612.38306__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.38306v1/real_robot_cases.png",
+        "caption_en": "Figure 4: Real-robot execution traces for (a) pipetting and (b) egg placement. Left: the agent’s program. Top rows: the world model 𝒲\\mathcal{W} at each keyframe. Bottom rows: the robot at the same moment, seen by its cameras.",
+        "bytes": 1546544
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40783",
+    "html_version": "2612.40783v1",
+    "figures": [
+      {
+        "file": "2612.40783__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40783v1/fig1_teaser.png",
+        "caption_en": "Figure 1: Obs2Act co-evolves reusable perception tools and task experience from structured execution feedback. Left: the execution agent operates as a tool user that reasons over language, vision, tactile, and force observations to act on the robot. A tool maker (GPT-6 Astra) reviews the resulting execution records, consolidating recurring perception chains into executable tools and routing failures into tool repairs or task-level lessons. Once frozen, both stores transfer without weight updates across camera viewpoints, object layouts, and a lighter executor (Qwen3.8 Flash Next). Right: task success rates across three real-robot tasks against RPent (Harness VLA [35]) after three evolution rounds, across five RoboDojo tasks against the initial configuration (Initial), and on real-robot breakfast preparation with frozen stores under camera and object displacements.",
+        "bytes": 478204
+      }
+    ]
+  }
+]
