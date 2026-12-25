@@ -1,156 +1,139 @@
 {
-  "_note": "本期 2026-12-24：把『接触/触觉/力觉』当作一等公民的五篇工作（2612.37035 / 2612.36765 / 2612.37032 / 2612.37085 / 2612.36878，均 2026-12-22 提交）。每个数值的 _src 写明 arXiv 原文位置与口径；由原文数值换算/派生的量显式标注为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-25：RUA（Robot-Use Agents）的递归自我改进（RSI）能否迁出练习场——五篇 2026-12-22~24 提交的工作（2612.37516 / 2612.40549 / 2612.40330 / 2612.38306 / 2612.40783）。每个数值的 _src 写明 arXiv 原文位置与口径；由原文数值换算/派生的量显式标注为『派生』。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
-    {"name": "Agentic Robotics 与 Harness (D03)", "count": 1, "_src": "2026-12-17 笔记主领域（历史快照已归档）"},
+    {"name": "Agentic Robotics 与 Harness (D03)", "count": 2, "_src": "2026-12-17（Harness 崛起）与 2026-12-25（本期，RSI 迁移考场）两篇笔记主领域均为 D03"},
+    {"name": "数据集、Benchmark 与评测 (D08)", "count": 2, "_src": "2026-12-22（人类视频监督编译）与 2026-12-23（闭环后果记账）两篇笔记主领域"},
     {"name": "视觉-语言-动作模型 VLA (D01)", "count": 1, "_src": "2026-12-18 笔记主领域（历史快照已归档）"},
     {"name": "世界模型与世界动作模型 WAM (D02)", "count": 1, "_src": "2026-12-19 笔记主领域（历史快照已归档）"},
     {"name": "人形机器人与全身控制 (D04)", "count": 1, "_src": "2026-12-20 笔记主领域（历史快照已归档）"},
     {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域（历史快照已归档）"},
-    {"name": "数据集、Benchmark 与评测 (D08)·12-22", "count": 1, "_src": "2026-12-22 笔记主领域（历史快照已归档）"},
-    {"name": "数据集、Benchmark 与评测 (D08)·12-23", "count": 1, "_src": "2026-12-23 笔记主领域（历史快照已归档）"},
-    {"name": "机器人操作与灵巧手 (D05)·12-24", "count": 1, "_src": "今日 2026-12-24 笔记主领域 D05：五篇共同把接触/触觉/力觉提升为感知、表征、估计与控制的显式一等信号，属接触丰富操作与灵巧手操作，是 D05 首次作为主领域"}
+    {"name": "机器人操作与灵巧手 (D05)", "count": 1, "_src": "2026-12-24 笔记主领域（历史快照已归档）"}
   ],
-  "success_compare_note": "六组任务、基线与指标口径均不同，不可横向比较绝对值；每组只在自身协议内对照基线→本文方法。第 6 组是三同时接触的接触位姿与力旋量解析成功率（非操作任务成功率），其余五组为任务成功率。",
+  "success_compare_title": "冻结后的迁移收益 · 练习产物 vs 零样本 / 直接控制（六组口径不同，不可横比）",
+  "success_compare_note": "六组均为各文自身协议内的对照（基线 → 练习/共进化后的冻结产物）；基座、任务、仿真/真机、回合数与统计口径各不相同，不可横比。第 1–3 组为三台基座上零样本 → 最佳 adaptive harness（第 3 组是练习几乎无收益的反例）；第 4 组为真机未见板；第 5 组是换 harness 而非 RSI 产物；第 6 组的 8/15 与 14/15 为 Fig.1 柱内标注；Obs2Act 另在 RoboDojo 上 33.3%→53.3%。",
   "success_compare": [
     {
-      "label": "CAFT+FTP-1\nUniVTAC 仿真",
-      "baseline": 66.67,
-      "method": 95.33,
-      "_src": "arXiv:2612.36765 Abstract 与 Table 1：UniVTAC 六个仿真任务、每任务每策略 100 episodes 的均值成功率，FTP-1 66.67% vs CAFT+FTP-1 95.33%（+28.67pp）"
+      "label": "RUA-Arena\nAstra 零样本→RSI",
+      "baseline": 13.3,
+      "method": 68.9,
+      "_src": "arXiv:2612.37516 Table 2 与 §5.1：GPT-6.3 Astra 上 OOD Macro 成功率（6 个受控 shift 宏平均），Zero-Shot 13.3% vs 最佳 adaptive harness EmbodiedEvo 68.9%（ΔRSI +55.6pp）；每 harness 210 episodes"
     },
     {
-      "label": "CAFT+FTP-1\n真机 O6×3",
-      "baseline": 38.33,
-      "method": 53.33,
-      "_src": "arXiv:2612.36765 Abstract 与 Table 4：真机 O6 三项任务各 20 次试验合并成功率 38.33%（23/60）→ 53.33%（32/60）；原文提示 20 次/任务属探索性结果"
+      "label": "RUA-Arena\nGemini 零样本→RSI",
+      "baseline": 24.4,
+      "method": 48.3,
+      "_src": "arXiv:2612.37516 Table 2 与 §5.1：Gemini 4 Neon 上零样本 24.4% vs 最佳 adaptive harness ENPIRE 48.3%（ΔRSI +23.9pp）；同表 SEEK 12.8%（ΔRSI −11.7pp）为唯一显著低于零样本者"
     },
     {
-      "label": "TouchICL\n49 仿真任务",
-      "baseline": 78.59,
-      "method": 85.92,
-      "_src": "arXiv:2612.37035 §4.2 与 Table 1(d)：UniVTAC(8)+TacMind(28)+OpenViTac(13) 共 49 任务、每任务 20 rollouts 的三基准非加权均值，GPT-6 Astra 同底座，TacTalent 78.59% vs TouchICL 85.92%"
+      "label": "RUA-Arena\nLuna 零样本→RSI",
+      "baseline": 1.7,
+      "method": 2.2,
+      "_src": "arXiv:2612.37516 Table 2 与 §5.1：GPT-6-Luna 上零样本 1.7% vs 最佳 harness EmbodiedEvo 2.2%（ΔRSI +0.6pp）；其余五个 harness 为 0.0–0.6%，原文称 practice brings no measurable benefit"
     },
     {
-      "label": "TouchICL\n真机 RM75×4",
-      "baseline": 45.0,
-      "method": 85.0,
-      "_src": "arXiv:2612.37035 §4.3 与 Table 6：RealMan RM75 + Daimon 触觉，每任务 5 次共 20 次，9/20=45.0% vs 17/20=85.0%（+40pp）"
+      "label": "STARS* 板E\n直接控制→冻结",
+      "baseline": 7.6,
+      "method": 66.2,
+      "_src": "arXiv:2612.40330 §IV-C 与 Table I：未见板 Board E 上到 start pose 的成功率，同一 GPT-6.2 Astra、同样三次决策上限，Direct Control（无 CALIPER）6/79=7.6% vs STARS*（冻结 CALIPER）53/80=66.2%；同表 Harness π0.5 为 3/80=3.8%"
     },
     {
-      "label": "ForceSteer\n真机五任务",
-      "baseline": 47.3,
-      "method": 81.3,
-      "_src": "arXiv:2612.37085 §4.2 与 Table I：Monte 双臂 xArm，5 项装配/插入任务各 30 次，基础 force-aware VLA（低接触用 ForceVLA、持续力用 TA-VLA）47.3% vs ForceSteer 81.3%（+34.0pp）"
+      "label": "WorldRUA\nORA→+世界模型",
+      "baseline": 85.0,
+      "method": 90.6,
+      "_src": "arXiv:2612.38306 Table 2 与 §4.2：RoboTwin 2.0 共 500 episodes，同一 agent 模型 Opus 5.5，最强无世界模型基线 ORA 85.0% vs WorldRUA 90.6%（+5.6pp）；不同 harness 而非 RSI 产物，属『把试错搬进世界模型』的冻结世界记忆路线"
     },
     {
-      "label": "PPDPR\n三接触解析",
-      "baseline": 60.1,
-      "method": 94.7,
-      "_src": "arXiv:2612.36878 §5 与 Abstract：Franka Panda 211 次静态接触试验中的三同时接触解析成功率，rm-Code 60.1% vs PPDPR 94.7%（+34.6pp）；非操作任务成功率"
+      "label": "Obs2Act 真机\n文本记忆→工具",
+      "baseline": 53.3,
+      "method": 93.3,
+      "_src": "arXiv:2612.40783 §4.2 与 Fig. 4：三项真机任务各 5 次共 15 次试验；三次共进化轮后冻结：RPent（Harness VLA，三轮持久文本记忆、原语固定）8/15=53.3% vs Obs2Act 14/15=93.3%（+40.0pp；8/15 与 14/15 见 Fig.1 柱内标注）；每成功 trial 摊销 tokens −44.3%"
     }
   ],
-  "success_compare_title": "显式接触信号带来的增益 · 方法 vs 基线（任务/指标口径不同，不可横比）",
-  "timeline_title": "接触信号范式演进 · 从视觉隐式拟合到全栈一等公民",
+  "timeline_title": "RUA 范式演进 · 从零样本试错到冻结产物接受跨环境迁移考试",
   "timeline": [
     {
-      "year": 2022.0,
+      "year": 2024.0,
       "y": 0.35,
-      "label": "纯视觉端到端策略",
-      "_src": "领域背景定性归纳；arXiv:2612.37085 §1 指出视觉单一噪声引导缺少显式力/力矩反馈，难以刻画细粒度接触动态"
+      "label": "零样本 RUA：模型看屏直接试错",
+      "_src": "定性归纳，年份为示意：arXiv:2612.38306 §1 指出 robot-use agents 无机器人数据、在真机上靠试错学习且每个任务 largely relearn；arXiv:2612.37516 的 Zero-Shot 即无持久状态、不练习的参照点"
     },
     {
-      "year": 2025.0,
+      "year": 2025.4,
       "y": -0.35,
-      "label": "动作块原子化 + 触觉当 token",
-      "_src": "领域背景定性归纳；arXiv:2612.37035 §1 指出现有触觉 ICL RUA 把触觉作为被动输入 token 追加，仍受块内盲区与上下文密度错配限制"
+      "label": "文本记忆脚手架（RPent 类）",
+      "_src": "定性归纳，年份为示意：arXiv:2612.40783 §1–2 把 RPent（Harness VLA）描述为『跨回合累积任务级/全局文本记忆、但感知与控制原语固定』；arXiv:2612.37516 评测六个开源 RSI harness 正是这一类延续"
     },
     {
-      "year": 2026.96,
+      "year": 2026.2,
       "y": 0.35,
-      "label": "接触传感器统一与视频触觉标注",
-      "_src": "arXiv:2612.36765 / 2612.37032（2026-12-22 提交）：跨传感器校准到共同力表示、从第一人称视频预测 EHI 四场；定性定位"
+      "label": "RSI 把练习写成程序 / 工具 / 世界模型",
+      "_src": "定性归纳：arXiv:2612.40549（RSI 改写程序）、2612.40330（自写笔记与例程库 CALIPER）、2612.38306（边做边长世界模型并排练）、2612.40783（共进化感知工具）"
     },
     {
-      "year": 2026.975,
+      "year": 2026.97,
       "y": -0.35,
-      "label": "按接触时钟重分配控制权限（本期）",
-      "_src": "arXiv:2612.37035 / 2612.37085 / 2612.36878（2026-12-22 提交）：200 ms 块内制动、30 Hz 顺应控制、实时代数多接触估计；定性归纳，非论文数字"
+      "label": "冻结产物 · 换环境再考（本期）",
+      "_src": "arXiv:2612.37516（2026-12-22 提交，Practice→Freeze→Transfer，4,410 episodes）、2612.40549 / 2612.40330 / 2612.40783（2026-12-24 提交）；定性归纳"
     }
   ],
   "radar": {
-    "_note": "0-5 为定性归纳示意（跨传感器统一 / 接触时序建模 / 高频闭环响应 / 数据可扩展性 / 部署侵入性低），不是论文原始分数；依据各论文方法与实验设计归纳，见今日笔记文献卡片与边界说明。",
+    "_note": "0–5 为定性归纳示意（迁移证据规模 / 测试期去模型化 / 真机物理验证 / 验证与审计护栏 / 开源与可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
     "dims": [
-      "跨传感器统一",
-      "接触时序建模",
-      "高频闭环响应",
-      "数据可扩展性",
-      "部署侵入性低"
+      "迁移证据规模",
+      "测试期去模型化",
+      "真机物理验证",
+      "验证与审计护栏",
+      "开源与可复现"
     ],
     "series": [
       {
-        "name": "Touch-AoE",
-        "values": [4, 5, 1, 5, 4],
-        "_src": "arXiv:2612.37032：EHI 在共享手网格上统一姿态/SIF/接触/相对触觉响应，2,000 h 第一人称视频标注并公开；属离线标注器，不承担在线高频闭环"
+        "name": "RUA-Arena",
+        "values": [5, 1, 1, 5, 5],
+        "_src": "arXiv:2612.37516：539 实例→4,410 episodes、7 harness×3 基座×6 种 shift + 546 次受控消融（规模 5）；仍以基座模型在线运行（去模型化 1）；纯物理仿真（真机 1）；Freeze 协议+轨迹物理校验+53 个 shift 防作弊（护栏 5）；项目页与 GitHub 均已公开（开源 5）"
       },
       {
-        "name": "CAFT",
-        "values": [5, 4, 4, 3, 3],
-        "_src": "arXiv:2612.36765：把 O6 压阻标量法向力与 G20 视触觉三轴力校准到共同力表示 + 9 帧位置历史；需传感器校准与策略内编码器"
+        "name": "LoopRUA",
+        "values": [2, 5, 1, 5, 1],
+        "_src": "arXiv:2612.40549：35 队排行榜、3 个隐藏布局与本地评估（规模 2）；测试程序 20 Hz、CPU 中位 4.9 ms、不调用 VLM（去模型化 5）；Isaac Sim 6.0.1 仿真（真机 1）；验证门拒掉 15 项提交修改中的 7 项+人工监督（护栏 5）；未给出代码或项目页链接（开源 1）"
       },
       {
-        "name": "PPDPR",
-        "values": [3, 4, 5, 2, 5],
-        "_src": "arXiv:2612.36878：仅用本体感受与已知几何的代数递推，支持任意数量 F/T 传感器，实时多接触解析；需已知运动学/连杆表面几何"
+        "name": "STARS*",
+        "values": [3, 2, 5, 4, 2],
+        "_src": "arXiv:2612.40330：源板+5 块未见板共 331 次 approach、5 类元件（规模 3）；新 Astra 至多 3 次决策后交给无模型调用的技能（去模型化 2）；UR5e+Robotiq 2F-85 真机、无仿真（真机 5）；Claude Fable 5.2 逐轮审计防泄漏+冻结+位姿误差复核（护栏 4）；仅项目页、未给出代码仓库链接（开源 2）"
       },
       {
-        "name": "ForceSteer",
-        "values": [2, 4, 5, 2, 4],
-        "_src": "arXiv:2612.37085：腕部 6 轴 F/T 进入自回归噪声引导与 30 Hz 阻尼顺应控制，冻结底座 VLA 做真机 RL；依赖特定力传感硬件与真机 RL 采样"
+        "name": "WorldRUA",
+        "values": [4, 2, 4, 4, 2],
+        "_src": "arXiv:2612.38306：RoboTwin 2.0 500 episodes + LIBERO-PRO + 真机 12 次（规模 4）；测试期仍调用 LLM，但排练在模型内完成（去模型化 2）；双机械臂 ARX X5 三项多阶段任务（真机 4）；间隙/不确定性裕度排练审查+95.3% 步可行统计（护栏 4）；仅项目页、未给出代码仓库链接（开源 2）"
       },
       {
-        "name": "TouchICL",
-        "values": [4, 5, 5, 4, 5],
-        "_src": "arXiv:2612.37035：training-free，CCC/ARG/块内 200 ms 中断 + 自进化触觉技能库，49 仿真任务 + 4 真机任务；依赖 GPT-6 Astra 级 VLM 与触觉传感器"
+        "name": "Obs2Act",
+        "values": [2, 1, 5, 3, 1],
+        "_src": "arXiv:2612.40783：真机 15 次试验+RoboDojo 5 任务+UniVTAC 5 seeds（规模 2）；仍由执行器 VLM 调用工具（去模型化 1）；三项真机任务（真机 5）；可执行工具自检+Blackboard 验证结果留痕+冻结（护栏 3）；未见项目页或代码链接（开源 1）"
       }
     ]
   },
-  "contact_clock_ladder": {
-    "title": "第 11 类 · 接触时钟阶梯：五篇把触觉权限放在了哪一层时间尺度",
-    "note": "横轴为各论文触觉权限生效/聚合的特征时间尺度（秒，对数轴），非性能分数、不可横比。Touch-AoE 7.2e6 s 由 2,000 h 换算（派生）、CAFT 0.3 s 由 9 帧@30 Hz 相乘（派生）、TouchICL 0.2 s 为触觉告警后 200 ms 制动窗口而 316.75 s 为 Table 2 报告的 TacMind 每回合实测均值、ForceSteer 0.033 s 由 30 Hz 换算（派生）。PPDPR 仅声明实时代数递推、原文未报毫秒数，故不作横轴定位。",
-    "items": [
-      {
-        "label": "Touch-AoE · 离线视频触觉标注",
-        "t": 7200000.0,
-        "t_text": "2,000 h（7.2e6 s，派生换算）",
-        "layer": "离线监督",
-        "gain": "关节误差 −2.0 mm；cIoU +9.0pp",
-        "_src": "arXiv:2612.37032 Fig.1 caption：FeelFormer Annotations cover 2,000 hours of egocentric video, approximately 500 hours per source；摘要：reduce aligned joint error by 2.0 mm，raise response cIoU by 9.0 percentage points"
-      },
-      {
-        "label": "TouchICL · VLM 慢环 + 反射快环",
-        "t": 0.2,
-        "t2": 316.75,
-        "t_text": "0.2 s 制动 ↔ 316.75 s/回合",
-        "layer": "Agent 反射层",
-        "gain": "告警后制动 +6.86pp；峰值滑移减半",
-        "_src": "arXiv:2612.37035 §5 Table 5：within 200 ms，3.37→1.67 mm、4.38→1.81 deg，SR 68.00→74.86%；Table 2：TouchICL TacMind Time 316.75 s（36.82→13.68 calls 的 TacTalent 对比 737.42 s）"
-      },
-      {
-        "label": "CAFT · 策略内触觉 token 历史",
-        "t": 0.3,
-        "t_text": "9 帧 @ 30 Hz = 0.3 s",
-        "layer": "策略表征层",
-        "gain": "UniVTAC +28.67pp；真机 +15.0pp",
-        "_src": "arXiv:2612.36765 Appendix C.2：CAFT uses a 9-frame history ... History-based inputs are sampled at 30 Hz（0.3 s 为派生乘积）；Table 1：66.67→95.33%；Table 11：Pour Water 60→75%"
-      },
-      {
-        "label": "ForceSteer · 力反馈顺应执行",
-        "t": 0.033333,
-        "t_text": "30 Hz ≈ 0.033 s",
-        "layer": "底层控制层",
-        "gain": "47.3→81.3%；低接触峰值力 −55%",
-        "_src": "arXiv:2612.37085 §4.1：The robot operates at 30 Hz；§4.2：平均 SR 47.3→81.3%，三项低接触平均 MaxF 25.0→11.2 N（下降 55.2%，派生）"
-      }
-    ]
+  "rsi_gate_ruler": {
+    "title": "第 12 类 · RSI 的闸门与尺子：收益不是 harness 的固有属性",
+    "note": "左panel：arXiv:2612.37516 Table C.2 与 D.1（GPT-6.3 Astra）。两把尺子均为原文定义：不限时成功率 vs anytime 分数 AT-SR(600)=s·max(0,1−t/T)，T=600 s；Table C.2 为每 harness 210 episodes 的 time-aware 结果，Table D.1 为 6-family 面板（每条件 36 个留出 episode）。右panel：同文 Table 2 的 OOD Macro 成功率，灰点=零样本、蓝点=最佳 adaptive harness，箭头为 ΔRSI；橙点为 Gemini 上显著低于零样本的 SEEK。两 panel 口径不同，不可横比。",
+    "ruler": {
+      "title": "左：换一把计时尺子，两对排序同时交叉",
+      "xlabels": ["不限时成功率 (%)", "AT-SR(600) anytime 分数"],
+      "pairs": [
+        {"name": "EmbodiedEvo", "values": [70.0, 43.1], "color": "blue", "_src": "arXiv:2612.37516 Table C.2：Astra 上 210 episodes，Untimed SR 70.0%，AT-SR(600) 43.1%；Table D.1 标准配置为 61.1/40.9（不同子集，故此处采用 C.2 全量行）"},
+        {"name": "RPent", "values": [68.1, 47.7], "color": "teal", "_src": "arXiv:2612.37516 Table C.2：Astra 上 210 episodes，Untimed SR 68.1%，AT-SR(600) 47.7%；原文 §5.3 称其不限时略逊于 EmbodiedEvo 但领先所有 time-aware 指标"},
+        {"name": "Astra·标准推理", "values": [61.1, 40.9], "color": "purple", "_src": "arXiv:2612.37516 Table D.1：EmbodiedEvo + GPT-6.3 Astra + medium（标准）推理，6-family 面板 OOD SR 61.1%，AT-SR_OOD(600) 40.9%，平均回合 237.8 s"},
+        {"name": "Astra·高推理", "values": [69.4, 26.6], "color": "orange", "_src": "arXiv:2612.37516 Table D.1 与 §5.4：同一配置改为 high reasoning effort，OOD SR 69.4%（+8.3pp），AT-SR_OOD(600) 26.6%（−14.3pp），平均回合 440.3 s；每条件 36 个留出 episode，方向一致但置信区间宽"}
+      ]
+    },
+    "gate": {
+      "title": "右：基座能力闸门，ΔRSI 从 −11.7 到 +55.6pp",
+      "items": [
+        {"name": "GPT-6-Luna", "zs": 1.7, "best": 2.2, "best_name": "EmbodiedEvo", "_src": "arXiv:2612.37516 Table 2：Zero-Shot 1.7%，最高 harness EmbodiedEvo 2.2%，其余 0.0–0.6%"},
+        {"name": "GPT-6.3 Astra", "zs": 13.3, "best": 68.9, "best_name": "EmbodiedEvo", "_src": "arXiv:2612.37516 Table 2：Zero-Shot 13.3%，最高 EmbodiedEvo 68.9%（RPent 67.2%、ENPIRE 56.7%）"},
+        {"name": "Gemini 4 Neon", "zs": 24.4, "best": 48.3, "best_name": "ENPIRE", "_src": "arXiv:2612.37516 Table 2：Zero-Shot 24.4%，最高 ENPIRE 48.3%（RoboRSI 46.1%、EmbodiedEvo 43.3%、RPent 41.1%）"}
+      ],
+      "negative": {"name": "SEEK", "zs": 24.4, "value": 12.8, "delta": -11.7, "_src": "arXiv:2612.37516 Table 2 与 Table C.6：Gemini 4 Neon 上 SEEK 的 OOD Macro 12.8%，ΔRSI −11.7pp，p=0.006；ASPIRE 18.3%（ΔRSI −6.1pp）亦低于零样本"}
+    }
   }
 }
