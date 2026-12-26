@@ -126,6 +126,7 @@ CHART_LABELS = {
     "10_metric_reversal": "度量反转图",
     "11_contact_clock_ladder": "接触时钟阶梯：把触觉权限放在哪一层时间尺度",
     "12_rsi_gate_ruler": "RSI 的闸门与尺子：收益不是 harness 的固有属性",
+    "13_spatial_state_ladder": "显式空间状态三层栈：编码已过剩，接口与持久状态才是瓶颈",
 }
 
 
@@ -140,6 +141,7 @@ def chart_label(stem):
                 "03_paradigm_timeline": "timeline_title",
                 "11_contact_clock_ladder": "contact_clock_ladder",
                 "12_rsi_gate_ruler": "rsi_gate_ruler",
+                "13_spatial_state_ladder": "spatial_state_ladder",
             }
             k = key_map.get(stem)
             if k and k in d:
