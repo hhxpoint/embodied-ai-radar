@@ -1,0 +1,92 @@
+[
+  {
+    "arxiv": "2612.39390",
+    "html_version": "2612.39390v1",
+    "figures": [
+      {
+        "file": "2612.39390__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.39390v1/figure1.png",
+        "caption_en": "Figure 1: From Fragmented Search Experience to Persistent Space–Portal Memory. Observations collected from different locations and viewpoints associated with the same Space can remain fragmented when exploration decisions rely on transient cues such as frontiers Zhao et al. (2025). SPM-Nav consolidates such evidence and search progress into persistent Space states, while Portals preserve validated inter-Space transitions and reusable connectivity across regions.",
+        "bytes": 376036
+      },
+      {
+        "file": "2612.39390__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.39390v1/figure2.png",
+        "caption_en": "Figure 2: Overview of SPM-Nav. SPM-Nav constructs a Persistent Space–Portal Memory from online RGB–D perception and mapping. Spaces aggregate persistent region-level search states, while Portals encode validated and reusable inter-Space transitions. Adaptive Space Search queries this memory to regulate inspection depth, local frontier selection, and connectivity-preserving Transit. Selected navigation goals are executed by a pretrained PointNav policy, while observations and target verification continuously update the memory, forming a closed-loop navigation process.",
+        "bytes": 301007
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.39846",
+    "html_version": "2612.39846v1",
+    "figures": [
+      {
+        "file": "2612.39846__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.39846v1/fig/pipeline.png",
+        "caption_en": "Figure 2: Overview of Spatial Coding First Exam. (a) Given an RGB image and task instructions specifying metric units, coordinate conventions, and semantic classes, a VLM reconstructs the scene as executable Blender code and estimates camera intrinsics. The model iteratively revises its code using execution feedback and rendered RGB previews. (b) The final scene is rendered at the target viewpoint to assess metric geometry, semantics, and appearance by comparing depth, semantic maps, and RGB images with their corresponding references. Ground-truth annotations and evaluation scores are reserved for offline use.",
+        "bytes": 1989670
+      },
+      {
+        "file": "2612.39846__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.39846v1/appearance_astra63.png",
+        "caption_en": "Figure 5: Appearance comparison across scene domains. Input RGB images and target-view renderings from Kimi K3.1 Pro, GPT-6.3 Astra [Max], and Claude Opus 5.5 on KITTI 2015, ScanNet++, and YCB-Video scenes. LPIPS is reported below each rendering; lower values indicate greater perceptual similarity to the input.",
+        "bytes": 2822544
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40587",
+    "html_version": "2612.40587v1",
+    "figures": [
+      {
+        "file": "2612.40587__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40587v1/pics/overview.png",
+        "caption_en": "Figure 1: Overview of EquiKey. Given a single demonstration of a novel task, we automatically construct keypose supervision (A) to train EquiKey for predicting an SE⁡(3)\\mathrm{SE}(3)-equivariant keypose sequence (B). The predicted keyposes provide geometric guidance to the frozen keypose-conditioned EquiKey-VLA for action generation (C). Simulation results demonstrate strong one-shot adaptation capability (D), while real-world experiments further validate the effectiveness of our approach (E).",
+        "bytes": 4409654
+      },
+      {
+        "file": "2612.40587__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40587v1/pics/method.png",
+        "caption_en": "Figure 2: Framework of the proposed method. We construct keypose supervision, pretrain EquiKey-VLA, and adapt to a new task by training only the lightweight EquiKey predictor.",
+        "bytes": 2931568
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40603",
+    "html_version": "2612.40603v1",
+    "figures": [
+      {
+        "file": "2612.40603__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40603v1/framework_detailed_thick.png",
+        "caption_en": "Figure 2: Framework overview of GRAM. GRAM builds on a VLA framework that predicts future visual latents through visual-goal tokens and incorporates geometry through three stages. (i) Geometric perception estimates a pointmap from stereo input by FoundationStereo [42]. (ii) Relational modeling uses target tokens to localize instruction-relevant objects through semantic matching, and actor tokens derived from proprioceptive states to localize hands. Both sets of tokens retrieve features from the geometric latent space, followed by pairwise enumeration to construct relation tokens. (iii) Action proposal generation uses proposal tokens to query relation tokens and generate action proposals, providing anchors for action generation. All token representations condition the flow matching action expert.",
+        "bytes": 507367
+      },
+      {
+        "file": "2612.40603__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40603v1/attn_map.png",
+        "caption_en": "Figure 3: Visualization results. (a) Cross attention maps show that actor tokens can attend to hands, while target tokens can attend to objects and placement regions. (b) The actor and target representations can predict current hand positions, and hand positions at grasp and release, respectively.",
+        "bytes": 771104
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.41439",
+    "html_version": "2612.41439v1",
+    "figures": [
+      {
+        "file": "2612.41439__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.41439v1/figure2_overview.png",
+        "caption_en": "Figure 2: Seasoned Place Benchmark. The office (top) and conference room (bottom). Left: sessions ordered by time and colored by the preceding event. Boxed sessions are shown as 3D snapshots, with moved objects outlined in the event color and arcs connecting the same instance across sessions. Right: example instance meshes and object coordinate frames, reconstructed from separate scans (camera frusta), with articulation taken into account.",
+        "bytes": 263068
+      },
+      {
+        "file": "2612.41439__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.41439v1/fig_tasks.png",
+        "caption_en": "Figure 4: Benchmark tasks. (a) Conventional tasks use only the evaluated session or session pair. CT1 constructs a semantic map from sensor measurements, and CT2 recovers object correspondences and scene changes between two maps. (b) Seasoned tasks additionally use the history ℋ1:p\\mathcal{H}_{1:p}, a sequence of session maps colored by event. ST1 maps the current session, ST2 completes a partial map, and ST3 infers the intervening events. Trajectories are omitted.",
+        "bytes": 155717
+      }
+    ]
+  }
+]
