@@ -2,6 +2,14 @@
 
 > 仅记高层执行摘要与跨次复用要点，不放全文。完整规范见仓库 PLAYBOOK.md。
 
+## 2026-12-25
+
+- 产出：`notes/2026-12-25-rua-self-improvement-transfer.md`（D03 第二次做主领域，约 2.48 万非空白字符），主线「RUA 的递归自我改进能否迁出练习场」——五篇 RUA（Robot-Use Agents）工作 arXiv:2612.37516 RUA-Arena / 2612.40549 LoopRUA / 2612.40330 STARS* / 2612.38306 WorldRUA / 2612.40783 Obs2Act；核心判断「RSI 收益不是 harness 的固有属性，巨大增益只在可练模拟器 × 有护栏验证器 × 真实反馈汇合处出现，迁移天花板由验证器的眼睛与评分尺子决定」，关键数字 Astra 13.3→68.9、SEEK 24.4→12.8 负例、STARS* 板 E 7.6→66.2、WorldRUA 85.0→90.6、Obs2Act 53.3→93.3。
+- 图：5 张 arXiv 原图（37516 Fig2、40549 Fig2、40330 Fig1、38306 Fig4、40783 Fig1；弃用 2 张图注/内容不符候选）+ 5 张自绘（01–04 + 新增第 12 类 `rsi_gate_ruler`）。make_charts.py：success_compare 长脚注 textwrap 折行 + 动态底部留白、域分布配色改循环取色扩至 10 色；sync_to_github.py：chart_label 注册 12_rsi_gate_ruler（key_map + CHART_LABELS），主页 alt/figcaption 显示中文标题。
+- 入库：sync --push 报 git push fetch first 被拒 → 立即 gh_push.py 兜底成功（212 文件 0 失败，约 21 分钟）；远端 assets/charts 发现昨日孤儿 11_contact_clock_ladder.png/svg 已 DELETE；回读确认远端 tree 含笔记 + 5 原图 + 10 图表、README 含 12-25 与图表中文标题、PLAYBOOK 含 12-25 共 11 处（清单 1 + 经验 8 + 进化日志 1 + 画法 1）。
+- 沉淀进 PLAYBOOK：8 条经验（长脚注折行/标签错位引线/图注对图抓错宁弃用/数字只在图柱须开图读/ltx_authors 取机构/Table 分母不一致原样保留/测试板试次污染须点明/heredoc 中文引号改临时脚本）、1 条进化日志、第 12 类 RSI 闸门与尺子图画法。
+- 下次：第 10 天，D06/D07/D10 仍从未做过主领域；远端 assets/charts 现仅 01–04 + 12 共 10 文件。
+
 ## 2026-12-24
 
 - 产出：`notes/2026-12-24-contact-first-class.md`（D05 首次作为主领域，7801 中文字），主线「让接触成为一等公民」——五篇 12-22 提交的工作（arXiv:2612.37035 TouchICL / 2612.36765 CAFT / 2612.37032 Touch-AoE / 2612.37085 ForceSteer / 2612.36878 PPDPR）从视频触觉标注、跨传感器力校准、多接触代数估计、30 Hz 顺应执行与 200 ms 块内制动五个位置，共同把接触提升为具有独立时钟与控制权限的一等信号；核心判断「胜负手不是给 VLA 加触觉 token，而是把触觉权限放在哪一层时钟上」，反共识点包括「触觉最大红利是刹车而非看清」「自进化技能库多轮后置信区间跨零、回退翻倍」「PPDPR 单接触反输 rm-Code、三接触反超 +34.6pp」。
