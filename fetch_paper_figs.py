@@ -27,10 +27,20 @@ from pathlib import Path
 UA = {"User-Agent": "Mozilla/5.0 (compatible; embodied-ai-radar/1.0)"}
 
 
-def fetch(url, timeout=40):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def fetch(url, timeout=40, retries=3):
+    """带瞬时网络错误重试的下载（IncompleteRead / Reset 等大图常见故障）。"""
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1:
+                import time
+                time.sleep(1.0 * (attempt + 1))
+    raise last_err
 
 
 def clean_caption(s):
@@ -128,14 +138,21 @@ def main():
             except Exception as e:
                 print(f"  ✗ 下载失败: {e}")
 
-    manifest = []
+    # 合并已有 manifest：重试单个 ID 时不清空同目录其他论文的图注记录
+    mpath = out_dir / "figs_manifest.json"
+    by_aid = {}
+    if mpath.exists():
+        try:
+            for rec in json.loads(mpath.read_text(encoding="utf-8")):
+                by_aid[rec["arxiv"]] = rec
+        except Exception:
+            pass
     for aid in args.ids:
         aid = aid.replace("arXiv:", "").strip()
         vid, _ = pages.get(aid, (None, None))
-        figs = sorted(results.get(aid, []), key=lambda r: r["file"])
-        manifest.append({"arxiv": aid, "html_version": vid, "figures": figs})
-
-    mpath = out_dir / "figs_manifest.json"
+        figs = sorted(results.get(aid, []), key=lambda r: r["file"]) or by_aid.get(aid, {}).get("figures", [])
+        by_aid[aid] = {"arxiv": aid, "html_version": vid or by_aid.get(aid, {}).get("html_version"), "figures": figs}
+    manifest = [by_aid[k] for k in sorted(by_aid)]
     mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n完成：{sum(len(x['figures']) for x in manifest)} 张图，清单 {mpath}")
 
