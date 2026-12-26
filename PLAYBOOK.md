@@ -320,6 +320,7 @@ push 失败时保留本地产物，不要反复重试，把原因补记进经验
 | 2026-12-26 | `Table 1` 这类宽表定位列必须用表头逐列对齐，不能靠「搜索基线数字」猜口径：GRAM 的 58.0 在 DIAL 与 X-WAM 两行都出现，必须按 4 个 RoboCasa GR1 Tabletop 列 + 8 个 RoboCasa-Geom 列的顺序确认第 5 列为高度轴 Z，才敢写 58.0→71.1（Z）。 |
 | 2026-12-26 | 多 panel 自绘图（如 `13_spatial_state_ladder`）用 `plt.subplots` + `fig.add_axes` 混排会与 `tight_layout` 冲突，导致右侧三小图与左侧标签重叠并报警告；改为统一 `GridSpec(3,2)` + `fig.subplots_adjust(...)` 精确留白后无重叠、无警告。轴外图例与图底折行脚注须分别留出独立垂直空间，不要靠 tight_layout 猜。 |
 | 2026-12-26 | 机构核实再次遇到「HTML 正文完全没有 Affiliation 字段」（2612.39846）；按手册如实写「arXiv HTML 正文未标注单位，不作推测」，不按作者公开履历猜机构。其余四篇均从 `ltx_authors` 附近逐字取到单位（HKUST/小鹏、浙大 Grasp Lab/中国香港大学/Torch Kernel、首尔大学/KAIST、复旦大学）。 |
+| 2026-12-26 | `gh_push.py` 对「远端已存在但 blob sha 与本地不一致」的历史文件会报 HTTP 422 `sha wasn't supplied`（本期 2 个历史文件命中，今日全部文件均成功）。修复方法：从 `git/trees/main?recursive=1` 取该路径的**远端 sha**，用 Python 构造含 `content`+`sha` 的 JSON 经 `--input -` 管道 PUT 覆盖；不要把 base64 塞进命令行参数。 |
 
 ---
 
