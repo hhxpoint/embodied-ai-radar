@@ -634,6 +634,92 @@ def chart_rsi_gate_ruler(d):
     save(fig, "12_rsi_gate_ruler.png")
 
 
+def chart_spatial_state_ladder(d):
+    """显式空间状态三层栈与消融证据图（2026-12-26 新增，第 13 类）。
+
+    左panel：同一论文同一协议内的「显式空间状态增益」哑铃图（灰点=基线/消融，
+    彩点=显式状态版本），按 L1 度量编码 / L2 显式接口 / L3 持久记忆分层配色。
+    右panel：三条反直觉的消融链，展示「多喂几何输入几乎没用」「时间戳反而降精度」
+    「只有稀疏几何目标、不用 VLA 也不够」——橙色段表示下降或微弱增益。
+    所有数字均为原文真实报告值，Δ 为派生差值；不同论文协议不同，不可横比。
+    """
+    if "spatial_state_ladder" not in d:
+        return
+    import textwrap
+
+    cfg = d["spatial_state_ladder"]
+    gains = cfg["gains"]
+    chains = cfg["chains"]
+    layer_colors = {"L1 度量编码": BLUE, "L2 显式接口": TEAL, "L3 持久记忆": PURPLE}
+
+    # 统一 GridSpec：左列跨三行，右列三条链各占一行，避免 add_axes 与 tight_layout 冲突
+    fig = plt.figure(figsize=(14.6, 7.4))
+    gs = fig.add_gridspec(3, 2, width_ratios=[1.12, 1], hspace=0.74, wspace=0.24)
+    ax = fig.add_subplot(gs[:, 0])
+    sub_axes = [fig.add_subplot(gs[i, 1]) for i in range(len(chains))]
+
+    # 左：显式空间状态增益（哑铃）
+    y = list(range(len(gains)))
+    for i, it in enumerate(gains):
+        col = layer_colors.get(it["layer"], GREY)
+        b, a = it["before"], it["after"]
+        ax.plot([b, a], [i, i], color=col, lw=5.5, alpha=0.30, solid_capstyle="round", zorder=2)
+        ax.scatter([b], [i], s=85, color=GREY, zorder=4, edgecolors="white", linewidths=1.0)
+        ax.scatter([a], [i], s=125, color=col, zorder=4, edgecolors="white", linewidths=1.0)
+        ax.text(b - 1.8, i, f"{b:g}", va="center", ha="right", color=GREY, fontsize=8.8, fontweight="bold")
+        ax.text(a + 1.8, i, f"{a:g}", va="center", ha="left", color=col, fontsize=9.2, fontweight="bold")
+        ax.text(116, i, f"+{a - b:g}pp", va="center", ha="right", color=col, fontsize=9.2, fontweight="bold")
+    ax.set_yticks(y)
+    ax.set_yticklabels([it["label"] for it in gains], fontsize=9)
+    ax.invert_yaxis()
+    ax.set_xlim(-12, 120)
+    ax.set_xticks([0, 20, 40, 60, 80, 100])
+    ax.set_xlabel("同一协议内的成功率 (%) · 灰=基线/消融，彩=显式状态", color=INK, fontsize=9)
+    ax.set_title("左：把显式空间状态接上，增益集中在 L2/L3", color=INK, fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    style(ax)
+    ax.grid(axis="y", visible=False)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([0], [0], color=c, lw=5, alpha=0.5, label=k)
+                       for k, c in layer_colors.items()],
+              frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.085), ncol=3, fontsize=8.6)
+
+    # 右：反直觉消融链（三条链各自独立纵轴，橙=下降/微弱，蓝=显著）
+    for idx, (ax2, ch) in enumerate(zip(sub_axes, chains)):
+        vals = ch["values"]
+        xs = list(range(len(vals)))
+        for j in range(len(vals) - 1):
+            dv = vals[j + 1] - vals[j]
+            col = BLUE if dv >= 15 else (ORANGE if dv <= 0 else GREY)
+            ax2.plot([xs[j], xs[j + 1]], [vals[j], vals[j + 1]], color=col, lw=3.0, zorder=2)
+            ax2.scatter([xs[j], xs[j + 1]], [vals[j], vals[j + 1]], s=44, color=col, zorder=3)
+            ymid = (vals[j] + vals[j + 1]) / 2
+            ax2.text(xs[j] + 0.5, ymid + (3.5 if dv >= 0 else -4.0), f"{dv:+.1f}pp",
+                     ha="center", va="center" if dv >= 0 else "top", color=col,
+                     fontsize=8.4, fontweight="bold")
+        for j, v in enumerate(vals):
+            dy = 4.5 if (j == 0 or vals[j] <= vals[max(0, j - 1)]) else -5.0
+            ax2.text(xs[j], v + dy, f"{v:g}", ha="center", va="center",
+                     color=INK, fontsize=8.6, fontweight="bold")
+        ax2.set_xticks(xs)
+        ax2.set_xticklabels(ch["steps"], fontsize=8)
+        ax2.set_ylim(0, 112)
+        ax2.set_xlim(-0.30, len(vals) - 0.70)
+        ax2.set_yticks([])
+        ax2.set_title(ch["title"], color=INK, fontsize=9.2, fontweight="bold", loc="left", pad=3)
+        style(ax2)
+        ax2.grid(axis="x", visible=False)
+    sub_axes[0].text(0.0, 1.22, "右：反直觉消融链（橙=下降/几乎无效，蓝=显著增益）",
+                     transform=sub_axes[0].transAxes, color=INK, fontsize=11.5,
+                     fontweight="bold", ha="left", va="bottom")
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=112)
+    fig.text(0.01, 0.015, note, color=INK, fontsize=8.0, linespacing=1.4)
+    # 用 subplots_adjust 精确控制留白，避免 tight_layout 对 GridSpec + 轴外图例发出警告
+    fig.subplots_adjust(left=0.155, right=0.985, top=0.90, bottom=0.215, wspace=0.24, hspace=0.82)
+    save(fig, "13_spatial_state_ladder.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -663,6 +749,7 @@ def main():
         ("metric_reversal", chart_metric_reversal),
         ("contact_clock_ladder", chart_contact_clock_ladder),
         ("rsi_gate_ruler", chart_rsi_gate_ruler),
+        ("spatial_state_ladder", chart_spatial_state_ladder),
     ]:
         if key in d:
             fn(d)
