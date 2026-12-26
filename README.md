@@ -8,28 +8,29 @@
 
 <table><tr>
 <td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="已收录笔记 · 按子领域分布"></td>
-<td width="50%"><img src="assets/charts/02_success_compare.png" alt="冻结后的迁移收益 · 练习产物 vs 零样本 / 直接控制（六组口径不同，不可横比）"></td>
+<td width="50%"><img src="assets/charts/02_success_compare.png" alt="显式空间状态接入后的成功率增益 · 六组均为各文自身协议内基线→方法（不可横比）"></td>
 </tr></table>
 <table><tr>
-<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="RUA 范式演进 · 从零样本试错到冻结产物接受跨环境迁移考试"></td>
+<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="具身空间智能范式演进 · 从专用深度估计到「可度量的显式空间状态」"></td>
 <td width="50%"><img src="assets/charts/04_capability_radar.png" alt="本期代表工作 · 多维能力对照（定性归纳）"></td>
 </tr></table>
-<p align="center"><img src="assets/charts/12_rsi_gate_ruler.png" alt="第 12 类 · RSI 的闸门与尺子：收益不是 harness 的固有属性" width="78%"></p>
+<p align="center"><img src="assets/charts/13_spatial_state_ladder.png" alt="第 13 类 · 显式空间状态三层栈：能力已过剩，接口与持久状态才是瓶颈" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [练习场写出的程序，走出练习场还灵吗：五篇工作给 RUA 的递归自我改进搭起迁移考场](notes/2026-12-25-rua-self-improvement-transfer.md)
+### [空间能力已经过剩，卡点在那层状态：五篇工作把具身空间智能拆成编码、接口与记忆三层](notes/2026-12-26-explicit-spatial-state.md)
 
-`2026-12-25` · Agentic Robotics 与 Harness · 约 24827 字
+`2026-12-26` · 具身推理与空间智能 · 约 17765 字
 
-> 2026 年 12 月 22–24 日提交的五篇工作，第一次把 Robot-Use Agent（RUA）的递归自我改进（Recursive Self-Improvement, RSI）集体推上「练习场之外」的考场：在强基座上它确实迁移得动（GPT-6.3 Astra 零样本 13.3% → 68.9%，工业真机未见板 7.6% → 66.2%，真机三轮 53.3% → 93.3%），但**收益不是 harness 的固有属性**——它被基座能力闸门与计时尺子双重调制，而所谓「冻结后的自我改进」，本质上是一份把推理成本从测试期搬回练习期的程序、工具或世界记忆。
+> 2026 年 12 月 23–24 日提交的五篇工作，第一次把「具身空间智能」拆成可分别审计的三层——**L1 度量编码、L2 显式几何接口、L3 持久化空间记忆**——并给出同一个反直觉结论：通用 VLM 的单图公制度量编码已经超过五个专用深度模型（GPT-6.3 Astra [Max] AbsRel 0.0824、δ₁ 92.95% vs 最强专用模型 DA3 的 0.1615、74.08%），真正决定任务成败的不再是「看得准不准」，而是**空间信息以什么显式状态形式、由哪一层时钟与权限接入动作和记忆**：给策略直接多喂几何只涨 +4.5pp，加时间戳反而掉 −8.2pp，而把几何变成 SE(3) 关键帧、actor–target 关系或事件链接的实例历史，同一协议内增益可达 +38 至 +55pp。
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
+| 2026-12-26 | [空间能力已经过剩，卡点在那层状态：五篇工作把具身空间智能拆成编码、接口与记忆三层](notes/2026-12-26-explicit-spatial-state.md) | 具身推理与空间智能 | 17765 |
 | 2026-12-25 | [练习场写出的程序，走出练习场还灵吗：五篇工作给 RUA 的递归自我改进搭起迁移考场](notes/2026-12-25-rua-self-improvement-transfer.md) | Agentic Robotics 与 Harness | 24827 |
 | 2026-12-24 | [让接触成为一等公民：五篇同日工作正在为具身操作重写感知、表征、控制与时钟](notes/2026-12-24-contact-first-class.md) | 机器人操作与灵巧手 | 17193 |
 | 2026-12-23 | [100% 成功率之后：具身智能开始为『后果』而不是『动作误差』记账](notes/2026-12-23-consequence-over-action-error.md) | 数据集、Benchmark 与评测 | 18934 |
@@ -40,7 +41,7 @@
 | 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
 | 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 9 篇 · 最近更新 2026-12-25
+共 10 篇 · 最近更新 2026-12-26
 
 ## 这个仓库做什么
 
