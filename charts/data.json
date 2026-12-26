@@ -1,139 +1,150 @@
 {
-  "_note": "本期 2026-12-25：RUA（Robot-Use Agents）的递归自我改进（RSI）能否迁出练习场——五篇 2026-12-22~24 提交的工作（2612.37516 / 2612.40549 / 2612.40330 / 2612.38306 / 2612.40783）。每个数值的 _src 写明 arXiv 原文位置与口径；由原文数值换算/派生的量显式标注为『派生』。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-26：显式空间状态三层栈（L1 度量编码 / L2 显式几何接口 / L3 持久化空间记忆）——五篇 2026-12-23~24 提交的工作（2612.39846 / 2612.40603 / 2612.40587 / 2612.41439 / 2612.39390）。所有数值均逐字核对 arXiv 原文摘要/正文/Table，_src 写明出处与口径；Δ 与 pp 差值为派生量，已标注。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
-    {"name": "Agentic Robotics 与 Harness (D03)", "count": 2, "_src": "2026-12-17（Harness 崛起）与 2026-12-25（本期，RSI 迁移考场）两篇笔记主领域均为 D03"},
+    {"name": "Agentic Robotics 与 Harness (D03)", "count": 2, "_src": "2026-12-17（Harness 崛起）与 2026-12-25（RUA 迁移考场）两篇笔记主领域均为 D03"},
     {"name": "数据集、Benchmark 与评测 (D08)", "count": 2, "_src": "2026-12-22（人类视频监督编译）与 2026-12-23（闭环后果记账）两篇笔记主领域"},
+    {"name": "具身推理与空间智能 (D07)", "count": 1, "_src": "2026-12-26（本期，显式空间状态三层栈）首次作为主领域"},
     {"name": "视觉-语言-动作模型 VLA (D01)", "count": 1, "_src": "2026-12-18 笔记主领域（历史快照已归档）"},
     {"name": "世界模型与世界动作模型 WAM (D02)", "count": 1, "_src": "2026-12-19 笔记主领域（历史快照已归档）"},
     {"name": "人形机器人与全身控制 (D04)", "count": 1, "_src": "2026-12-20 笔记主领域（历史快照已归档）"},
-    {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域（历史快照已归档）"},
-    {"name": "机器人操作与灵巧手 (D05)", "count": 1, "_src": "2026-12-24 笔记主领域（历史快照已归档）"}
+    {"name": "机器人操作与灵巧手 (D05)", "count": 1, "_src": "2026-12-24 笔记主领域（历史快照已归档）"},
+    {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域（历史快照已归档）"}
   ],
-  "success_compare_title": "冻结后的迁移收益 · 练习产物 vs 零样本 / 直接控制（六组口径不同，不可横比）",
-  "success_compare_note": "六组均为各文自身协议内的对照（基线 → 练习/共进化后的冻结产物）；基座、任务、仿真/真机、回合数与统计口径各不相同，不可横比。第 1–3 组为三台基座上零样本 → 最佳 adaptive harness（第 3 组是练习几乎无收益的反例）；第 4 组为真机未见板；第 5 组是换 harness 而非 RSI 产物；第 6 组的 8/15 与 14/15 为 Fig.1 柱内标注；Obs2Act 另在 RoboDojo 上 33.3%→53.3%。",
+  "success_compare_title": "显式空间状态接入后的成功率增益 · 六组均为各文自身协议内基线→方法（不可横比）",
+  "success_compare_note": "六组全部取自各文同一实验协议内的基线→本文方法，仿真/真机、任务数、回合数与基座均不同，不可横向比较绝对值。第 1–2 组为 GRAM Table 1（RoboCasa-Geom 单轴 Z，DIAL→GRAM）与 Table 2（真机 IRON 关系高度任务，DIAL→GRAM，10 trials/用例）；第 3–4 组为 EquiKey Table 1（RoboTwin 2.0 10 个 one-shot OOD 任务 Easy，π0.5→EquiKey-VLA，每任务 100 rollouts）与 Table 2（真机 Task-OOD 3 任务×20 rollouts，π0.5+LoRA→EquiKey-VLA）；第 5 组为 Seasoned Place Table 5（ST2 OOD 变化物体容器准确率，LLM+time→LLM+time+events，329 个变化物体）；第 6 组为 SPM-Nav Table 2（MP3D，匹配 LLM-free 前沿基线→Full SPM-Nav，2,195 validation episodes）。",
   "success_compare": [
     {
-      "label": "RUA-Arena\nAstra 零样本→RSI",
-      "baseline": 13.3,
-      "method": 68.9,
-      "_src": "arXiv:2612.37516 Table 2 与 §5.1：GPT-6.3 Astra 上 OOD Macro 成功率（6 个受控 shift 宏平均），Zero-Shot 13.3% vs 最佳 adaptive harness EmbodiedEvo 68.9%（ΔRSI +55.6pp）；每 harness 210 episodes"
+      "label": "GRAM\nGeom-Z",
+      "baseline": 58.0,
+      "method": 71.1,
+      "_src": "arXiv:2612.40603 Table 1：RoboCasa-Geom 单轴高度 Z 泛化，DIAL 58.0% vs GRAM 71.1%（+13.1pp，原文称 Z/Z×Y/Z×X 均较次优高约 10%）"
     },
     {
-      "label": "RUA-Arena\nGemini 零样本→RSI",
-      "baseline": 24.4,
-      "method": 48.3,
-      "_src": "arXiv:2612.37516 Table 2 与 §5.1：Gemini 4 Neon 上零样本 24.4% vs 最佳 adaptive harness ENPIRE 48.3%（ΔRSI +23.9pp）；同表 SEEK 12.8%（ΔRSI −11.7pp）为唯一显著低于零样本者"
+      "label": "GRAM 真机\n关系高度",
+      "baseline": 40.0,
+      "method": 78.0,
+      "_src": "arXiv:2612.40603 Table 2：IRON 人形机器人关系高度（Task 2）平均成功率，DIAL 40.0% vs GRAM 78.0%（+38.0pp）；每用例 10 trials，原文称 60k 遥操作轨迹且几乎全在 90/100 cm 桌高采集"
     },
     {
-      "label": "RUA-Arena\nLuna 零样本→RSI",
-      "baseline": 1.7,
-      "method": 2.2,
-      "_src": "arXiv:2612.37516 Table 2 与 §5.1：GPT-6-Luna 上零样本 1.7% vs 最佳 harness EmbodiedEvo 2.2%（ΔRSI +0.6pp）；其余五个 harness 为 0.0–0.6%，原文称 practice brings no measurable benefit"
+      "label": "EquiKey\nRoboTwin Easy",
+      "baseline": 34.6,
+      "method": 77.1,
+      "_src": "arXiv:2612.40587 Table 1：RoboTwin 2.0 10 个 one-shot OOD 任务 Easy 均值，π0.5 34.6% vs EquiKey-VLA 77.1%（+42.5pp）；每任务 1 条示范、100 evaluation rollouts，VLA 主干冻结、仅 3M 适配参数"
     },
     {
-      "label": "STARS* 板E\n直接控制→冻结",
-      "baseline": 7.6,
-      "method": 66.2,
-      "_src": "arXiv:2612.40330 §IV-C 与 Table I：未见板 Board E 上到 start pose 的成功率，同一 GPT-6.2 Astra、同样三次决策上限，Direct Control（无 CALIPER）6/79=7.6% vs STARS*（冻结 CALIPER）53/80=66.2%；同表 Harness π0.5 为 3/80=3.8%"
+      "label": "EquiKey 真机\nTask-OOD",
+      "baseline": 18.3,
+      "method": 73.3,
+      "_src": "arXiv:2612.40587 Table 2：UR5 真机任务级 OOD（3 任务×20 rollouts=60），最强基线 π0.5+LoRA 18.3% vs EquiKey-VLA 73.3%（+55.0pp，派生差值）；各基线 π0 10.0%、π0.5 11.7%、X-VLA 3.3%"
     },
     {
-      "label": "WorldRUA\nORA→+世界模型",
-      "baseline": 85.0,
-      "method": 90.6,
-      "_src": "arXiv:2612.38306 Table 2 与 §4.2：RoboTwin 2.0 共 500 episodes，同一 agent 模型 Opus 5.5，最强无世界模型基线 ORA 85.0% vs WorldRUA 90.6%（+5.6pp）；不同 harness 而非 RSI 产物，属『把试错搬进世界模型』的冻结世界记忆路线"
+      "label": "Seasoned\nPlace OOD",
+      "baseline": 39.5,
+      "method": 79.9,
+      "_src": "arXiv:2612.41439 Table 5：ST2 OOD（时间戳—事件对应被打乱的 24 pair，329 个变化物体）所有变化物体的容器准确率，LLM+time 39.5% vs LLM+time+events 79.9%（+40.4pp，派生差值）"
     },
     {
-      "label": "Obs2Act 真机\n文本记忆→工具",
-      "baseline": 53.3,
-      "method": 93.3,
-      "_src": "arXiv:2612.40783 §4.2 与 Fig. 4：三项真机任务各 5 次共 15 次试验；三次共进化轮后冻结：RPent（Harness VLA，三轮持久文本记忆、原语固定）8/15=53.3% vs Obs2Act 14/15=93.3%（+40.0pp；8/15 与 14/15 见 Fig.1 柱内标注）；每成功 trial 摊销 tokens −44.3%"
+      "label": "SPM-Nav\nMP3D",
+      "baseline": 38.3,
+      "method": 55.7,
+      "_src": "arXiv:2612.39390 Table 2：MP3D 2,195 validation episodes 成功率 SR，匹配的无 LLM frontier baseline 38.3% vs Full SPM-Nav 55.7%（+17.4pp，派生差值）；SPL 14.8→24.7，Avg. Steps 351.47→301.86"
     }
   ],
-  "timeline_title": "RUA 范式演进 · 从零样本试错到冻结产物接受跨环境迁移考试",
+  "timeline_title": "具身空间智能范式演进 · 从专用深度估计到「可度量的显式空间状态」",
   "timeline": [
     {
-      "year": 2024.0,
-      "y": 0.35,
-      "label": "零样本 RUA：模型看屏直接试错",
-      "_src": "定性归纳，年份为示意：arXiv:2612.38306 §1 指出 robot-use agents 无机器人数据、在真机上靠试错学习且每个任务 largely relearn；arXiv:2612.37516 的 Zero-Shot 即无持久状态、不练习的参照点"
-    },
-    {
-      "year": 2025.4,
+      "year": 2023.8,
       "y": -0.35,
-      "label": "文本记忆脚手架（RPent 类）",
-      "_src": "定性归纳，年份为示意：arXiv:2612.40783 §1–2 把 RPent（Harness VLA）描述为『跨回合累积任务级/全局文本记忆、但感知与控制原语固定』；arXiv:2612.37516 评测六个开源 RSI harness 正是这一类延续"
+      "label": "专用深度/几何估计器当家",
+      "_src": "定性归纳，年份为示意：arXiv:2612.39846 §4.4 仍以 UniDepthV2 / Depth Pro / MoGe-3 / Metric3D v2 / Depth Anything 3 作为五个深度 specialist 参照，其中 DA3 最强（AbsRel 0.1615、δ1 74.08%）"
     },
     {
-      "year": 2026.2,
+      "year": 2025.2,
       "y": 0.35,
-      "label": "RSI 把练习写成程序 / 工具 / 世界模型",
-      "_src": "定性归纳：arXiv:2612.40549（RSI 改写程序）、2612.40330（自写笔记与例程库 CALIPER）、2612.38306（边做边长世界模型并排练）、2612.40783（共进化感知工具）"
+      "label": "VLA 用 2D 视觉目标反演动作",
+      "_src": "定性归纳，年份为示意：arXiv:2612.40603 §1 与 §5.3 指出视觉目标条件让策略依赖 2D predictive cues、忽略 3D 几何，形成 shortcut；DIAL 加几何仅 31.0→35.5%"
+    },
+    {
+      "year": 2026.4,
+      "y": -0.35,
+      "label": "通用 VLM 原生度量编码跨过阈值",
+      "_src": "arXiv:2612.39846 §4.2/§4.4（2026-12-23 提交）：GPT-6.3 Astra [Max] 总体重建分 79.51，单张未标定 RGB 的 AbsRel 0.0824、δ1 92.95%，在两项指标上均超过五个专用深度模型；定性归纳年份为示意"
     },
     {
       "year": 2026.97,
-      "y": -0.35,
-      "label": "冻结产物 · 换环境再考（本期）",
-      "_src": "arXiv:2612.37516（2026-12-22 提交，Practice→Freeze→Transfer，4,410 episodes）、2612.40549 / 2612.40330 / 2612.40783（2026-12-24 提交）；定性归纳"
+      "y": 0.35,
+      "label": "显式接口 + 持久空间状态（本期）",
+      "_src": "arXiv:2612.40603 / 2612.40587 / 2612.41439 / 2612.39390（2026-12-23~24 提交）：把空间拆成 SE(3) keypose、actor-target 关系、事件链接实例历史、Space-Portal 记忆等可组合显式状态；定性归纳"
     }
   ],
   "radar": {
-    "_note": "0–5 为定性归纳示意（迁移证据规模 / 测试期去模型化 / 真机物理验证 / 验证与审计护栏 / 开源与可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
+    "_note": "0–5 为定性归纳示意（度量编码证据 / 显式接口设计 / 持久长时状态 / 真机物理验证 / 开源与可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
     "dims": [
-      "迁移证据规模",
-      "测试期去模型化",
+      "度量编码证据",
+      "显式接口设计",
+      "持久长时状态",
       "真机物理验证",
-      "验证与审计护栏",
       "开源与可复现"
     ],
     "series": [
       {
-        "name": "RUA-Arena",
-        "values": [5, 1, 1, 5, 5],
-        "_src": "arXiv:2612.37516：539 实例→4,410 episodes、7 harness×3 基座×6 种 shift + 546 次受控消融（规模 5）；仍以基座模型在线运行（去模型化 1）；纯物理仿真（真机 1）；Freeze 协议+轨迹物理校验+53 个 shift 防作弊（护栏 5）；项目页与 GitHub 均已公开（开源 5）"
+        "name": "Spatial Coding Exam",
+        "values": [5, 3, 2, 4, 2],
+        "_src": "arXiv:2612.39846：120 场景/6 数据集/12 VLM 配置、AbsRel 0.0824/δ1 92.95%（度量证据 5）；把场景写成可执行 Blender 3D 程序（接口 3）；单帧无跨会话记忆（持久 2）；Franka 三任务 Real2Sim2Real 固定回放 3/3（真机 4）；仅项目页 ganwanshui.github.io/Spatial-Coding-First-Exam/，未给代码（开源 2）"
       },
       {
-        "name": "LoopRUA",
-        "values": [2, 5, 1, 5, 1],
-        "_src": "arXiv:2612.40549：35 队排行榜、3 个隐藏布局与本地评估（规模 2）；测试程序 20 Hz、CPU 中位 4.9 ms、不调用 VLM（去模型化 5）；Isaac Sim 6.0.1 仿真（真机 1）；验证门拒掉 15 项提交修改中的 7 项+人工监督（护栏 5）；未给出代码或项目页链接（开源 1）"
+        "name": "GRAM",
+        "values": [3, 5, 2, 5, 3],
+        "_src": "arXiv:2612.40603：FoundationStereo 立体 pointmap + RoboCasa-Geom 1,549 用例（度量 3）；actor/target/relation/proposal 四类 token 显式解耦并生成 action proposals（接口 5）；单回合无历史记忆（持久 2）；真机 IRON 人形三类高度任务每用例 10 trials（真机 5）；项目页 xpeng-robotics.github.io/gram/，未见代码仓库（开源 3）"
       },
       {
-        "name": "STARS*",
-        "values": [3, 2, 5, 4, 2],
-        "_src": "arXiv:2612.40330：源板+5 块未见板共 331 次 approach、5 类元件（规模 3）；新 Astra 至多 3 次决策后交给无模型调用的技能（去模型化 2）；UR5e+Robotiq 2F-85 真机、无仿真（真机 5）；Claude Fable 5.2 逐轮审计防泄漏+冻结+位姿误差复核（护栏 4）；仅项目页、未给出代码仓库链接（开源 2）"
+        "name": "EquiKey",
+        "values": [4, 5, 2, 5, 2],
+        "_src": "arXiv:2612.40587：单示范 SE(3) 等变 keypose 预测，非等变消融 77.1→42.1%（度量 4）；稀疏 keypose 作为冻结 VLA 的高层几何目标（接口 5）；无跨回合持久状态（持久 2）；UR5 真机 6 任务、Task-OOD 3×20 rollouts 73.3%（真机 5）；仅项目页 ycsh15151.github.io/EquiKey-Page，未给代码（开源 2）"
       },
       {
-        "name": "WorldRUA",
-        "values": [4, 2, 4, 4, 2],
-        "_src": "arXiv:2612.38306：RoboTwin 2.0 500 episodes + LIBERO-PRO + 真机 12 次（规模 4）；测试期仍调用 LLM，但排练在模型内完成（去模型化 2）；双机械臂 ARX X5 三项多阶段任务（真机 4）；间隙/不确定性裕度排练审查+95.3% 步可行统计（护栏 4）；仅项目页、未给出代码仓库链接（开源 2）"
+        "name": "Seasoned Place",
+        "values": [3, 3, 5, 5, 4],
+        "_src": "arXiv:2612.41439：RGB-D+LiDAR+IMU、11–12 mm LiDAR RMS、2.7 mm point-to-mesh（度量 3）；五个任务 + 事件链接实例历史（接口 3）；2 房间/180 sessions/362 实例/约 5,500 变化、6–11 周真实时序（持久 5）；真实办公室与会议室采集（真机/真实环境 5）；项目页 seasoned-place.github.io 并声明发布 SEMI/SPARSE 359 captures（开源 4）"
       },
       {
-        "name": "Obs2Act",
-        "values": [2, 1, 5, 3, 1],
-        "_src": "arXiv:2612.40783：真机 15 次试验+RoboDojo 5 任务+UniVTAC 5 seeds（规模 2）；仍由执行器 VLM 调用工具（去模型化 1）；三项真机任务（真机 5）；可执行工具自检+Blackboard 验证结果留痕+冻结（护栏 3）；未见项目页或代码链接（开源 1）"
+        "name": "SPM-Nav",
+        "values": [2, 4, 5, 1, 2],
+        "_src": "arXiv:2612.39390：Habitat RGB-D 障碍图/价值图，不主打公制度量重建（度量 2）；Space-Portal 结构与 Adaptive Space Search（接口 4）；持久区域搜索状态 + 通行验证 portal，65/65 重访状态保留（持久 5）；纯仿真 HM3D-v1/v2/MP3D，无真机（真机 1）；原文未见项目页或代码链接（开源 2）"
       }
     ]
   },
-  "rsi_gate_ruler": {
-    "title": "第 12 类 · RSI 的闸门与尺子：收益不是 harness 的固有属性",
-    "note": "左panel：arXiv:2612.37516 Table C.2 与 D.1（GPT-6.3 Astra）。两把尺子均为原文定义：不限时成功率 vs anytime 分数 AT-SR(600)=s·max(0,1−t/T)，T=600 s；Table C.2 为每 harness 210 episodes 的 time-aware 结果，Table D.1 为 6-family 面板（每条件 36 个留出 episode）。右panel：同文 Table 2 的 OOD Macro 成功率，灰点=零样本、蓝点=最佳 adaptive harness，箭头为 ΔRSI；橙点为 Gemini 上显著低于零样本的 SEEK。两 panel 口径不同，不可横比。",
-    "ruler": {
-      "title": "左：换一把计时尺子，两对排序同时交叉",
-      "xlabels": ["不限时成功率 (%)", "AT-SR(600) anytime 分数"],
-      "pairs": [
-        {"name": "EmbodiedEvo", "values": [70.0, 43.1], "color": "blue", "_src": "arXiv:2612.37516 Table C.2：Astra 上 210 episodes，Untimed SR 70.0%，AT-SR(600) 43.1%；Table D.1 标准配置为 61.1/40.9（不同子集，故此处采用 C.2 全量行）"},
-        {"name": "RPent", "values": [68.1, 47.7], "color": "teal", "_src": "arXiv:2612.37516 Table C.2：Astra 上 210 episodes，Untimed SR 68.1%，AT-SR(600) 47.7%；原文 §5.3 称其不限时略逊于 EmbodiedEvo 但领先所有 time-aware 指标"},
-        {"name": "Astra·标准推理", "values": [61.1, 40.9], "color": "purple", "_src": "arXiv:2612.37516 Table D.1：EmbodiedEvo + GPT-6.3 Astra + medium（标准）推理，6-family 面板 OOD SR 61.1%，AT-SR_OOD(600) 40.9%，平均回合 237.8 s"},
-        {"name": "Astra·高推理", "values": [69.4, 26.6], "color": "orange", "_src": "arXiv:2612.37516 Table D.1 与 §5.4：同一配置改为 high reasoning effort，OOD SR 69.4%（+8.3pp），AT-SR_OOD(600) 26.6%（−14.3pp），平均回合 440.3 s；每条件 36 个留出 episode，方向一致但置信区间宽"}
-      ]
-    },
-    "gate": {
-      "title": "右：基座能力闸门，ΔRSI 从 −11.7 到 +55.6pp",
-      "items": [
-        {"name": "GPT-6-Luna", "zs": 1.7, "best": 2.2, "best_name": "EmbodiedEvo", "_src": "arXiv:2612.37516 Table 2：Zero-Shot 1.7%，最高 harness EmbodiedEvo 2.2%，其余 0.0–0.6%"},
-        {"name": "GPT-6.3 Astra", "zs": 13.3, "best": 68.9, "best_name": "EmbodiedEvo", "_src": "arXiv:2612.37516 Table 2：Zero-Shot 13.3%，最高 EmbodiedEvo 68.9%（RPent 67.2%、ENPIRE 56.7%）"},
-        {"name": "Gemini 4 Neon", "zs": 24.4, "best": 48.3, "best_name": "ENPIRE", "_src": "arXiv:2612.37516 Table 2：Zero-Shot 24.4%，最高 ENPIRE 48.3%（RoboRSI 46.1%、EmbodiedEvo 43.3%、RPent 41.1%）"}
-      ],
-      "negative": {"name": "SEEK", "zs": 24.4, "value": 12.8, "delta": -11.7, "_src": "arXiv:2612.37516 Table 2 与 Table C.6：Gemini 4 Neon 上 SEEK 的 OOD Macro 12.8%，ΔRSI −11.7pp，p=0.006；ASPIRE 18.3%（ΔRSI −6.1pp）亦低于零样本"}
-    }
+  "spatial_state_ladder": {
+    "title": "第 13 类 · 显式空间状态三层栈：能力已过剩，接口与持久状态才是瓶颈",
+    "note": "左panel 每项均为各文同一协议内的基线（灰）→显式空间状态版本（彩），Δpp 为派生差值；按 L1 度量编码 / L2 显式几何接口 / L3 持久记忆分层。右panel 为各文自身消融链，橙段=下降或微弱增益（+4.5pp / −8.2pp），蓝段=显著增益。七项与三条链来自不同论文、不同任务与不同协议（含 Table 3 独立消融协议），不可横向比较绝对值，只读同一行内的方向与差值。",
+    "gains": [
+      {"label": "Spatial Coding\n室内导航深度辅助", "layer": "L1 度量编码", "before": 33.3, "after": 60.0, "_src": "arXiv:2612.39846 Table C2：Room 五场景 15 trials，RGB reconstruction 5/15=33.3% vs depth-assisted reconstruction 9/15=60.0%（+26.7pp，派生）；Native GT Oracle 15/15"},
+      {"label": "EquiKey\n去 keypose → SE(3)", "layer": "L2 显式接口", "before": 34.6, "after": 77.1, "_src": "arXiv:2612.40587 Table 3（与 Table 1 同协议）：RoboTwin 2.0 10 个 OOD 任务 Easy，w/o Keypose 34.6% vs Ours 77.1%（+42.5pp，派生），即退化为标准 π0.5 基线"},
+      {"label": "EquiKey\n非等变 → SE(3) 等变", "layer": "L2 显式接口", "before": 42.1, "after": 77.1, "_src": "arXiv:2612.40587 Table 3：同协议 Easy，把 EquiKey 换成非等变 point transformer 预测器降至 42.1%（Hard 40.8%），vs Ours 77.1%（+35.0pp，派生）"},
+      {"label": "EquiKey 真机\nLoRA → 冻结+引导", "layer": "L2 显式接口", "before": 18.3, "after": 73.3, "_src": "arXiv:2612.40587 Table 2：真机 Task-OOD 3 任务×20 rollouts，π0.5+LoRA 18.3% vs EquiKey-VLA 73.3%（+55.0pp，派生）；EquiKey-VLA 主干冻结"},
+      {"label": "GRAM\nDIAL → 关系动作", "layer": "L2 显式接口", "before": 31.0, "after": 69.0, "_src": "arXiv:2612.40603 Table 3：独立消融协议（与 Table 1 的 70.2/77.0 不同子集），DIAL 31.0% vs GRAM 69.0%（+38.0pp，派生），不可与 Table 1 绝对值横比"},
+      {"label": "Seasoned Place\n+time → +events", "layer": "L3 持久记忆", "before": 39.5, "after": 79.9, "_src": "arXiv:2612.41439 Table 5：ST2 OOD 变化物体容器准确率，LLM+time 39.5% vs LLM+time+events 79.9%（+40.4pp，派生）"},
+      {"label": "SPM-Nav\n匹配基线 → 完整记忆", "layer": "L3 持久记忆", "before": 38.3, "after": 55.7, "_src": "arXiv:2612.39390 Table 2：MP3D SR，Matched LLM-free Frontier Baseline 38.3% vs Full SPM-Nav 55.7%（+17.4pp，派生）；去 Portals 降至 49.7%"}
+    ],
+    "chains": [
+      {
+        "title": "GRAM：喂几何几乎无效，改条件变量才有用（Table 3）",
+        "steps": ["DIAL", "+几何输入", "+目标dropout"],
+        "values": [31.0, 35.5, 55.0],
+        "_src": "arXiv:2612.40603 Table 3：DIAL 31.0%、DIAL w/ geom 35.5%（+4.5pp，派生）、对 visual-goal 施加 0.5 dropout 后 55.0%（较 DIAL +24.0pp，派生）；完整 GRAM 69.0%"
+      },
+      {
+        "title": "Seasoned Place：时间戳反而降精度（Table 5 OOD）",
+        "steps": ["LLM", "+时间", "+事件"],
+        "values": [47.7, 39.5, 79.9],
+        "_src": "arXiv:2612.41439 Table 5 OOD：LLM 47.7%、LLM+time 39.5%（−8.2pp，派生，时间戳被打乱时反成噪声）、LLM+time+events 79.9%（+40.4pp，派生）"
+      },
+      {
+        "title": "EquiKey：稀疏几何目标不能取代 VLA 控制（Table 3）",
+        "steps": ["EquiKey-VLA", "可达调度", "直接插值"],
+        "values": [77.1, 61.3, 55.6],
+        "_src": "arXiv:2612.40587 Table 3（Easy）：Ours 77.1%、换 reach-based scheduler 61.3%（−15.8pp，派生）、直接对 keypose 插值而不经 VLA 55.6%（−21.5pp，派生）"
+      }
+    ]
   }
 }
