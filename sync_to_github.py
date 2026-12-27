@@ -127,6 +127,7 @@ CHART_LABELS = {
     "11_contact_clock_ladder": "接触时钟阶梯：把触觉权限放在哪一层时间尺度",
     "12_rsi_gate_ruler": "RSI 的闸门与尺子：收益不是 harness 的固有属性",
     "13_spatial_state_ladder": "显式空间状态三层栈：编码已过剩，接口与持久状态才是瓶颈",
+    "14_embodiment_state_stack": "本体作为一等状态变量：四层显式化增益与「更努力≠更对」对照",
 }
 
 
@@ -142,6 +143,7 @@ def chart_label(stem):
                 "11_contact_clock_ladder": "contact_clock_ladder",
                 "12_rsi_gate_ruler": "rsi_gate_ruler",
                 "13_spatial_state_ladder": "spatial_state_ladder",
+                "14_embodiment_state_stack": "embodiment_state_stack",
             }
             k = key_map.get(stem)
             if k and k in d:
