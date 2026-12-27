@@ -1,0 +1,104 @@
+[
+  {
+    "arxiv": "2612.38709",
+    "html_version": "2612.38709v1",
+    "figures": [
+      {
+        "file": "2612.38709__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.38709v1/method_v2.png",
+        "caption_en": "Fig. 1: ReTone adjusts gains and feed-forward torque while preserving the tracker’s joint targets. The tone layer sets desired log-gains vv (Eq. 7). The restoration network maps command-referenced evidence to a gain correction dd and a feed-forward pre-activation affa^{\\mathrm{ff}}. Dashed lines carry the previous commands uk−1u_{k-1} and pk−1=τff,k−1/(12​τmax)p_{k-1}=\\tau_{\\mathrm{ff},k-1}/(\\tfrac{1}{2}\\tau_{\\max}).",
+        "bytes": 82283
+      },
+      {
+        "file": "2612.38709__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.38709v1/hardware_v4.png",
+        "caption_en": "Fig. 6: On both humanoids, ReTone raises stiffness commands as actuators weaken. (a) G1 squat at 40% right-leg strength (O versus R) and X2 at 60%. (b) X2 with lowered gains, load plus delay, and a loaded deep squat with lowered gains. (c) Mid-motion changes. (d) Squat telemetry with pre-existing weakness. (e) Geometric-mean leg multiplier around onset. (f) Affected-joint multiplier versus ρ​ks\\rho k_{s} under constant changes (Sec. S6-C) with command min⁡{3,1/(ρ​ks)}\\min\\{3,1/(\\rho k_{s})\\} (κv=1\\kappa_{v}=1). SM* denotes SuperMimic*, MM MorphMimic, O original gains, and R ReTone. Earlier poses are faded.",
+        "bytes": 544441
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40583",
+    "html_version": "2612.40583v1",
+    "figures": [
+      {
+        "file": "2612.40583__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40583v1/pipeline.png",
+        "caption_en": "Fig. 2: Overview of LeanRetarget. (a) A retargeting task is specified by DexRetargetBench [27]. (b) LeanRetarget progressively addresses spatial alignment, actuation compensation, and contact refinement through kinematic retargeting, action retargeting, and RL-based interaction retargeting, respectively. Kinematic retargeting constructs a kinematic reference that preserves the hand-object spatial relationships of the demonstration. Action retargeting converts it into an action reference that accounts for the actuator dynamics, so that the resulting robot motion tracks the kinematic reference instead of lagging behind it. Starting from both references, RL is left with the contact forces that move the objects and with feedback corrections. (c) DexRetargetBench evaluates the resulting policy in independent physics rollouts.",
+        "bytes": 315649
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40660",
+    "html_version": "2612.40660v1",
+    "figures": [
+      {
+        "file": "2612.40660__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40660v1/method.png",
+        "caption_en": "Fig. 2: SteerWBC architecture and command-dependent training. Active keypoint slots supply heading-frame target windows and current pose errors to a Target–State Transformer, where masked attention excludes inactive slots and an action head reads 29-DoF actions from the joint-state token. During training, a privileged critic observes the full reference while command-dependent rewards separate per-keypoint precision rprecr_{\\mathrm{prec}}, supporting-body guidance rcoordr_{\\mathrm{coord}}, and uncommanded-arm regularization rinactr_{\\mathrm{inact}}.",
+        "bytes": 45742
+      },
+      {
+        "file": "2612.40660__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40660v1/data_pipeline.png",
+        "caption_en": "Fig. 3: Physical rollout pipeline for the curated loco-manipulation corpus. We replay retargeted reference motions in mjlab to correct foot penetration and discard rollouts with falls or severe penetration. The resulting mocap and simulated locomotion are sampled at an 80:2080{:}20 ratio during training.",
+        "bytes": 43125
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40758",
+    "html_version": "2612.40758v1",
+    "figures": [
+      {
+        "file": "2612.40758__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40758v1/method.png",
+        "caption_en": "Figure 1: Overview of Hi-H2H. Hi-H2H transfers human demonstrations to humanoid control through human motion mid-training followed by robot post-training. We collect egocentric video and whole-body and hand motion with a wearable system, and convert human motion into robot-aligned targets using head-anchored Ego-IK and hand retargeting. The resulting demonstrations guide mid-training of a pretrained policy, which is then adapted using a small amount of real-robot data.",
+        "bytes": 718254
+      },
+      {
+        "file": "2612.40758__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40758v1/fig/suppl/supp_capture/egocentric_approach.png",
+        "caption_en": "Figure S1: From a human recording to robot motion. The demonstrator approaches the table, picks up a bottle, and releases it into the bin. From top to bottom, the rows show the headset image, an SMPL-X body fit, the motion-capture skeleton, and the Ego-IK robot pose reconstructed for visualization.",
+        "bytes": 284648
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.41243",
+    "html_version": "2612.41243v1",
+    "figures": [
+      {
+        "file": "2612.41243__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.41243v1/figure-1.png",
+        "caption_en": "Figure 1: Whole-body skill transfer in YanLing. Human video, simulation and a mirrored G1 recording show how hand and foot contacts work together in a paper disposal task.",
+        "bytes": 947727
+      },
+      {
+        "file": "2612.41243__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.41243v1/figure-2.png",
+        "caption_en": "Figure 2: From language to a physical skill. YanLing acquires or generates human demonstrations, reconstructs whole-body and hand contacts, builds robot references, augments the interaction, learns a dynamics-aware policy and executes the resulting motor commands on G1. We evaluate the object-conditioned motor policy. The diagram also shows compatible VLA and world-action interfaces.",
+        "bytes": 1210759
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.41437",
+    "html_version": "2612.41437v1",
+    "figures": [
+      {
+        "file": "2612.41437__fig1.png",
+        "source_url": "https://arxiv.org/pdf/2612.41437",
+        "caption_en": "Figure 1. Overview of RUA-R1. (a) RUA-R1 scales demonstration-free online RL across heterogeneous simulators by co-designing RUA-Harness, DAGPO, and RUA-Infra. (b) Trained purely in simulation without physical demonstrations, RUA-R1 transfers zero-shot to single- and dual-arm tasks across Franka FR3, ARX X5, and YAM platforms. (c) Across simulation, general VLM, and physical evaluations, RUA-R1 improves manipulation success and OOD transfer over the base model, preserves general multimodal reasoning, and substantially lowers episode token cost and real-world completion time.",
+        "bytes": 479651
+      },
+      {
+        "file": "2612.41437__fig2.png",
+        "source_url": "https://arxiv.org/pdf/2612.41437",
+        "caption_en": "Figure 2. Methodological Roadmap from Bare-Interface RL to RUA-R1. We track mean success across four benchmarks, LIBERO-PRO success, and episode token cost through three sets of experiments. (I) Native Harness equips the untuned VLM with 3D perception and actuation tools. (II) Simulator Scaling compares diversifying training simulators against doubling uniform steps on a fixed five-simulator pool, followed by Stage 2 domain and frontier expansion. (III) Test-Time Execution evaluates action chunking and longer interaction budgets.",
+        "bytes": 88877
+      }
+    ]
+  }
+]
