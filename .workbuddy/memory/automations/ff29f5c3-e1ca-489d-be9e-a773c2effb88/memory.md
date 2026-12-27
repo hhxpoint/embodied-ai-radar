@@ -2,6 +2,14 @@
 
 > 仅记高层执行摘要与跨次复用要点，不放全文。完整规范见仓库 PLAYBOOK.md。
 
+## 2026-12-26
+
+- 产出：`notes/2026-12-26-explicit-spatial-state.md`（D07 首次作为主领域，7192 中文字），主线「显式空间状态三层栈：L1 度量编码 / L2 显式几何接口 / L3 持久化空间记忆」——五篇 12-23~24 提交的工作 arXiv:2612.39846 Spatial Coding First Exam / 2612.40603 GRAM / 2612.40587 EquiKey / 2612.41439 Seasoned Place / 2612.39390 SPM-Nav；核心判断「通用 VLM 度量编码已反超五个专用深度模型（AbsRel 0.0824 / δ₁ 92.95% vs DA3 0.1615/74.08%），但直接多喂几何仅 +4.5pp、加时间戳反降 −8.2pp；瓶颈已迁移到状态接口与持久记忆的权限设计，存因果与验证而非裸特征或裸时间戳」。
+- 图：5 张 arXiv 原图（39846 Fig2、40603 Fig2、40587 Fig2、41439 Fig2、39390 Fig1）+ 5 张自绘（01–04 + 新增第 13 类 `spatial_state_ladder` 左哑铃右三条反直觉消融链）。修复 `fetch_paper_figs.py` 大图 `IncompleteRead`（重试 3 次）与单篇重试覆盖 manifest（按 arXiv ID 合并）；`make_charts.py` 用统一 GridSpec + subplots_adjust 消除多 panel 重叠；`sync_to_github.py` 注册 `13_spatial_state_ladder` 中文标题。
+- 入库：sync --push 报 fetch first → 立即 gh_push.py 兜底（233 成功 / 2 失败，约 32 分钟；2 个失败均为历史文件 422 sha 不匹配，今日全部文件成功），随后用远端 tree sha + stdin PUT 修复 2 个历史文件并删除孤儿 `12_rsi_gate_ruler.png/svg`；回读确认远端 tree 含今日笔记 + 10 原图 + 10 图表、README/HTML 含今日进展与第 13 类图中文标题、PLAYBOOK 含 8 处 2026-12-26。
+- 沉淀进 PLAYBOOK：6 条经验（大图重试与 manifest 合并 / 图注编号陷阱第九次 / 宽表按表头逐列对齐 / GridSpec 多 panel / 机构留白 / gh_push 422 sha 修复）、1 条进化日志、第 13 类三层栈图画法。
+- 下次：第 11 天，D06/D10 仍从未做过主领域；远端 assets/charts 现仅 01–04 + 13 共 10 文件。
+
 ## 2026-12-25
 
 - 产出：`notes/2026-12-25-rua-self-improvement-transfer.md`（D03 第二次做主领域，约 2.48 万非空白字符），主线「RUA 的递归自我改进能否迁出练习场」——五篇 RUA（Robot-Use Agents）工作 arXiv:2612.37516 RUA-Arena / 2612.40549 LoopRUA / 2612.40330 STARS* / 2612.38306 WorldRUA / 2612.40783 Obs2Act；核心判断「RSI 收益不是 harness 的固有属性，巨大增益只在可练模拟器 × 有护栏验证器 × 真实反馈汇合处出现，迁移天花板由验证器的眼睛与评分尺子决定」，关键数字 Astra 13.3→68.9、SEEK 24.4→12.8 负例、STARS* 板 E 7.6→66.2、WorldRUA 85.0→90.6、Obs2Act 53.3→93.3。
