@@ -159,8 +159,11 @@ def chart_radar(d):
     ax.set_ylim(0, 5)
     ax.set_yticks([1, 2, 3, 4, 5])
     ax.set_yticklabels(["1", "2", "3", "4", "5"], fontsize=8, color=GREY)
-    ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.1), frameon=False, fontsize=9)
-    ax.set_title("本期代表工作 · 多维能力对照（评分为定性归纳，非原始 benchmark）", color=INK, fontsize=13, fontweight="bold", pad=22)
+    # 六个系列时右上图例会与长标题碰撞（2026-12-27 进化）：图例移到图底横向排列
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.22), ncol=3,
+              frameon=False, fontsize=9, columnspacing=1.4, handlelength=1.8)
+    ax.set_title("本期代表工作 · 多维能力对照（评分为定性归纳，非原始 benchmark）", color=INK, fontsize=12.5, fontweight="bold", pad=22)
+    fig.subplots_adjust(bottom=0.18, top=0.86)
     save(fig, "04_capability_radar.png")
 
 
@@ -720,6 +723,93 @@ def chart_spatial_state_ladder(d):
     save(fig, "13_spatial_state_ladder.png")
 
 
+def chart_embodiment_state_stack(d):
+    """本体作为一等状态变量：四层显式化增益 + 三条「更努力≠更对」消融对照（2026-12-27 新增，第 14 类）。
+
+    左panel：按 L4 训练分布 / L3 数据重定向 / L2 接口货币 / L1 硬件漂移分层的
+    同协议基线→显式本体版本哑铃图；右panel：三条原文消融链，展示增量来自
+    「把本体变量显式化」而非堆步数或固定调参。所有数字均为原文真实报告值，
+    Δ 为派生差值；左右 panel 与各行来自不同论文不同协议，不可横比。
+    """
+    if "embodiment_state_stack" not in d:
+        return
+    import textwrap
+
+    cfg = d["embodiment_state_stack"]
+    gains = cfg["gains"]
+    contrasts = cfg["contrasts"]
+    layer_colors = {
+        "L4 训练分布": BLUE,
+        "L3 数据重定向": TEAL,
+        "L2 接口货币": PURPLE,
+        "L1 硬件漂移": ORANGE,
+    }
+
+    fig = plt.figure(figsize=(14.6, 7.6))
+    gs = fig.add_gridspec(3, 2, width_ratios=[1.12, 1], hspace=0.72, wspace=0.24)
+    ax = fig.add_subplot(gs[:, 0])
+    sub_axes = [fig.add_subplot(gs[i, 1]) for i in range(len(contrasts))]
+
+    # 左：四层显式化增益（哑铃）
+    for i, it in enumerate(gains):
+        col = layer_colors.get(it["layer"], GREY)
+        b, a = it["before"], it["after"]
+        ax.plot([b, a], [i, i], color=col, lw=6.0, alpha=0.28, solid_capstyle="round", zorder=2)
+        ax.scatter([b], [i], s=90, color=GREY, zorder=4, edgecolors="white", linewidths=1.0)
+        ax.scatter([a], [i], s=130, color=col, zorder=4, edgecolors="white", linewidths=1.0)
+        ax.text(b - 2.0, i, f"{b:g}", va="center", ha="right", color=GREY, fontsize=9.0, fontweight="bold")
+        ax.text(a + 2.0, i, f"{a:g}", va="center", ha="left", color=col, fontsize=9.4, fontweight="bold")
+        ax.text(118, i, f"+{a - b:.1f}pp", va="center", ha="right", color=col, fontsize=9.2, fontweight="bold")
+    ax.set_yticks(list(range(len(gains))))
+    ax.set_yticklabels([it["label"] for it in gains], fontsize=9.2)
+    ax.invert_yaxis()
+    ax.set_xlim(-14, 122)
+    ax.set_xticks([0, 20, 40, 60, 80, 100])
+    ax.set_xlabel("同一协议内的成功率 (%) · 灰=基线/无显式变量，彩=显式本体版本", color=INK, fontsize=9)
+    ax.set_title("左：把本体变量显式化，四层都拿到大幅增益", color=INK, fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    style(ax)
+    ax.grid(axis="y", visible=False)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([0], [0], color=c, lw=5, alpha=0.5, label=k)
+                       for k, c in layer_colors.items()],
+              frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.10), ncol=2, fontsize=8.6)
+
+    # 右：三条消融对照（各自独立纵轴）
+    for ax2, ch in zip(sub_axes, contrasts):
+        vals = ch["values"]
+        xs = list(range(len(vals)))
+        for j in range(len(vals) - 1):
+            dv = vals[j + 1] - vals[j]
+            col = BLUE if dv >= 5 else (ORANGE if dv <= 0 else GREY)
+            ax2.plot([xs[j], xs[j + 1]], [vals[j], vals[j + 1]], color=col, lw=3.2, zorder=2)
+            ax2.scatter([xs[j], xs[j + 1]], [vals[j], vals[j + 1]], s=48, color=col, zorder=3)
+            ax2.text(xs[j] + 0.5, (vals[j] + vals[j + 1]) / 2 + 4.2, f"{dv:+.1f}pp",
+                     ha="center", va="center", color=col, fontsize=8.4, fontweight="bold")
+        for j, v in enumerate(vals):
+            same_left = j > 0 and abs(vals[j - 1] - v) < 1e-6
+            same_right = j + 1 < len(vals) and abs(vals[j + 1] - v) < 1e-6
+            dy = -6.0 if (same_left or same_right) else (4.8 if j == 0 else -5.2)
+            ax2.text(xs[j], v + dy, f"{v:g}", ha="center", va="center",
+                     color=INK, fontsize=8.8, fontweight="bold")
+        ax2.set_xticks(xs)
+        ax2.set_xticklabels(ch["steps"], fontsize=8.2)
+        ax2.set_ylim(0, 112)
+        ax2.set_xlim(-0.32, len(vals) - 0.68)
+        ax2.set_yticks([])
+        ax2.set_title(ch["title"], color=INK, fontsize=9.2, fontweight="bold", loc="left", pad=4)
+        style(ax2)
+        ax2.grid(axis="x", visible=False)
+    sub_axes[0].text(0.0, 1.24, "右：更努力 ≠ 更对（橙=零增益，蓝=显著增益）",
+                     transform=sub_axes[0].transAxes, color=INK, fontsize=11.5,
+                     fontweight="bold", ha="left", va="bottom")
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=112)
+    fig.text(0.01, 0.015, note, color=INK, fontsize=8.0, linespacing=1.4)
+    fig.subplots_adjust(left=0.155, right=0.985, top=0.90, bottom=0.215, wspace=0.24, hspace=0.80)
+    save(fig, "14_embodiment_state_stack.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -750,6 +840,7 @@ def main():
         ("contact_clock_ladder", chart_contact_clock_ladder),
         ("rsi_gate_ruler", chart_rsi_gate_ruler),
         ("spatial_state_ladder", chart_spatial_state_ladder),
+        ("embodiment_state_stack", chart_embodiment_state_stack),
     ]:
         if key in d:
             fn(d)
