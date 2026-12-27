@@ -86,6 +86,46 @@ def rank(entries):
     return sorted(entries, key=score, reverse=True)
 
 
+def pdf_fallback(aid, out_dir, top):
+    """arXiv HTML 存在 ltx_missing_image（图片未随 HTML 提供）时，从 PDF 按图注包围盒裁出前 top 张主图。
+
+    返回 [(fname, source_url, caption_en, bytes), ...]；依赖 pymupdf，缺失时返回空列表。
+    """
+    try:
+        import pymupdf
+    except Exception as e:
+        print(f"== {aid} == PDF 兜底需要 pymupdf: {e}")
+        return []
+    try:
+        pdf_bytes = fetch(f"https://arxiv.org/pdf/{aid}", timeout=120, retries=2)
+        doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    except Exception as e:
+        print(f"== {aid} == PDF 下载失败: {e}")
+        return []
+
+    cands = []
+    for pno in range(min(12, len(doc))):
+        page = doc[pno]
+        for b in page.get_text("blocks"):
+            x0, y0, x1, y1, text = b[0], b[1], b[2], b[3], b[4]
+            m = re.match(r"\s*(?:Figure|Fig\.)\s*(\d+)\s*[:.]", text, re.I)
+            if m:
+                cands.append((int(m.group(1)), pno, y0, y1, re.sub(r"\s+", " ", text).strip()))
+    # 取编号最小的 top 张（通常是主图 / 方法图），同页多图按编号顺序
+    cands.sort(key=lambda c: (c[0], c[1], c[2]))
+    picked = cands[:top]
+    out = []
+    for idx, (fnum, pno, y0, y1, cap) in enumerate(picked, 1):
+        page = doc[pno]
+        clip = pymupdf.Rect(45, 44, page.rect.width - 45, max(46, y0 - 6))
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(2.5, 2.5), clip=clip, alpha=False)
+        fname = f"{aid}__fig{idx}.png"
+        (out_dir / fname).write_bytes(pix.tobytes("png"))
+        out.append((fname, f"https://arxiv.org/pdf/{aid}", cap, len(pix.tobytes("png"))))
+    print(f"== {aid} == HTML 图像缺失，PDF 兜底裁出 {len(out)} 张：{[c[0] for c in picked]}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="+")
@@ -109,6 +149,7 @@ def main():
                 pages[aid] = (None, None)
 
     # 阶段二：汇总下载任务，并发抓图
+    results = {}
     jobs = []
     for aid in args.ids:
         aid = aid.replace("arXiv:", "").strip()
@@ -116,12 +157,17 @@ def main():
         if not vid:
             print(f"== {aid} == 无 HTML 版本，跳过（可用 PDF 裁图兜底）")
             continue
-        for idx, (src, cap) in enumerate(rank(figure_entries(page))[: args.top], 1):
+        entries = figure_entries(page)
+        if not entries:
+            for fname, url, cap, nbytes in pdf_fallback(aid, out_dir, args.top):
+                results.setdefault(aid, []).append({"file": fname, "source_url": url, "caption_en": cap, "bytes": nbytes})
+                print(f"  ✓ {fname} (PDF 裁图, {nbytes}B)")
+            continue
+        for idx, (src, cap) in enumerate(rank(entries)[: args.top], 1):
             url = src if src.startswith("http") else f"https://arxiv.org/html/{src}"
             fname = f"{aid}__fig{idx}.png"
             jobs.append((aid, vid, fname, url, cap))
 
-    results = {}
     def dl(job):
         aid, vid, fname, url, cap = job
         data = fetch(url)
