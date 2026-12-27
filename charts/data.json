@@ -1,149 +1,176 @@
 {
-  "_note": "本期 2026-12-26：显式空间状态三层栈（L1 度量编码 / L2 显式几何接口 / L3 持久化空间记忆）——五篇 2026-12-23~24 提交的工作（2612.39846 / 2612.40603 / 2612.40587 / 2612.41439 / 2612.39390）。所有数值均逐字核对 arXiv 原文摘要/正文/Table，_src 写明出处与口径；Δ 与 pp 差值为派生量，已标注。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-27：本体作为一等状态变量（D06 跨本体泛化首次作为主领域）——六篇 2026-12-23~24 提交的工作（2612.41437 / 2612.40660 / 2612.40583 / 2612.41243 / 2612.38709 / 2612.40758）。所有数值均逐字核对 arXiv 原文摘要/正文/Figure，_src 写明出处与口径；Δ 与 pp 差值为派生量，已标注。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
     {"name": "Agentic Robotics 与 Harness (D03)", "count": 2, "_src": "2026-12-17（Harness 崛起）与 2026-12-25（RUA 迁移考场）两篇笔记主领域均为 D03"},
     {"name": "数据集、Benchmark 与评测 (D08)", "count": 2, "_src": "2026-12-22（人类视频监督编译）与 2026-12-23（闭环后果记账）两篇笔记主领域"},
-    {"name": "具身推理与空间智能 (D07)", "count": 1, "_src": "2026-12-26（本期，显式空间状态三层栈）首次作为主领域"},
+    {"name": "跨本体泛化与迁移 (D06)", "count": 1, "_src": "2026-12-27（本期，本体作为一等状态变量）首次作为主领域"},
     {"name": "视觉-语言-动作模型 VLA (D01)", "count": 1, "_src": "2026-12-18 笔记主领域（历史快照已归档）"},
     {"name": "世界模型与世界动作模型 WAM (D02)", "count": 1, "_src": "2026-12-19 笔记主领域（历史快照已归档）"},
     {"name": "人形机器人与全身控制 (D04)", "count": 1, "_src": "2026-12-20 笔记主领域（历史快照已归档）"},
     {"name": "机器人操作与灵巧手 (D05)", "count": 1, "_src": "2026-12-24 笔记主领域（历史快照已归档）"},
+    {"name": "具身推理与空间智能 (D07)", "count": 1, "_src": "2026-12-26 笔记主领域（历史快照已归档）"},
     {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域（历史快照已归档）"}
   ],
-  "success_compare_title": "显式空间状态接入后的成功率增益 · 六组均为各文自身协议内基线→方法（不可横比）",
-  "success_compare_note": "六组全部取自各文同一实验协议内的基线→本文方法，仿真/真机、任务数、回合数与基座均不同，不可横向比较绝对值。第 1–2 组为 GRAM Table 1（RoboCasa-Geom 单轴 Z，DIAL→GRAM）与 Table 2（真机 IRON 关系高度任务，DIAL→GRAM，10 trials/用例）；第 3–4 组为 EquiKey Table 1（RoboTwin 2.0 10 个 one-shot OOD 任务 Easy，π0.5→EquiKey-VLA，每任务 100 rollouts）与 Table 2（真机 Task-OOD 3 任务×20 rollouts，π0.5+LoRA→EquiKey-VLA）；第 5 组为 Seasoned Place Table 5（ST2 OOD 变化物体容器准确率，LLM+time→LLM+time+events，329 个变化物体）；第 6 组为 SPM-Nav Table 2（MP3D，匹配 LLM-free 前沿基线→Full SPM-Nav，2,195 validation episodes）。",
+  "success_compare_title": "把本体显式化后的同协议增益 · 六组口径各异不可横比",
+  "success_compare_note": "六组全部取自各文同一实验协议内的基线→本文方法，任务集、基座、回合数与仿真/真机设置均不同，不可横向比较绝对值。第 1 组为 RUA-R1 正文与 Figure 2（LIBERO/LIBERO-PRO/RoboLab-120/RoboTwin 2.0 四基准均值，未调 Qwen3.8-27B 19.9%→RUA-R1 80.0%，摘要称 +60.1pp）；第 2 组为 RUA-R1 Figure 2（零样本 LIBERO-PRO OOD，1-Sim RL 79.0%→7-Sim RUA-R1 88.3%）；第 3–4 组为 Hi-H2H 正文（真机同样 2 小时机器人数据，人类动作中期训练前后，GR00T 50%→84%、FasterWAM 34%→76%）；第 5 组为 YanLing 摘要（踏板垃圾桶位移 4 cm 的 204 次配对试验，开盖超过 1 radian：无物体反馈 21.6%→有物体反馈 98.0%）；第 6 组为 ReTone 摘要（BodyShift 五个跟踪器、每个 15,238 场景均值：原增益 56.9%→ReTone 79.6%）。",
   "success_compare": [
     {
-      "label": "GRAM\nGeom-Z",
-      "baseline": 58.0,
-      "method": 71.1,
-      "_src": "arXiv:2612.40603 Table 1：RoboCasa-Geom 单轴高度 Z 泛化，DIAL 58.0% vs GRAM 71.1%（+13.1pp，原文称 Z/Z×Y/Z×X 均较次优高约 10%）"
+      "label": "RUA-R1\n四基准均值",
+      "baseline": 19.9,
+      "method": 80.0,
+      "_src": "arXiv:2612.41437 正文 §5 与 Figure 2：LIBERO / LIBERO-PRO / RoboLab-120 / RoboTwin 2.0 四基准均值，未调基座 Qwen3.8-27B 19.9% vs RUA-R1 80.0%（摘要：+60.1pp，同评测协议）"
     },
     {
-      "label": "GRAM 真机\n关系高度",
-      "baseline": 40.0,
-      "method": 78.0,
-      "_src": "arXiv:2612.40603 Table 2：IRON 人形机器人关系高度（Task 2）平均成功率，DIAL 40.0% vs GRAM 78.0%（+38.0pp）；每用例 10 trials，原文称 60k 遥操作轨迹且几乎全在 90/100 cm 桌高采集"
+      "label": "RUA-R1\nLIBERO-PRO OOD",
+      "baseline": 79.0,
+      "method": 88.3,
+      "_src": "arXiv:2612.41437 Figure 2：零样本 LIBERO-PRO OOD 成功率，1-Sim RL 79.0% vs 7-Sim RUA-R1 88.3%（+9.3pp，派生）；摘要亦报 88.3%"
     },
     {
-      "label": "EquiKey\nRoboTwin Easy",
-      "baseline": 34.6,
-      "method": 77.1,
-      "_src": "arXiv:2612.40587 Table 1：RoboTwin 2.0 10 个 one-shot OOD 任务 Easy 均值，π0.5 34.6% vs EquiKey-VLA 77.1%（+42.5pp）；每任务 1 条示范、100 evaluation rollouts，VLA 主干冻结、仅 3M 适配参数"
+      "label": "Hi-H2H 真机\nGR00T 同2h",
+      "baseline": 50.0,
+      "method": 84.0,
+      "_src": "arXiv:2612.40758 正文：真机相同 2 小时机器人数据下，无人类运动中期训练 50% vs 加 Hi-H2H 中期训练 84%（+34pp，派生）"
     },
     {
-      "label": "EquiKey 真机\nTask-OOD",
-      "baseline": 18.3,
-      "method": 73.3,
-      "_src": "arXiv:2612.40587 Table 2：UR5 真机任务级 OOD（3 任务×20 rollouts=60），最强基线 π0.5+LoRA 18.3% vs EquiKey-VLA 73.3%（+55.0pp，派生差值）；各基线 π0 10.0%、π0.5 11.7%、X-VLA 3.3%"
+      "label": "Hi-H2H 真机\nFasterWAM 同2h",
+      "baseline": 34.0,
+      "method": 76.0,
+      "_src": "arXiv:2612.40758 正文：真机相同 2 小时机器人数据下，FasterWAM 34% vs + Hi-H2H 76%（+42pp，派生）；摘要称最多省 66.7% 真机示范时间"
     },
     {
-      "label": "Seasoned\nPlace OOD",
-      "baseline": 39.5,
-      "method": 79.9,
-      "_src": "arXiv:2612.41439 Table 5：ST2 OOD（时间戳—事件对应被打乱的 24 pair，329 个变化物体）所有变化物体的容器准确率，LLM+time 39.5% vs LLM+time+events 79.9%（+40.4pp，派生差值）"
+      "label": "YanLing\n4cm位移反馈",
+      "baseline": 21.6,
+      "method": 98.0,
+      "_src": "arXiv:2612.41243 摘要：204 次配对试验，踏板垃圾桶位移 4 cm 时开盖超过 1 radian，无物体反馈 21.6% vs 有物体反馈 98.0%（+76.4pp，派生）"
     },
     {
-      "label": "SPM-Nav\nMP3D",
-      "baseline": 38.3,
-      "method": 55.7,
-      "_src": "arXiv:2612.39390 Table 2：MP3D 2,195 validation episodes 成功率 SR，匹配的无 LLM frontier baseline 38.3% vs Full SPM-Nav 55.7%（+17.4pp，派生差值）；SPL 14.8→24.7，Avg. Steps 351.47→301.86"
+      "label": "ReTone\nBodyShift均值",
+      "baseline": 56.9,
+      "method": 79.6,
+      "_src": "arXiv:2612.38709 摘要：BodyShift 五个跟踪器（每个 15,238 场景）平均成功率，原增益 56.9% vs ReTone 79.6%（+22.7pp，派生）；调优固定增益 71.2%"
     }
   ],
-  "timeline_title": "具身空间智能范式演进 · 从专用深度估计到「可度量的显式空间状态」",
+  "timeline_title": "跨本体泛化范式演进 · 从「抹平本体差异」到「把本体变成显式状态」",
   "timeline": [
     {
-      "year": 2023.8,
+      "year": 2023.5,
       "y": -0.35,
-      "label": "专用深度/几何估计器当家",
-      "_src": "定性归纳，年份为示意：arXiv:2612.39846 §4.4 仍以 UniDepthV2 / Depth Pro / MoGe-3 / Metric3D v2 / Depth Anything 3 作为五个深度 specialist 参照，其中 DA3 最强（AbsRel 0.1615、δ1 74.08%）"
+      "label": "统一动作空间 / 视觉归一化\n抹平本体差异",
+      "_src": "定性归纳，年份为示意：arXiv:2612.40583 §1 指出既有重定向常堆动力学课程与接触监督去强行吸收本体差异；arXiv:2612.41437 §1 指出单仿真器扩任务仍共享同一物理模型"
     },
     {
-      "year": 2025.2,
+      "year": 2025.4,
       "y": 0.35,
-      "label": "VLA 用 2D 视觉目标反演动作",
-      "_src": "定性归纳，年份为示意：arXiv:2612.40603 §1 与 §5.3 指出视觉目标条件让策略依赖 2D predictive cues、忽略 3D 几何，形成 shortcut；DIAL 加几何仅 31.0→35.5%"
+      "label": "跨本体数据混合 +\n本体 token 显式条件化",
+      "_src": "定性归纳，年份为示意：arXiv:2612.31577（2026-12-18 提交）用 86,000 个生成本体、140 万条仿真示范与 embodiment token 条件化；arXiv:2612.30624（12-18）用任务无关测试期训练在线辨识本体表示"
     },
     {
-      "year": 2026.4,
+      "year": 2026.96,
       "y": -0.35,
-      "label": "通用 VLM 原生度量编码跨过阈值",
-      "_src": "arXiv:2612.39846 §4.2/§4.4（2026-12-23 提交）：GPT-6.3 Astra [Max] 总体重建分 79.51，单张未标定 RGB 的 AbsRel 0.0824、δ1 92.95%，在两项指标上均超过五个专用深度模型；定性归纳年份为示意"
+      "label": "稀疏关键点 / 接触 / 规范图\n成为跨本体货币",
+      "_src": "arXiv:2612.40660 / 2612.41243 / 2612.40583 / 2612.40758 / 2612.36781（2026-12-22~24 提交）：6 关键点子集、接触面、运动学与执行器感知参考、机器人空间关节目标、规范坐标图；年份为定性示意"
     },
     {
-      "year": 2026.97,
+      "year": 2026.99,
       "y": 0.35,
-      "label": "显式接口 + 持久空间状态（本期）",
-      "_src": "arXiv:2612.40603 / 2612.40587 / 2612.41439 / 2612.39390（2026-12-23~24 提交）：把空间拆成 SE(3) keypose、actor-target 关系、事件链接实例历史、Space-Portal 记忆等可组合显式状态；定性归纳"
+      "label": "本体作为可在线调节的\n一等状态变量（本期）",
+      "_src": "arXiv:2612.38709（12-23）在不改关节目标下在线调节阻抗；arXiv:2612.41437（12-24）把 7 仿真器 × 10 本体作为分布维度并以前沿采样持续扩展；年份为定性示意"
     }
   ],
   "radar": {
-    "_note": "0–5 为定性归纳示意（度量编码证据 / 显式接口设计 / 持久长时状态 / 真机物理验证 / 开源与可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
+    "_note": "0–5 为定性归纳示意（本体分布广度 / 接口显式度 / 跨本体真机验证 / 数据效率 / 开源可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
     "dims": [
-      "度量编码证据",
-      "显式接口设计",
-      "持久长时状态",
-      "真机物理验证",
-      "开源与可复现"
+      "本体分布广度",
+      "接口显式度",
+      "跨本体真机验证",
+      "数据效率",
+      "开源可复现"
     ],
     "series": [
       {
-        "name": "Spatial Coding Exam",
-        "values": [5, 3, 2, 4, 2],
-        "_src": "arXiv:2612.39846：120 场景/6 数据集/12 VLM 配置、AbsRel 0.0824/δ1 92.95%（度量证据 5）；把场景写成可执行 Blender 3D 程序（接口 3）；单帧无跨会话记忆（持久 2）；Franka 三任务 Real2Sim2Real 固定回放 3/3（真机 4）；仅项目页 ganwanshui.github.io/Spatial-Coding-First-Exam/，未给代码（开源 2）"
+        "name": "RUA-R1",
+        "values": [5, 4, 5, 4, 5],
+        "_src": "arXiv:2612.41437：7 仿真器/5 物理引擎/10 本体/13,890 场景、评估 8 仿真器 11 形态（广度 5）；3D 感知+动作块+共享坐标系（接口 4）；零样本 4 台单/双臂真机、最多 3.1× 加速（真机 5）；无示范纯在线 RL（效率 4）；项目页 rua-r1.github.io + RLinf 代码 + HF 权重（开源 5）"
       },
       {
-        "name": "GRAM",
+        "name": "SteerWBC",
+        "values": [4, 5, 5, 4, 2],
+        "_src": "arXiv:2612.40660：跨人手/夹爪/人形/异本体数据（广度 4）；6 关键点 8 个子集 + heading-frame 位姿误差（接口 5）；真机 Unitree G1 直接回放异本体示范（真机 5）；1,383 条未见动作 9.8 h 上 7.0–7.2 mm 腕误差（效率 4）；仅项目页 steerwbc.github.io，未见代码（开源 2）"
+      },
+      {
+        "name": "LeanRetarget",
         "values": [3, 5, 2, 5, 3],
-        "_src": "arXiv:2612.40603：FoundationStereo 立体 pointmap + RoboCasa-Geom 1,549 用例（度量 3）；actor/target/relation/proposal 四类 token 显式解耦并生成 action proposals（接口 5）；单回合无历史记忆（持久 2）；真机 IRON 人形三类高度任务每用例 10 trials（真机 5）；项目页 xpeng-robotics.github.io/gram/，未见代码仓库（开源 3）"
+        "_src": "arXiv:2612.40583：人手→多指手重定向与 50 条 DexRetargetBench 序列（广度 3）；运动学 + 执行器感知参考把 RL 只留给接触（接口 5）；纯仿真评测，无真机（真机 2）；50/50=100% 成功且比 RL 基线快 10×（效率 5）；项目页 lean-retarget.github.io（开源 3）"
       },
       {
-        "name": "EquiKey",
-        "values": [4, 5, 2, 5, 2],
-        "_src": "arXiv:2612.40587：单示范 SE(3) 等变 keypose 预测，非等变消融 77.1→42.1%（度量 4）；稀疏 keypose 作为冻结 VLA 的高层几何目标（接口 5）；无跨回合持久状态（持久 2）；UR5 真机 6 任务、Task-OOD 3×20 rollouts 73.3%（真机 5）；仅项目页 ycsh15151.github.io/EquiKey-Page，未给代码（开源 2）"
+        "name": "YanLing",
+        "values": [4, 5, 5, 4, 4],
+        "_src": "arXiv:2612.41243：GRAB 47 类物体 + 语言/人类示范→人形（广度 4）；接触面作为重定向、布局增广与物体条件控制共同货币（接口 5）；真机 Unitree G1 开冰箱/取罐/扔纸（真机 5）；400 布局请求产出 325 条通过回放的示范=6.5× 产率（效率 4）；项目页 + GitHub 代码（开源 4）"
       },
       {
-        "name": "Seasoned Place",
-        "values": [3, 3, 5, 5, 4],
-        "_src": "arXiv:2612.41439：RGB-D+LiDAR+IMU、11–12 mm LiDAR RMS、2.7 mm point-to-mesh（度量 3）；五个任务 + 事件链接实例历史（接口 3）；2 房间/180 sessions/362 实例/约 5,500 变化、6–11 周真实时序（持久 5）；真实办公室与会议室采集（真机/真实环境 5）；项目页 seasoned-place.github.io 并声明发布 SEMI/SPARSE 359 captures（开源 4）"
+        "name": "ReTone",
+        "values": [3, 4, 5, 4, 3],
+        "_src": "arXiv:2612.38709：BodyShift 的负载/弱化/延迟/增益变化覆盖多种硬件漂移（广度 3）；不改关节目标、在线设置期望阻抗（接口 4）；G1 与 AgiBot X2 Ultra 双真机验证（真机 5）；冻结原跟踪器只加 tone 层与恢复网络（效率 4）；仅项目页 sorenshi.github.io/retone-project-page/（开源 3）"
       },
       {
-        "name": "SPM-Nav",
-        "values": [2, 4, 5, 1, 2],
-        "_src": "arXiv:2612.39390：Habitat RGB-D 障碍图/价值图，不主打公制度量重建（度量 2）；Space-Portal 结构与 Adaptive Space Search（接口 4）；持久区域搜索状态 + 通行验证 portal，65/65 重访状态保留（持久 5）；纯仿真 HM3D-v1/v2/MP3D，无真机（真机 1）；原文未见项目页或代码链接（开源 2）"
+        "name": "Hi-H2H",
+        "values": [3, 5, 5, 5, 2],
+        "_src": "arXiv:2612.40758：Tiangong 3.0 目标环境与 6 组视觉/运动相似度受控互联网数据源（广度 3）；系统比较人类空间姿态/机器人空间关节/仿真跟踪三种监督接口（接口 5）；Tiangong 3.0 + Reno2 手真机五项长时程任务、GR00T 84% / FasterWAM 76%（真机 5）；同等成功率最多省 66.7% 真机示范时间（效率 5）；PDF 标 Project page 但未给 URL、未见公开代码（开源 2）"
       }
     ]
   },
-  "spatial_state_ladder": {
-    "title": "第 13 类 · 显式空间状态三层栈：能力已过剩，接口与持久状态才是瓶颈",
-    "note": "左panel 每项均为各文同一协议内的基线（灰）→显式空间状态版本（彩），Δpp 为派生差值；按 L1 度量编码 / L2 显式几何接口 / L3 持久记忆分层。右panel 为各文自身消融链，橙段=下降或微弱增益（+4.5pp / −8.2pp），蓝段=显著增益。七项与三条链来自不同论文、不同任务与不同协议（含 Table 3 独立消融协议），不可横向比较绝对值，只读同一行内的方向与差值。",
+  "embodiment_state_stack": {
+    "title": "第 14 类 · 本体作为一等状态变量：四层显式化增益与「更努力≠更对」对照",
+    "note": "左panel 每项均为各文同一协议内的基线→显式本体版本哑铃，Δpp 为派生差值，按 L4 训练分布 / L3 数据重定向 / L2 接口货币 / L1 硬件漂移分层配色。右panel 三条对照来自各文自身消融（RUA-R1 Figure 2 / ReTone 摘要 / Hi-H2H 正文），展示增益来自「把本体变量显式化」而非「多跑步数或固定调参」。左右 panel、各行与各对照来自不同论文、不同任务与不同协议，不可横向比较绝对值，只读同一行/同一对照内的方向与差值。",
     "gains": [
-      {"label": "Spatial Coding\n室内导航深度辅助", "layer": "L1 度量编码", "before": 33.3, "after": 60.0, "_src": "arXiv:2612.39846 Table C2：Room 五场景 15 trials，RGB reconstruction 5/15=33.3% vs depth-assisted reconstruction 9/15=60.0%（+26.7pp，派生）；Native GT Oracle 15/15"},
-      {"label": "EquiKey\n去 keypose → SE(3)", "layer": "L2 显式接口", "before": 34.6, "after": 77.1, "_src": "arXiv:2612.40587 Table 3（与 Table 1 同协议）：RoboTwin 2.0 10 个 OOD 任务 Easy，w/o Keypose 34.6% vs Ours 77.1%（+42.5pp，派生），即退化为标准 π0.5 基线"},
-      {"label": "EquiKey\n非等变 → SE(3) 等变", "layer": "L2 显式接口", "before": 42.1, "after": 77.1, "_src": "arXiv:2612.40587 Table 3：同协议 Easy，把 EquiKey 换成非等变 point transformer 预测器降至 42.1%（Hard 40.8%），vs Ours 77.1%（+35.0pp，派生）"},
-      {"label": "EquiKey 真机\nLoRA → 冻结+引导", "layer": "L2 显式接口", "before": 18.3, "after": 73.3, "_src": "arXiv:2612.40587 Table 2：真机 Task-OOD 3 任务×20 rollouts，π0.5+LoRA 18.3% vs EquiKey-VLA 73.3%（+55.0pp，派生）；EquiKey-VLA 主干冻结"},
-      {"label": "GRAM\nDIAL → 关系动作", "layer": "L2 显式接口", "before": 31.0, "after": 69.0, "_src": "arXiv:2612.40603 Table 3：独立消融协议（与 Table 1 的 70.2/77.0 不同子集），DIAL 31.0% vs GRAM 69.0%（+38.0pp，派生），不可与 Table 1 绝对值横比"},
-      {"label": "Seasoned Place\n+time → +events", "layer": "L3 持久记忆", "before": 39.5, "after": 79.9, "_src": "arXiv:2612.41439 Table 5：ST2 OOD 变化物体容器准确率，LLM+time 39.5% vs LLM+time+events 79.9%（+40.4pp，派生）"},
-      {"label": "SPM-Nav\n匹配基线 → 完整记忆", "layer": "L3 持久记忆", "before": 38.3, "after": 55.7, "_src": "arXiv:2612.39390 Table 2：MP3D SR，Matched LLM-free Frontier Baseline 38.3% vs Full SPM-Nav 55.7%（+17.4pp，派生）；去 Portals 降至 49.7%"}
+      {
+        "label": "L4 训练分布\nRUA-R1 1-Sim→7-Sim",
+        "layer": "L4 训练分布",
+        "before": 67.3,
+        "after": 80.0,
+        "_src": "arXiv:2612.41437 Figure 2：四基准均值，1-Sim RL 67.3% vs 7-Sim RUA-R1 80.0%（+12.7pp，派生）；零样本 LIBERO-PRO 同步 79.0%→88.3%"
+      },
+      {
+        "label": "L3 数据重定向\nHi-H2H GR00T 同2h",
+        "layer": "L3 数据重定向",
+        "before": 50.0,
+        "after": 84.0,
+        "_src": "arXiv:2612.40758 正文：真机相同 2 小时机器人数据，GR00T 无人类中期训练 50% vs 加中期训练 84%（+34.0pp，派生）"
+      },
+      {
+        "label": "L2 接口货币\nYanLing 物体反馈",
+        "layer": "L2 接口货币",
+        "before": 21.6,
+        "after": 98.0,
+        "_src": "arXiv:2612.41243 摘要：204 次配对试验（踏板垃圾桶位移 4 cm），无物体反馈 21.6% vs 有物体反馈 98.0%（+76.4pp，派生）"
+      },
+      {
+        "label": "L1 硬件漂移\nReTone 在线阻抗",
+        "layer": "L1 硬件漂移",
+        "before": 56.9,
+        "after": 79.6,
+        "_src": "arXiv:2612.38709 摘要：BodyShift 五个跟踪器、每个 15,238 场景均值，原增益 56.9% vs ReTone 79.6%（+22.7pp，派生），jerk 较调优固定增益降 45.3%"
+      }
     ],
-    "chains": [
+    "contrasts": [
       {
-        "title": "GRAM：喂几何几乎无效，改条件变量才有用（Table 3）",
-        "steps": ["DIAL", "+几何输入", "+目标dropout"],
-        "values": [31.0, 35.5, 55.0],
-        "_src": "arXiv:2612.40603 Table 3：DIAL 31.0%、DIAL w/ geom 35.5%（+4.5pp，派生）、对 visual-goal 施加 0.5 dropout 后 55.0%（较 DIAL +24.0pp，派生）；完整 GRAM 69.0%"
+        "title": "RUA-R1：5-Sim 加倍 RL 步数无效，扩到 7-Sim 才涨（Figure 2）",
+        "steps": ["5-Sim RL", "5-Sim 加倍步数", "7-Sim RUA-R1"],
+        "values": [71.4, 71.4, 80.0],
+        "_src": "arXiv:2612.41437 Figure 2 四基准均值：5-Sim RL 71.4%、Double RL Steps on 5-Sim 71.4%（+0.0pp，派生）、RUA-R1 7-Sim RL 80.0%（较加倍步数 +8.6pp，派生）"
       },
       {
-        "title": "Seasoned Place：时间戳反而降精度（Table 5 OOD）",
-        "steps": ["LLM", "+时间", "+事件"],
-        "values": [47.7, 39.5, 79.9],
-        "_src": "arXiv:2612.41439 Table 5 OOD：LLM 47.7%、LLM+time 39.5%（−8.2pp，派生，时间戳被打乱时反成噪声）、LLM+time+events 79.9%（+40.4pp，派生）"
+        "title": "ReTone：固定增益调到头也不够，需在线改阻抗（摘要）",
+        "steps": ["原增益", "调优固定增益", "在线阻抗 ReTone"],
+        "values": [56.9, 71.2, 79.6],
+        "_src": "arXiv:2612.38709 摘要：BodyShift 五跟踪器均值 56.9% → 71.2%（+14.3pp，派生）→ 79.6%（+8.4pp，派生）；jerk 较调优固定增益减少 45.3%"
       },
       {
-        "title": "EquiKey：稀疏几何目标不能取代 VLA 控制（Table 3）",
-        "steps": ["EquiKey-VLA", "可达调度", "直接插值"],
-        "values": [77.1, 61.3, 55.6],
-        "_src": "arXiv:2612.40587 Table 3（Easy）：Ours 77.1%、换 reach-based scheduler 61.3%（−15.8pp，派生）、直接对 keypose 插值而不经 VLA 55.6%（−21.5pp，派生）"
+        "title": "RUA-R1：测试期执行与动作块各自贡献（Figure 2 消融）",
+        "steps": ["去测试期执行", "去动作块", "完整 RUA-R1"],
+        "values": [69.4, 73.2, 80.0],
+        "_src": "arXiv:2612.41437 Figure 2 四基准均值：w/o Test-Time Execution 69.4%、w/o Action Chunking 73.2%（+3.8pp，派生）、完整 RUA-R1 80.0%（较去动作块 +6.8pp，派生）；另有 Hi-H2H 正文同 2h 真机数据 FasterWAM 34%→76%，见 02_success_compare"
       }
     ]
   }
