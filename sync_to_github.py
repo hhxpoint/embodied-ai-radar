@@ -128,6 +128,7 @@ CHART_LABELS = {
     "12_rsi_gate_ruler": "RSI 的闸门与尺子：收益不是 harness 的固有属性",
     "13_spatial_state_ladder": "显式空间状态三层栈：编码已过剩，接口与持久状态才是瓶颈",
     "14_embodiment_state_stack": "本体作为一等状态变量：四层显式化增益与「更努力≠更对」对照",
+    "15_supervision_vs_inference": "训练期监督 vs 推理期生成：成本—收益的极端不对称",
 }
 
 
@@ -144,6 +145,7 @@ def chart_label(stem):
                 "12_rsi_gate_ruler": "rsi_gate_ruler",
                 "13_spatial_state_ladder": "spatial_state_ladder",
                 "14_embodiment_state_stack": "embodiment_state_stack",
+                "15_supervision_vs_inference": "supervision_vs_inference",
             }
             k = key_map.get(stem)
             if k and k in d:
