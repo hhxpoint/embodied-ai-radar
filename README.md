@@ -8,28 +8,29 @@
 
 <table><tr>
 <td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="已收录笔记 · 按子领域分布"></td>
-<td width="50%"><img src="assets/charts/02_success_compare.png" alt="把本体显式化后的同协议增益 · 六组口径各异不可横比"></td>
+<td width="50%"><img src="assets/charts/02_success_compare.png" alt="同一协议内的「把世界模型放对位置」增益 · 六组口径各异不可横比"></td>
 </tr></table>
 <table><tr>
-<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="跨本体泛化范式演进 · 从「抹平本体差异」到「把本体变成显式状态」"></td>
+<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="世界模型的角色演进 · 从「推理时生成未来」回到「训练时监督与结构化状态」"></td>
 <td width="50%"><img src="assets/charts/04_capability_radar.png" alt="本期代表工作 · 多维能力对照（定性归纳）"></td>
 </tr></table>
-<p align="center"><img src="assets/charts/14_embodiment_state_stack.png" alt="第 14 类 · 本体作为一等状态变量：四层显式化增益与「更努力≠更对」对照" width="78%"></p>
+<p align="center"><img src="assets/charts/15_supervision_vs_inference.png" alt="第 15 类 · 训练期监督 vs 推理期生成：成本—收益的极端不对称" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [本体作为一等状态变量：跨本体泛化开始从「抹平差异」转向「显式建模并在线调节」](notes/2026-12-27-embodiment-as-state.md)
+### [世界模型到底在训练时还是推理时起作用：一场受控归因把 WAM 的收益重新定位](notes/2026-12-28-world-model-supervision-vs-inference.md)
 
-`2026-12-27` · 跨本体泛化与迁移 · 约 15734 字
+`2026-12-28` · 世界模型与世界动作模型 (WAM) · 约 15879 字
 
-> 六篇 2026 年 12 月 23–24 日提交的一手工作从训练分布、数据重定向、接口货币与硬件漂移四个层次共同改写跨本体泛化的默认假设：本体差异不该被统一动作空间或域随机化「抹平」，而应当被当作**可显式声明、可在线观测、可在线调节的一等状态变量**，而这条路线带来的增益普遍大于在同一配方上加倍算力或数据量。
+> 今天这组 12 月 23–24 日提交的六篇工作把「世界动作模型（WAM）比 VLA 强」这件事拆开重新归因：**真正的大头收益来自训练期的视频监督与结构化状态设计，而不是推理期生成未来；推理期看未来视频 token 在受控实验里只换来 +0.50–4.67pp，却要付 4.8 倍延迟**，由此把 WAM 的工程重心从「推理时 rollout」迁向「训练时监督设计 + 显式状态表示 + 推理路径裁剪 + 世界模型作为数据引擎」。
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
+| 2026-12-28 | [世界模型到底在训练时还是推理时起作用：一场受控归因把 WAM 的收益重新定位](notes/2026-12-28-world-model-supervision-vs-inference.md) | 世界模型与世界动作模型 (WAM) | 15879 |
 | 2026-12-27 | [本体作为一等状态变量：跨本体泛化开始从「抹平差异」转向「显式建模并在线调节」](notes/2026-12-27-embodiment-as-state.md) | 跨本体泛化与迁移 | 15734 |
 | 2026-12-26 | [空间能力已经过剩，卡点在那层状态：五篇工作把具身空间智能拆成编码、接口与记忆三层](notes/2026-12-26-explicit-spatial-state.md) | 具身推理与空间智能 | 17765 |
 | 2026-12-25 | [练习场写出的程序，走出练习场还灵吗：五篇工作给 RUA 的递归自我改进搭起迁移考场](notes/2026-12-25-rua-self-improvement-transfer.md) | Agentic Robotics 与 Harness | 24827 |
@@ -42,7 +43,7 @@
 | 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
 | 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 11 篇 · 最近更新 2026-12-27
+共 12 篇 · 最近更新 2026-12-28
 
 ## 这个仓库做什么
 
