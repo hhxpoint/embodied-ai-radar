@@ -2,6 +2,14 @@
 
 > 仅记高层执行摘要与跨次复用要点，不放全文。完整规范见仓库 PLAYBOOK.md。
 
+## 2026-12-27
+
+- 产出：`notes/2026-12-27-embodiment-as-state.md`（D06 首次作为主领域，7442 中文字），主线「本体作为一等状态变量」——六篇 12-23~24 提交的工作 arXiv:2612.41437 RUA-R1 / 2612.40660 SteerWBC / 2612.40583 LeanRetarget / 2612.41243 YanLing / 2612.38709 ReTone / 2612.40758 Hi-H2H，按 L4 训练分布 / L3 数据重定向 / L2 接口货币 / L1 硬件漂移四层组织；核心判断「瓶颈已从优化力度迁移到本体状态的表示粒度与在线权限」，反共识证据含 RUA-R1 固定 5-Sim 加倍步数 71.4→71.4 零增益、ReTone 固定调参封顶与故意不做精确补偿、Hi-H2H 机器人空间关节目标优于人类空间姿态、YanLing 物体反馈 +76.4pp。
+- 图：7 张 arXiv 原图（41437 Fig1/2 PDF 裁图、40660 Fig2、40583 Fig2、41243 Fig1/2、38709 Fig1、40758 Fig1）+ 5 张自绘（01–04 + 新增第 14 类 `embodiment_state_stack` 左四层哑铃右三条「更努力≠更对」消融链）。`fetch_paper_figs.py` 新增 PyMuPDF `pdf_fallback()` 解决 `ltx_missing_image`；修复时间线长标签叠字（data.json 折行）与雷达六系列图例撞标题（图例置底 ncol=3）；`sync_to_github.py` 注册 `14_embodiment_state_stack` 中文标题。
+- 入库：sync --push 报 fetch first → 立即 gh_push.py 兜底（256 成功 / 3 失败，约 34 分钟），3 个失败用定点脚本一次补齐（1 个历史 422 sha、2 个网络/TLS 波动，含今日 `04_capability_radar.png`）；删除远端昨日孤儿 `13_spatial_state_ladder.png/svg`。回读确认远端 tree 含今日笔记 + 11 原图 + 10 图表、README/HTML 含今日进展与第 14 类中文标题、PLAYBOOK 含 9 处 2026-12-27。
+- 沉淀进 PLAYBOOK：6 条经验（PDF 兜底图源 / 图注陷阱第十次 / PDF 首页取机构 / 消融链中间点不可编造 / 时间线与雷达碰撞 / 主图环境名与真机平台辨析）、1 条进化日志、第 14 类四层栈图画法。
+- 下次：第 12 天，D10 仍从未做过主领域；远端 assets/charts 现仅 01–04 + 14 共 10 文件。
+
 ## 2026-12-26
 
 - 产出：`notes/2026-12-26-explicit-spatial-state.md`（D07 首次作为主领域，7192 中文字），主线「显式空间状态三层栈：L1 度量编码 / L2 显式几何接口 / L3 持久化空间记忆」——五篇 12-23~24 提交的工作 arXiv:2612.39846 Spatial Coding First Exam / 2612.40603 GRAM / 2612.40587 EquiKey / 2612.41439 Seasoned Place / 2612.39390 SPM-Nav；核心判断「通用 VLM 度量编码已反超五个专用深度模型（AbsRel 0.0824 / δ₁ 92.95% vs DA3 0.1615/74.08%），但直接多喂几何仅 +4.5pp、加时间戳反降 −8.2pp；瓶颈已迁移到状态接口与持久记忆的权限设计，存因果与验证而非裸特征或裸时间戳」。
