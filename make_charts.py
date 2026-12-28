@@ -810,6 +810,107 @@ def chart_embodiment_state_stack(d):
     save(fig, "14_embodiment_state_stack.png")
 
 
+def chart_supervision_vs_inference(d):
+    """训练期监督 vs 推理期生成的成本—收益极端不对称（2026-12-28 新增，第 15 类）。
+
+    左 panel：同一受控协议（arXiv:2612.41454 Table 11）的延迟—成功率散点，
+    用箭头标出「恢复视频监督：+14.13pp / +0.14ms」与「推理期 Joint：+3.14pp / ×4.8 延迟」；
+    右 panel：同一论文 Figure 7 六个设置的两组派生 Δpp 对比条（蓝=训练期视频监督，
+    橙=推理期看未来视频 token，保留 LIBERO 上的负值）。两 panel 只读同一设置内的方向与差值。
+    """
+    if "supervision_vs_inference" not in d:
+        return
+    import textwrap
+
+    cfg = d["supervision_vs_inference"]
+    pts = cfg["latency_points"]
+    settings = cfg["settings"]
+    cmap = {"blue": BLUE, "orange": ORANGE, "grey": GREY}
+
+    fig = plt.figure(figsize=(15.0, 7.4))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.12], wspace=0.28)
+    ax = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    # 左：延迟—成功率散点 + 两条因果箭头
+    by_name = {p["name"].replace("\n", ""): p for p in pts}
+    for p in pts:
+        col = cmap.get(p["color"], GREY)
+        sz = 150 if p["color"] != "grey" else 100
+        ax.scatter([p["latency"]], [p["success"]], s=sz, color=col, zorder=5,
+                   edgecolors="white", linewidths=1.6)
+        dx = 16 if p["latency"] < 200 else -18
+        ha = "left" if p["latency"] < 200 else "right"
+        ax.annotate(f"{p['success']:.2f}%  {p['latency']:.2f}ms",
+                    (p["latency"], p["success"]), xytext=(dx, 8),
+                    textcoords="offset points", ha=ha, va="bottom",
+                    color=col, fontsize=8.8, fontweight="bold")
+        ax.annotate(p["name"].replace("\n", " "), (p["latency"], p["success"]),
+                    xytext=(dx, -18), textcoords="offset points", ha=ha,
+                    va="top", color=INK, fontsize=8.4)
+
+    w_o = by_name["W-WAM无视频监督"]
+    main = by_name["W-WAM仅训练期监督"]
+    joint = by_name["W-WAM推理期+Joint"]
+    ax.annotate("", xy=(main["latency"], main["success"]), xytext=(w_o["latency"], w_o["success"]),
+                arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.6,
+                                connectionstyle="arc3,rad=0.18"))
+    ax.text(160, 80.0, "恢复视频监督\n+14.13pp，延迟 +0.14ms", color=BLUE,
+            fontsize=9.0, fontweight="bold", ha="left", va="center")
+    ax.annotate("", xy=(joint["latency"], joint["success"]), xytext=(main["latency"], main["success"]),
+                arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2.6,
+                                connectionstyle="arc3,rad=-0.14"))
+    ax.text(215, 96.4, "推理期 Joint\n+3.14pp，延迟 ×4.8", color=ORANGE,
+            fontsize=9.0, fontweight="bold", ha="center", va="bottom")
+    ax.set_xscale("log")
+    ax.set_xlim(50, 620)
+    ax.set_xticks([60, 100, 200, 400, 600])
+    ax.get_xaxis().set_major_formatter(mticker.ScalarFormatter())
+    ax.set_ylim(66, 104)
+    ax.set_xlabel("每 32 动作块平均延迟 (ms，对数轴 · RTX 5090)", color=INK, fontsize=9.5)
+    ax.set_ylabel("LIBERO-Plus 1.5× 成功率 (%)", color=INK, fontsize=9.5)
+    ax.set_title("左：同一受控协议的成本—收益极端不对称", color=INK,
+                 fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    style(ax)
+
+    # 右：六个设置的两组派生 Δpp
+    ys = list(range(len(settings)))
+    h = 0.34
+    for i, s in enumerate(settings):
+        sg = s["supervision_gain"]
+        jg = s["joint_gain"]
+        ax2.barh(i - h / 2, sg, height=h, color=BLUE, alpha=0.88, zorder=3)
+        ax2.barh(i + h / 2, jg, height=h, color=ORANGE, alpha=0.88, zorder=3)
+        ax2.text(sg + 0.35, i - h / 2, f"+{sg:.2f}", va="center", ha="left",
+                 color=BLUE, fontsize=8.4, fontweight="bold")
+        jx = jg + (0.35 if jg >= 0 else -0.35)
+        ax2.text(jx, i + h / 2, f"{jg:+.2f}", va="center",
+                 ha="left" if jg >= 0 else "right",
+                 color=ORANGE, fontsize=8.4, fontweight="bold")
+    ax2.axvline(0, color=INK, lw=1.0, alpha=0.5)
+    ax2.set_yticks(ys)
+    ax2.set_yticklabels([s["label"] for s in settings], fontsize=9.0)
+    ax2.invert_yaxis()
+    ax2.set_xlim(-4.0, 19.5)
+    ax2.set_xticks([-2, 0, 4, 8, 12, 16])
+    ax2.set_xlabel("派生增益 Δpp（相对各自基线，同一设置内比较）", color=INK, fontsize=9.5)
+    ax2.set_title("右：六个设置中「训练期监督」全面压倒「推理期生成」", color=INK,
+                  fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    style(ax2)
+    ax2.grid(axis="x", color=GRID, linewidth=0.8, alpha=0.7)
+    ax2.grid(axis="y", visible=False)
+    from matplotlib.lines import Line2D
+    ax2.legend(handles=[Line2D([0], [0], color=BLUE, lw=7, label="恢复训练期视频监督（vs w/o VCT）"),
+                        Line2D([0], [0], color=ORANGE, lw=7, label="推理期 Joint 看未来 token（vs Main）")],
+               frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2, fontsize=8.6)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=118)
+    fig.text(0.01, 0.01, note, color=INK, fontsize=7.9, linespacing=1.4)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.88, bottom=0.25, wspace=0.28)
+    save(fig, "15_supervision_vs_inference.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -841,6 +942,7 @@ def main():
         ("rsi_gate_ruler", chart_rsi_gate_ruler),
         ("spatial_state_ladder", chart_spatial_state_ladder),
         ("embodiment_state_stack", chart_embodiment_state_stack),
+        ("supervision_vs_inference", chart_supervision_vs_inference),
     ]:
         if key in d:
             fn(d)
