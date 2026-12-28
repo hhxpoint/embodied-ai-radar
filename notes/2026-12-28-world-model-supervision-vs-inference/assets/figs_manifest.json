@@ -1,0 +1,104 @@
+[
+  {
+    "arxiv": "2612.39884",
+    "html_version": "2612.39884v1",
+    "figures": [
+      {
+        "file": "2612.39884__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.39884v1/fig1.png",
+        "caption_en": "Fig. 1: Conveyor handover task on our dual-arm robot with two 6-DoF AgileX PiPER arms. One arm places a block on the belt and the other needs to pick it up in time.",
+        "bytes": 1997814
+      },
+      {
+        "file": "2612.39884__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.39884v1/fig3.png",
+        "caption_en": "Fig. 3: SwiftRTC on OpenWAM-1.3B [4]. (a) AutoAct tracing action dependence under one-way and mutual masks. (b) FC-VJP restricting the backward pass to 32 action queries. (c) XSO overlapping action steps with the next video step.",
+        "bytes": 88091
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40194",
+    "html_version": "2612.40194v1",
+    "figures": [
+      {
+        "file": "2612.40194__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40194v1/overview_paper.png",
+        "caption_en": "Figure 2: Overview of VoxWAM. (a) 3D Workspace anchors calibrated views in an episode-fixed metric robot frame ℱref\\mathcal{F}_{\\mathrm{ref}} discretized into a 2​cm2\\,\\text{cm}, 1919-class 3D semantic occupancy lattice. (b) RGB-to-Field Perception applies depth-guided lifting and multi-scale volumetric enhancement to reconstruct 2​cm2\\,\\text{cm} semantic fields and dense 3D features. (c) Action-Conditioned 4D World Model (VoxWAM-WM) maps 4D fields into a causal 3D Occupancy VAE latent space and trains a morphology-unified 4D DiT under dual Eulerian–Lagrangian supervision. (d) Occupancy-Native WAM Policy couples hierarchical 3D-semantic observations in a clean prefill and routes causal-isolated pre-RoPE memory to an embodiment-masked action expert without future volume decoding.",
+        "bytes": 897622
+      },
+      {
+        "file": "2612.40194__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40194v1/qual_perception_compact.png",
+        "caption_en": "Figure 3: Post-VAE target recovery. Multi-scale enhancement recovers an occluded mug, while prototype specialization suppresses false fill and restores all 3030 butter voxels.",
+        "bytes": 80049
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40948",
+    "html_version": "2612.40948v1",
+    "figures": [
+      {
+        "file": "2612.40948__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40948v1/method_pipeline.png",
+        "caption_en": "Figure 2: SplatWorlds method pipeline. The framework constructs diverse 3DGS manipulation environments, collects physics-grounded interaction seeds through decoupled simulation and rendering, and recomposes them with multiple environments offline. The same physics–rendering interface supports policy evaluation in unseen environments.",
+        "bytes": 692333
+      },
+      {
+        "file": "2612.40948__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40948v1/teaser.png",
+        "caption_en": "Figure 1: SplatWorlds scales visual environment diversity for generalizable robot manipulation. SplatWorlds-1K supports diverse data synthesis, while SplatWorlds-Benchmark evaluates policy generalization across four unseen environment sources. Training with SplatWorlds data improves both benchmark and real-world performance.",
+        "bytes": 1038574
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.40964",
+    "html_version": "2612.40964v1",
+    "figures": [
+      {
+        "file": "2612.40964__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.40964v1/fig01-teaser.png",
+        "caption_en": "Figure 1: MoRA-World bridges physical simulation and photorealistic video generation. Trained on videos of human and robot manipulation, MoRA-World combines explicit 3D guidance with learned visual priors to render synchronized head and wrist views in response to robot actions. This hybrid neural simulator supports real-time VR teleoperation, policy learning, and closed-loop evaluation.",
+        "bytes": 499350
+      },
+      {
+        "file": "2612.40964__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.40964v1/fig08-omp-pipeline.png",
+        "caption_en": "Figure 10: Demonstration synthesis for policy learning. (1–2) The OMP Harness reconstructs the scene and executes a task program in sampled layouts. Failed executions provide feedback for program revision. (3) MoRA-World renders verified trajectories using the demonstration as an appearance reference. (4) The policy trains on the rendered views paired with simulated states and actions.",
+        "bytes": 639814
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.41448",
+    "html_version": "2612.41448v1",
+    "figures": [
+      {
+        "file": "2612.41448__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.41448v1/method_overview.png",
+        "caption_en": "Figure 2: Overview of MWMs. Stage 1 trains the Motion Dreamer’s LoRA ϕ\\phi for joint RGB, dense pixel motion, and relative-depth prediction. Stage 2 jointly trains ϕ\\phi and the Action Expert parameters θ\\theta using a cross-entropy loss on demonstrated action bins. The Action Expert predicts action chunks from single-pass DiT features, language, and robot state. The DROID [23] panel shows recorded future RGB with motion and relative-depth targets derived from the recorded clip. Solid arrows show forward computation, and dotted arrows show gradient flow during training. Badges mark the stages in which each component is trainable, and locks mark frozen weights.",
+        "bytes": 309337
+      },
+      {
+        "file": "2612.41448__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.41448v1/teaser.png",
+        "caption_en": "Figure 1: Conceptual comparison: MWMs predict RGB, motion, and depth with one shared backbone. (a) RGB world models predict appearance only. (b) RynnWorld-4D [62] adds modality-specific branches and cross attention between modality branches. (c) MWMs use view tiling to combine camera views and modality images in one image grid. One pretrained video DiT with LoRA jointly predicts future RGB, dense pixel motion, and relative depth with RGB-only visual conditioning, without extra modality branches or cross attention between them.",
+        "bytes": 169919
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.41454",
+    "html_version": "2612.41454v1",
+    "figures": [
+      {
+        "file": "2612.41454__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.41454v1/figures/franka/stand-standard.png",
+        "caption_en": "Figure 4: Initial scenes for the four Franka tasks. The top row shows the standard setup. The remaining rows show challenging layouts from unsuccessful Q-VLA and W-WAM trials. In the third row, two red packages and a tomato share the target block’s color. Figure S3 shows the outcome of this stacking trial.",
+        "bytes": 420905
+      }
+    ]
+  }
+]
