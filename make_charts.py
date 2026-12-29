@@ -911,6 +911,93 @@ def chart_supervision_vs_inference(d):
     save(fig, "15_supervision_vs_inference.png")
 
 
+def chart_skill_interface_stack(d):
+    """技能共享的四层接口契约 × 冻结中枢的收益与代价（2026-12-29 新增，第 16 类）。
+
+    左 panel：L1 数据词表 / L2 控制原子 / L3 参数化工具 / L4 共享技能库四层分工，
+    每层并列「共享/冻结」与「现场绑定」两栏，格内写已核实数字；越靠下越冻结中枢。
+    右 panel：同一协议内的基线→方法哑铃图，含 LazyRUA −1.0pp 成功率但 −26.3% 调用的反例注释。
+    """
+    if "skill_interface_stack" not in d:
+        return
+    import textwrap
+    from matplotlib.patches import FancyBboxPatch
+
+    cfg = d["skill_interface_stack"]
+    layers = cfg["layers"]
+    dbs = cfg["dumbbells"]
+    cmap = {"blue": BLUE, "teal": TEAL, "orange": ORANGE, "grey": GREY}
+
+    fig = plt.figure(figsize=(15.6, 8.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.30, 1.05], wspace=0.44)
+    ax = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    # 左：四层接口契约分工矩阵（L1 在上、L4 在下，越往下越冻结中枢）
+    ax.set_xlim(0, 10.4)
+    ax.set_ylim(3.95, -0.65)
+    ax.axis("off")
+    ax.text(0.02, -0.50, "层级 / 代表工作", color=INK, fontsize=9.2, fontweight="bold", va="center")
+    ax.text(2.02, -0.50, "共享 / 冻结（可迁移）", color=BLUE, fontsize=9.2, fontweight="bold", va="center")
+    ax.text(6.35, -0.50, "现场绑定（场景相关）", color=ORANGE, fontsize=9.2, fontweight="bold", va="center")
+    for ly in layers:
+        y = ly["y"]
+        ax.text(0.02, y + 0.14, ly["level"], color=INK, fontsize=8.9, fontweight="bold",
+                va="center", linespacing=1.25)
+        ax.text(0.02, y - 0.25, ly["paper"], color=GREY, fontsize=7.6, va="center")
+        for x0, w, key, col, bg in [
+            (1.95, 4.15, "shared", BLUE, "#eff6ff"),
+            (6.28, 4.10, "bound", ORANGE, "#fff7ed"),
+        ]:
+            box = FancyBboxPatch((x0, y - 0.34), w, 0.68,
+                                 boxstyle="round,pad=0.02,rounding_size=0.08",
+                                 linewidth=1.1, edgecolor=col, facecolor=bg, alpha=0.92)
+            ax.add_patch(box)
+            ax.text(x0 + 0.10, y, ly[key], color=INK, fontsize=7.9, va="center",
+                    linespacing=1.35)
+    ax.set_title("左：越往下越「冻结中枢、现场绑定」", color=INK,
+                 fontsize=11.5, fontweight="bold", loc="left", pad=10)
+
+    # 右：同一协议内基线→方法哑铃图
+    ys = list(range(len(dbs)))
+    for i, s in enumerate(dbs):
+        col = cmap.get(s["color"], BLUE)
+        ax2.plot([s["base"], s["method"]], [i, i], color=col, lw=2.4, alpha=0.85, zorder=2)
+        ax2.scatter([s["base"]], [i], s=95, facecolors="white", edgecolors=GREY,
+                    linewidths=2.0, zorder=4)
+        ax2.scatter([s["method"]], [i], s=115, color=col, edgecolors="white",
+                    linewidths=1.4, zorder=5)
+        ax2.text(s["base"] - 1.6, i, f"{s['base']:.2f}", ha="right", va="center",
+                 color=GREY, fontsize=7.8)
+        ax2.text(s["method"] + 1.6, i, f"{s['method']:.2f}", ha="left", va="center",
+                 color=col, fontsize=8.0, fontweight="bold")
+        ax2.text(s["method"] + 7.5, i, s["delta_text"], ha="left", va="center",
+                 color=col, fontsize=8.3, fontweight="bold")
+    ax2.set_yticks(ys)
+    ax2.set_yticklabels([s["label"] for s in dbs], fontsize=8.7, linespacing=1.25)
+    ax2.invert_yaxis()
+    ax2.set_xlim(34, 130)
+    ax2.set_xticks([40, 60, 80, 100, 120])
+    ax2.set_xlabel("同一协议内成功率 (%) · 空心=基线，实心=方法", color=INK, fontsize=9.3)
+    ax2.set_title("右：冻结中枢的收益与「几乎不掉点」的省调用", color=INK,
+                  fontsize=11.5, fontweight="bold", loc="left", pad=10)
+    style(ax2)
+    from matplotlib.lines import Line2D
+    ax2.legend(handles=[Line2D([0], [0], marker="o", color="none", markerfacecolor="white",
+                               markeredgecolor=GREY, markeredgewidth=2, markersize=8, label="基线"),
+                        Line2D([0], [0], marker="o", color="none", markerfacecolor=BLUE,
+                               markeredgecolor="white", markersize=8, label="换接口/冻结中枢后"),
+                        Line2D([0], [0], marker="o", color="none", markerfacecolor=ORANGE,
+                               markeredgecolor="white", markersize=8, label="省调用反例（成功率 −1.0pp）")],
+               frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=8.1)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=122)
+    fig.text(0.01, 0.01, note, color=INK, fontsize=7.8, linespacing=1.4)
+    fig.subplots_adjust(left=0.055, right=0.985, top=0.88, bottom=0.26, wspace=0.20)
+    save(fig, "16_skill_interface_stack.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -943,6 +1030,7 @@ def main():
         ("spatial_state_ladder", chart_spatial_state_ladder),
         ("embodiment_state_stack", chart_embodiment_state_stack),
         ("supervision_vs_inference", chart_supervision_vs_inference),
+        ("skill_interface_stack", chart_skill_interface_stack),
     ]:
         if key in d:
             fn(d)
