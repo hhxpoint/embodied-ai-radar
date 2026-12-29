@@ -64,22 +64,44 @@ def probe(aid):
 
 def figure_entries(page_html):
     out = []
+    seen_src = set()
     for m in re.finditer(r"<figure\b[^>]*>(.*?)</figure>", page_html, re.S):
         seg = m.group(1)
         im = re.search(r'src="([^"]+\.(?:png|jpg|jpeg))"', seg, re.I)
         cap = re.search(r"<figcaption\b[^>]*>(.*?)</figcaption>", seg, re.S)
         if im:
             out.append((im.group(1), clean_caption(cap.group(1)) if cap else ""))
+            seen_src.add(im.group(1))
+    # SVG 主图兜底：LaTeXML 常把 <object type="image/svg+xml" data="*.svg"> 放在 <figure> 之前，
+    # 图注在紧随其后的 <figure><figcaption> 内。按就近配对提取，再用 PyMuPDF 渲染成 PNG。
+    for m in re.finditer(r'<(?:object|img)\b[^>]*?(?:data|src)="([^"]+\.svg)"[^>]*>', page_html, re.I):
+        src = m.group(1)
+        if src in seen_src or "logo" in src.lower() or "seal" in src.lower():
+            continue
+        tail = page_html[m.end(): m.end() + 1600]
+        cap = re.search(r"<figcaption\b[^>]*>(.*?)</figcaption>", tail, re.S)
+        if cap and re.search(r"(?:Figure|Fig\.)\s*\d+", clean_caption(cap.group(1)), re.I):
+            out.append((src, clean_caption(cap.group(1))))
+            seen_src.add(src)
     return out
 
 
 def rank(entries):
     def score(it):
         low = it[0].lower()
+        cap = it[1].lower()
         s = 0
         for kw in ("teaser", "overview", "framework", "pipeline", "method", "approach", "architecture", "main", "harness", "skill"):
             if kw in low:
                 s += 10
+        # 原文前几张图通常是主图/方法图，给编号靠前的 Figure 加权，避免误抓附录图
+        m = re.search(r"(?:figure|fig\.)\s*(\d+)", cap)
+        if m:
+            num = int(m.group(1))
+            if num <= 3:
+                s += 25 - 5 * num
+            elif num > 10:
+                s -= 15
         if "icon" in low or "logo" in low:
             s -= 50
         return s
@@ -171,6 +193,12 @@ def main():
     def dl(job):
         aid, vid, fname, url, cap = job
         data = fetch(url)
+        if url.lower().endswith(".svg"):
+            import pymupdf
+            doc = pymupdf.open(stream=data, filetype="svg")
+            pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(2.5, 2.5), alpha=False)
+            data = pix.tobytes("png")
+            print(f"  ↳ SVG 渲染为 PNG: {fname}")
         (out_dir / fname).write_bytes(data)
         return aid, {"file": fname, "source_url": url, "caption_en": cap, "bytes": len(data)}
 
