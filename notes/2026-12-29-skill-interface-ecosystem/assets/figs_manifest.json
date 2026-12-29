@@ -1,0 +1,152 @@
+[
+  {
+    "arxiv": "2612.41662",
+    "html_version": "2612.41662v1",
+    "figures": [
+      {
+        "file": "2612.41662__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.41662v1/RUA_pipeline.png",
+        "caption_en": "Figure 1: Skill reuse through parameter binding in RUA. A persistent Python session holds 3D targets from camera views and reusable tools. When the robot cannot reach a pose for placing a toy car, the planner makes gripper pitch adjustable. Later in the same RoboDojo episode, it reuses deposit to place two action cameras in the blue bin. The bindings θ1\\theta_{1} and θ2\\theta_{2} specify different arms, target positions, and yaw angles. Both calls verify arrival at the release pose before opening the gripper.",
+        "bytes": 1034149
+      },
+      {
+        "file": "2612.41662__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.41662v1/MemRSI_pipeline_refined.png",
+        "caption_en": "Figure 2: Cross-episode recursive self-improvement in MemRSI. In RoboDojo’s shirt-folding task, the planner reuses the folding sequence from layout 05 and recomputes the grasp position and yaw for each cuff in layout 07. A correction that previously required a second call now runs inside liftflat. If inverse kinematics rejects the initial target before motion begins, the tool retries 1.2​mm1.2\\,\\mathrm{mm} higher. Success updates only the successful reference, while a confirmed failure updates only the failure diagnosis. Later episodes reuse and refine the saved tools with the VLM weights fixed.",
+        "bytes": 1160489
+      },
+      {
+        "file": "2612.41662__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.41662v1/Uni-MemRSI_teaser.png",
+        "caption_en": "",
+        "bytes": 1835097
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.41875",
+    "html_version": "2612.41875v1",
+    "figures": [
+      {
+        "file": "2612.41875__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.41875v1/fastsim_overview.svg",
+        "caption_en": "Figure 1: FastSim workflow. Configuration-driven layout generation supplies task instances to the plugin-based runtime. Mission organizes execution and physical evaluation; shared state and recording services produce episode data. UniRoboSim connects the runtime to the selected simulation backend.",
+        "bytes": 172815
+      },
+      {
+        "file": "2612.41875__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.41875v1/long_horizon_task.png",
+        "caption_en": "Figure 3: A representative long-horizon, cross-room mobile manipulation task: Prepare and Serve Coffee. The robot carries a mug to a coffee workstation in another room, positions it for dispensing, then retrieves the filled mug and returns to the delivery table.",
+        "bytes": 132876
+      },
+      {
+        "file": "2612.41875__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.41875v1/images/fastsim_scene_layouts.png",
+        "caption_en": "(a) Household layouts",
+        "bytes": 2359829
+      },
+      {
+        "file": "2612.41875__fig4.png",
+        "source_url": "https://arxiv.org/html/2612.41875v1/task_action_coverage_comparison.svg",
+        "caption_en": "Figure 4: Atomic actions documented for simulation and human task types. Bars give the number of distinct task types associated with each action.",
+        "bytes": 124592
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.42238",
+    "html_version": "2612.42238v1",
+    "figures": [
+      {
+        "file": "2612.42238__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.42238v1/method-overview-manual-v3.png",
+        "caption_en": "Figure 2: Overview of AtomBFM’s two-stage learning framework. Commands comprise selected atoms and their targets, sampled from reference motions during pretraining and constructed using the robot model during post-training. Task rewards improve command execution, while KL regularization toward the frozen pretrained policy preserves whole-body coordination. Here, c~t\\tilde{c}_{t}, sts_{t}, and hth_{t} denote the encoded command, current proprioceptive state, and history of observations and actions, respectively. The trainable policy πθ\\pi_{\\theta} outputs action ata_{t}, while πpre\\pi_{\\mathrm{pre}} is the frozen pretrained policy. The rewards rtprer_{t}^{\\mathrm{pre}} and rtpostr_{t}^{\\mathrm{post}} correspond to pretraining and post-training, respectively.",
+        "bytes": 342125
+      },
+      {
+        "file": "2612.42238__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.42238v1/atom-command-interface-manual-v3.svg",
+        "caption_en": "Figure 3: Command representation and policy architecture. Target features are organized by atom and KK target time slots, with binary indicators marking active atoms and valid slots. A shared linear projection produces one command token per time slot. The Transformer takes valid command tokens, sts_{t}, and hth_{t} as inputs and outputs ata_{t}. Slashed boxes denote masked entries.",
+        "bytes": 131132
+      },
+      {
+        "file": "2612.42238__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.42238v1/extended-atom-geometry-manual-v4.png",
+        "caption_en": "Figure 5: Five new control atoms, including (a) top height, (b) body width, (c) wrist distance, and (d) left and right elbow angles.",
+        "bytes": 218063
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.42300",
+    "html_version": "2612.42300v1",
+    "figures": [
+      {
+        "file": "2612.42300__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.42300v1/DexHarness-Fig1-A-Overall.svg",
+        "caption_en": "Figure 1: DexBench success rates. Even with the Base harness, GPT-6.3 Astra substantially outperforms the two strongest action models in our comparison. With the model fixed, harness learning raises the mean success rate from 44.7% to 76.3%. Gains are reported in percentage points. We evaluate all harness variants on the same subset of the generalization split. For both action models, we use published results on the full split.",
+        "bytes": 137839
+      },
+      {
+        "file": "2612.42300__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.42300v1/figures/l1-base.png",
+        "caption_en": "Figure 7: Picking up a bag. With Base, the model uses both hands (top). After pre-training, it pinches a fold with one hand (bottom).",
+        "bytes": 170437
+      },
+      {
+        "file": "2612.42300__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.42300v1/bolt-fastening-clean.png",
+        "caption_en": "Figure 8: Fastening the outer bolt. The tip appears to touch the bolt in (a). Overhead views reconstructed from simulator data show how the freezer door obstructs the driver (b) and how a change in approach angle provides sufficient clearance (c).",
+        "bytes": 373652
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.42814",
+    "html_version": "2612.42814v1",
+    "figures": [
+      {
+        "file": "2612.42814__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.42814v1/Figure2.svg",
+        "caption_en": "Figure 2: Plan reuse and selective replanning. A planner request at turn τ\\tau initializes four slots Z0Z_{0} from the prompt before decoding. Each ring applies the same update FψF_{\\psi} to the slots, the program that ran and its result. A valid local program can act on the new measurements immediately. At t+1t+1 no local program qualifies, so the planner reads the intervening history and supplies both a fresh initialization and a program. Observation routines can also run before the first planner request.",
+        "bytes": 151137
+      },
+      {
+        "file": "2612.42814__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.42814v1/Training.svg",
+        "caption_en": "Figure 3: Counterfactual supervision. Two executions share the same simulator state and planner prompt up to an intervention on closure height. The frozen planner processes each result. Their difference supplies targets for the change in operation and the change in projected prompt representation.",
+        "bytes": 61850
+      },
+      {
+        "file": "2612.42814__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.42814v1/Figure5.png",
+        "caption_en": "Figure 5: Program execution on a simulated SO-101. The 27B planner generated all 39 programs across 13 tasks. Panels A–G adapt tasks from Guo et al. (2026). Panels H–M cover six additional tasks. In J the agent misses the winning move. Replay times combine recorded decision latency and scripted motion.",
+        "bytes": 727951
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.42946",
+    "html_version": "2612.42946v1",
+    "figures": [
+      {
+        "file": "2612.42946__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.42946v1/teaser_draft.png",
+        "caption_en": "Figure 1: CRANE erasing a whiteboard mark with a duster using an SO-101 robotic arm, in one run. Each picture is what the wrist camera saw, with the actions the VLM chose below it. The colored boxes come from the demonstrations and show where the object should appear before the recorded action is replayed.",
+        "bytes": 554567
+      },
+      {
+        "file": "2612.42946__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.42946v1/fig_overview.svg",
+        "caption_en": "Figure 2: CRANE overview. Setup (gray) is done once per site or robot: a hand-guided workspace recording that sets every safety limit, a table survey of wrist pictures with their arm poses, and one demonstration per object. At each step the VLM (purple), used without any training, reads the task prompt and an observation (the wrist picture with its target box, the arm pose and the result of the last action) and returns one JSON action. Fixed code (blue) carries it out: demonstrated motions, inverse kinematics and safe routing by the translator, which checks every route and refuses any move outside the recorded workspace.",
+        "bytes": 98617
+      },
+      {
+        "file": "2612.42946__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.42946v1/arm_brown.jpg",
+        "caption_en": "Figure 3: The two SO-101 units used in this work, seen from above, and their recorded workspaces. (a) The brown unit, 3D-printed and assembled locally with 7.47.4 V servos and a screwed-on camera mount. (b) The white unit, bought assembled from Seeed Studio, with 1212 V servos and a slide-in camera mount. The two wrist cameras are different models, mounted differently: the white unit’s has a wider field of view, and the two point at different angles relative to the gripper. Both units run the same code, prompts and VLM. (c, d) Each square is 33 cm and is colored by its floor, the lowest height recorded in it, in the robot’s own frame (xx forward, yy to the left, base at the origin). Blank squares are unsafe. Squares outlined in red are gaps filled between strokes with the highest neighboring floor; squares outlined in orange (white unit only) were filled by interpolation. High floors mark places where the arm was kept high during recording, and the robot stays as high there.",
+        "bytes": 231692
+      }
+    ]
+  }
+]
