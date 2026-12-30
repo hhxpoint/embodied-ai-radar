@@ -998,6 +998,102 @@ def chart_skill_interface_stack(d):
     save(fig, "16_skill_interface_stack.png")
 
 
+def chart_rl_signal_supply_map(d):
+    """RL 信号补给线 × 权限错配崩塌图（2026-12-30 新增，第 17 类）。
+
+    左 panel：六篇工作各把「奖励/价值/可行性」信号挂在哪条补给线上（人类纠正 /
+    仿真密集价值 / 力与物理测量 / 确定性验证器+审计 / 可行性评估器路由），格内写
+    原文已核实的关键数字；右 panel：把同一信号放错权限后的成功率崩塌哑铃图，
+    蓝=正确权限下的结果，橙=错误权限下的跌幅（保留负值，不截断零轴）。
+    """
+    if "rl_signal_supply_map" not in d:
+        return
+    import textwrap
+    from matplotlib.patches import FancyBboxPatch
+    from matplotlib.lines import Line2D
+
+    cfg = d["rl_signal_supply_map"]
+    rows = cfg["rows"]
+    cols = cfg["cols"]
+    collapses = cfg["collapses"]
+
+    fig = plt.figure(figsize=(15.8, 8.5))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.38, 1.00], wspace=0.34)
+    ax = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    # 左：论文 × 信号补给线矩阵
+    ax.set_xlim(-1.55, len(cols) + 0.05)
+    ax.set_ylim(len(rows) + 0.05, -0.95)
+    ax.axis("off")
+    for j, c in enumerate(cols):
+        ax.text(j + 0.5, -0.58, c, ha="center", va="center", color=BLUE,
+                fontsize=8.6, fontweight="bold", linespacing=1.25)
+    for i, r in enumerate(rows):
+        ax.text(-0.08, i + 0.36, r["label"], ha="right", va="center", color=INK,
+                fontsize=9.0, fontweight="bold", linespacing=1.2)
+        ax.text(-0.08, i + 0.68, r["paper"], ha="right", va="center", color=GREY,
+                fontsize=7.8)
+        for j in range(len(cols)):
+            bg = "#f1f5f9"
+            ec = "#e2e8f0"
+            txt = ""
+            bold = False
+            col = GREY
+            if j == r["col"]:
+                bg = "#eff6ff"
+                ec = BLUE
+                txt = r["cell"]
+                bold = True
+                col = INK
+            box = FancyBboxPatch((j + 0.06, i + 0.10), 0.88, 0.80,
+                                 boxstyle="round,pad=0.02,rounding_size=0.08",
+                                 linewidth=1.2 if bold else 0.7, edgecolor=ec,
+                                 facecolor=bg, alpha=0.95)
+            ax.add_patch(box)
+            if txt:
+                ax.text(j + 0.5, i + 0.5, txt, ha="center", va="center", color=col,
+                        fontsize=7.6, fontweight="bold" if bold else "normal",
+                        linespacing=1.30)
+    ax.set_title("左：RL 的瓶颈从「策略优化」迁移到「信号从哪来」", color=INK,
+                 fontsize=11.3, fontweight="bold", loc="left", pad=8)
+
+    # 右：信号放错权限后的崩塌
+    ys = list(range(len(collapses)))
+    for i, c in enumerate(collapses):
+        ax2.plot([c["wrong"], c["right"]], [i, i], color=ORANGE, lw=2.8, alpha=0.88, zorder=2)
+        ax2.scatter([c["right"]], [i], s=115, color=BLUE, edgecolors="white",
+                    linewidths=1.4, zorder=5)
+        ax2.scatter([c["wrong"]], [i], s=115, color=ORANGE, edgecolors="white",
+                    linewidths=1.4, zorder=5)
+        ax2.text(c["right"] + 2.0, i, f"{c['right']:.1f}", ha="left", va="center",
+                 color=BLUE, fontsize=8.8, fontweight="bold")
+        ax2.text(c["wrong"] - 2.0, i, f"{c['wrong']:.1f}", ha="right", va="center",
+                 color=ORANGE, fontsize=8.8, fontweight="bold")
+        ax2.text(max(c["right"], c["wrong"]) + 11.5, i, c["delta_text"],
+                 ha="left", va="center", color=ORANGE, fontsize=8.6, fontweight="bold")
+    ax2.set_yticks(ys)
+    ax2.set_yticklabels([c["label"] for c in collapses], fontsize=8.6, linespacing=1.25)
+    ax2.invert_yaxis()
+    ax2.set_xlim(0, 126)
+    ax2.set_xticks([0, 25, 50, 75, 100])
+    ax2.set_xlabel("同一协议内成功率 (%) · 蓝=正确权限，橙=信号放错权限", color=INK, fontsize=9.2)
+    ax2.set_title("右：同一信号换错权限后不是「变小」，而是「崩塌」", color=INK,
+                  fontsize=11.3, fontweight="bold", loc="left", pad=8)
+    style(ax2)
+    ax2.legend(handles=[Line2D([0], [0], marker="o", color="none", markerfacecolor=BLUE,
+                               markeredgecolor="white", markersize=8, label="正确权限下的成功率"),
+                        Line2D([0], [0], marker="o", color="none", markerfacecolor=ORANGE,
+                               markeredgecolor="white", markersize=8, label="权限错配后的成功率")],
+               frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=8.2)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=124)
+    fig.text(0.01, 0.01, note, color=INK, fontsize=7.8, linespacing=1.4)
+    fig.subplots_adjust(left=0.055, right=0.985, top=0.87, bottom=0.28)
+    save(fig, "17_rl_signal_supply_map.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -1031,6 +1127,7 @@ def main():
         ("embodiment_state_stack", chart_embodiment_state_stack),
         ("supervision_vs_inference", chart_supervision_vs_inference),
         ("skill_interface_stack", chart_skill_interface_stack),
+        ("rl_signal_supply_map", chart_rl_signal_supply_map),
     ]:
         if key in d:
             fn(d)
