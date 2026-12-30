@@ -1,0 +1,110 @@
+[
+  {
+    "arxiv": "2612.43279",
+    "html_version": "2612.43279v1",
+    "figures": [
+      {
+        "file": "2612.43279__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.43279v1/figure1_overview.png",
+        "caption_en": "Figure 1: Challenges of reward learning for real-world RL. Left: Taking the Flip Hamburger task as an example, real-world RL explores diverse states that deviate from optimal behavior. An effective reward model must guide RL across all of them, yet such a model is difficult to learn from real-world data alone. Right: VSR leverages simulation to broadly cover such states with reliable progress estimates, learning a state-value function that serves as dense real-world reward guidance.",
+        "bytes": 605623
+      },
+      {
+        "file": "2612.43279__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.43279v1/knnppo-demo.png",
+        "caption_en": "Figure 2: Overview of iterative state expansion and policy optimization. Green boundary indicates the current coverage of the state buffer. Starting from the initial reset range, simulation policy πsim\\pi_{\\mathrm{sim}} explores novel states by noisy rollouts. Accepted states are added to the state buffer and used to further optimize πsim\\pi_{\\mathrm{sim}}, forming an iterative loop between state expansion and policy improvement.",
+        "bytes": 103560
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.43532",
+    "html_version": "2612.43532v1",
+    "figures": [
+      {
+        "file": "2612.43532__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.43532v1/FARVLA_Introduction.png",
+        "caption_en": "Figure 1: Motivation of FARVLA. Left: Conventional approaches face sim-to-real discrepancies in force feedback, inefficient exploration, and excessive action corrections caused by uncontrolled residuals. Right: FARVLA learns transferable cross-domain force representations and refines pretrained VLA actions in post-training through teacher-guided, gated residual reinforcement learning.",
+        "bytes": 345506
+      },
+      {
+        "file": "2612.43532__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.43532v1/x1.png",
+        "caption_en": "Figure 2: Overview of FARVLA. (a) Cross-domain Force Dynamics Alignment: Real and simulated force signals are encoded into force latent features, with trend alignment and a shared future real-force predictor to learn transferable force representations. (b) Force-conditioned VLA Co-training: The aligned force representations are integrated into the VLA model, which is jointly trained on real-world and simulated data. (c) Teacher-guided Residual RL: A teacher policy guides residual actor learning through distillation and PPO, while a learnable refinement weight adaptively controls the magnitude of action refinement. (d) Real-robot Deployment: The VLA generates base actions, which are refined by a residual actor conditioned on real-time force feedback, visual information, and robot states before execution.",
+        "bytes": 265280
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.43622",
+    "html_version": "2612.43622v1",
+    "figures": [
+      {
+        "file": "2612.43622__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.43622v1/figures/framework.png",
+        "caption_en": "Figure 2: Overview of the SAGE-PhyRUA framework. (a) The experiment loop executes manipulation skills using real-time sensory feedback. (b) In the self-improvement loop, the agent analyzes execution traces and revises the skill. The harness supports an optional offline comparison with the baseline. (c) A decision initially made by the agent is incorporated into an executable skill and reused in subsequent experiments.",
+        "bytes": 338899
+      },
+      {
+        "file": "2612.43622__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.43622v1/figures/knob-contact.jpg",
+        "caption_en": "Figure 1: Precision and force control must work together. The left finger contacts the rear knob first. As the gripper closes, it pushes the mount and shifts the spot to the left of the original optical axis (dashed line). The spot stays off-center after release. Deflection is exaggerated for visibility. The illustration uses Robotiq 2F-85 finger geometry. The experiments used a Flexiv GN01 gripper.",
+        "bytes": 218168
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.44465",
+    "html_version": "2612.44465v1",
+    "figures": [
+      {
+        "file": "2612.44465__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.44465v1/method.png",
+        "caption_en": "Figure 2: Training pipeline of CAPO. A task-adapted VLA collects human-assisted experience in three buffers: executed transitions (𝒟exec\\mathcal{D}_{\\rm exec}), aligned corrective–rejected pairs (𝒟inter\\mathcal{D}_{\\rm inter}), and imitation examples (𝒟demo\\mathcal{D}_{\\rm demo}, containing both demonstrations and human corrections",
+        "bytes": 314522
+      },
+      {
+        "file": "2612.44465__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.44465v1/task.png",
+        "caption_en": "Figure 3: Six real-world manipulation tasks. Task settings are detailed in Appendix 10.",
+        "bytes": 1245286
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.45315",
+    "html_version": "2612.45315v1",
+    "figures": [
+      {
+        "file": "2612.45315__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.45315v1/method_diagram_5.svg",
+        "caption_en": "Fig. 2: Runtime overview. In RL mode, the evaluator scores every state; below σ¯\\bar{\\sigma}, the mode switches to PLAN, where the sampler selects 𝒒∗\\boldsymbol{q}^{*} and the planner moves the robot there; once the path is completed, the mode returns to RL and the LSTM state of π\\pi is reset (Alg. 1). Each mode switch sets both switches to the terminals of its colour. Blue: external critic; dashed lines: events and switch commands.",
+        "bytes": 37789
+      },
+      {
+        "file": "2612.45315__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.45315v1/training_curves.svg",
+        "caption_en": "Fig. 3: Training curves of the RL policy of each method, on its own training initial conditions, smoothed with a moving average over 1010 logged points. Lines: median over three seeds; shaded areas: range [min, max].",
+        "bytes": 40410
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.45317",
+    "html_version": "2612.45317v1",
+    "figures": [
+      {
+        "file": "2612.45317__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.45317v1/fig3_method_handcrafted.png",
+        "caption_en": "Figure 2: Overview of the η𝟎\\eta_{0}-RL method. (a, §3.1) Qwen3.8-27B runs multi-turn rollouts across five coding harnesses inside a sandboxed workspace bridged via four thin MCP operations, paired with a flexible opt-in control stack that defaults to sparse OSC waypoints while letting the agent switch controllers or write custom 100​Hz100\\,\\mathrm{Hz} closed-loop laws as tasks demand. (b, §3.3) Mixed-outcome rollout groups receive deterministic verification, effort-aware length shaping, turn-level defect rebalancing, and drift-free off-policy updates [39, 40, 49]. (c, §3.2) Pre-admission and online coding agents audit believed-done mismatches and failures to patch prompts, verifiers, physics/SDK bugs, and the task curriculum.",
+        "bytes": 250359
+      },
+      {
+        "file": "2612.45317__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.45317v1/fig2_aha_handcrafted.png",
+        "caption_en": "Figure 1: Embodied “aha moment” in RoboCasa (PickPlaceCounterToStandMixer, pi harness). After stalling at the overhanging mixer head under default operational-space control (transient 30.4​N30.4\\,\\mathrm{N} contact within sustained-force limits), the policy autonomously inspects the 100​Hz100\\,\\mathrm{Hz} telemetry log in Python, diagnoses the kinematic wrist collision, switches to joint_pd to reconfigure the 77-DoF arm, and restores OSC with a safe null-space posture to complete placement with zero safety violations.",
+        "bytes": 184126
+      }
+    ]
+  }
+]
