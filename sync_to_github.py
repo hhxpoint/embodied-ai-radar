@@ -130,6 +130,7 @@ CHART_LABELS = {
     "14_embodiment_state_stack": "本体作为一等状态变量：四层显式化增益与「更努力≠更对」对照",
     "15_supervision_vs_inference": "训练期监督 vs 推理期生成：成本—收益的极端不对称",
     "16_skill_interface_stack": "技能共享的四层接口契约：共享什么 vs 现场绑定什么",
+    "17_rl_signal_supply_map": "RL 的信号补给线与权限错配：奖励从哪来，谁有权否决",
 }
 
 
@@ -148,6 +149,7 @@ def chart_label(stem):
                 "14_embodiment_state_stack": "embodiment_state_stack",
                 "15_supervision_vs_inference": "supervision_vs_inference",
                 "16_skill_interface_stack": "skill_interface_stack",
+                "17_rl_signal_supply_map": "rl_signal_supply_map",
             }
             k = key_map.get(stem)
             if k and k in d:
