@@ -7,7 +7,8 @@
 - 产出：`notes/2026-12-29-skill-interface-ecosystem.md`（D10 首次主领域，10 类子领域全覆盖，16568 非空白字符），主线「技能共享的单位变了：从共享权重与轨迹，到共享可重绑定的接口契约」——六篇 12-25~26 提交的工作 arXiv:2612.42300 DexHarness / 2612.41662 Uni-MemRSI / 2612.42238 AtomBFM / 2612.42946 CRANE / 2612.42814 LazyRUA / 2612.41875 JoyBench 1.0，按 L1 数据侧原子词表 / L2 控制侧可组合原子 / L3 进程侧参数化工具与记忆 / L4 系统侧共享技能库与免训练 harness 四层接口栈组织；核心判断「越靠下越冻结中枢、现场绑定，接口契约先于共享资产」。
 - 图：6 张 arXiv 原图（42300 Fig1、41662 Fig1、42238 Fig2、42946 Fig2、42814 Fig2、41875 Fig4；后者为独立 SVG 手动补抓）+ 5 张自绘（01–04 + 新增第 16 类 `skill_interface_stack` 四层接口契约矩阵 + 同协议哑铃图含 LazyRUA −1.0pp / 调用 −26.3% 反例）。`fetch_paper_figs.py` 已内置 SVG 主图配对渲染与 Figure 1–3 加权排序；`sync_to_github.py` 注册第 16 类中文标题。
 - 记账：PLAYBOOK 第九节新增 12-29 行，第十节新增 6 条经验（SVG 内置、图注陷阱第十二次、工具数≠技能数、派生占比验算、文末脚注/PDF 首页取机构、层序方向），第十一节新增进化日志与第 16 类画法规范；`--check` 零错误。
-- 下次：第 14 天；D10 已覆盖，10 类均已做过主领域，后续注意 7 天内主题去重（尤其 D10/D02/D03/D08）；远端 `assets/charts` 应仅含 01–04 + 16 共 10 文件，须清理昨日孤儿 `15_supervision_vs_inference.png/svg`。
+- 入库：sync --push 报 fetch first → 立即 gh_push.py 兜底（318 成功 / 0 失败，约 29 分钟）；删除远端昨日孤儿 `15_supervision_vs_inference.png/svg`；gh api 回读确认远端 tree 含今日笔记 + 19 原图 + 10 图表、README/HTML 含第 16 类中文标题与今日进展、PLAYBOOK 含 9 处 2026-12-29。
+- 下次：第 14 天；D10 已覆盖，10 类均已做过主领域，后续注意 7 天内主题去重（尤其 D10/D02/D03/D08）；远端 `assets/charts` 现仅 01–04 + 16 共 10 文件。
 
 ## 2026-12-28
 
