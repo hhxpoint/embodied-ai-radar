@@ -1,68 +1,62 @@
 {
-  "_note": "本期 2026-12-30：RL 的信号补给线与权限分层（D01 第二次作主领域）——六篇 2026-12-27~28 提交的工作（2612.44465 CAPO / 2612.43279 VSR / 2612.43532 FARVLA / 2612.43622 SAGE-PhyRUA / 2612.45317 η0-RL / 2612.45315 Hybrid RL+Planner）。所有数值逐字核对 arXiv 原文摘要、正文与 Table/Figure；Δpp、Δ 与百分比变化为派生量并已标注。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2026-12-31：先审靶子，再训策略——人形全身控制的参考动作合法性、交互保真与优化冲突（D04 第二次作主领域）。五篇 2026-12-29 提交的工作（2612.46197 Flight-Event Audit / 2612.46631 ECoRetarget / 2612.46645 OmniTree / 2612.46728 eRFFKooP / 2612.47170 Selection Regret）。所有数值逐字核对 arXiv 原文摘要、正文、Table 与 Figure；Δpp、百分比变化、排名互换差值为派生量并已标注。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
     {"name": "视觉-语言-动作模型 VLA (D01)", "count": 2, "_src": "2026-12-18（动作表征杠杆）与 2026-12-30（RL 信号补给线与权限分层）两篇笔记主领域均为 D01"},
     {"name": "技能共享与开源生态 (D10)", "count": 1, "_src": "2026-12-29 笔记主领域"},
     {"name": "Agentic Robotics 与 Harness (D03)", "count": 2, "_src": "2026-12-17 与 2026-12-25 两篇笔记主领域"},
     {"name": "数据集、Benchmark 与评测 (D08)", "count": 2, "_src": "2026-12-22 与 2026-12-23 两篇笔记主领域"},
     {"name": "世界模型与世界动作模型 WAM (D02)", "count": 2, "_src": "2026-12-19 与 2026-12-28 两篇笔记主领域"},
-    {"name": "人形机器人与全身控制 (D04)", "count": 1, "_src": "2026-12-20 笔记主领域"},
+    {"name": "人形机器人与全身控制 (D04)", "count": 2, "_src": "2026-12-20（可微世界模型插进控制回路）与 2026-12-31（先审靶子，再训策略）两篇笔记主领域"},
     {"name": "机器人操作与灵巧手 (D05)", "count": 1, "_src": "2026-12-24 笔记主领域"},
     {"name": "跨本体泛化与迁移 (D06)", "count": 1, "_src": "2026-12-27 笔记主领域"},
     {"name": "具身推理与空间智能 (D07)", "count": 1, "_src": "2026-12-26 笔记主领域"},
     {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域"}
   ],
-  "success_compare_title": "同一协议内「补上 reward / value 信号」的增益 · 六组口径各异不可横比",
-  "success_compare_note": "六组全部取自各文同一任务/基座协议内的对照，任务集、基座、测量口径与仿真/真机设置均不同，不可横向比较绝对值；Δpp 为派生量。第 1 组为 arXiv:2612.44465 Figure 5(c) 六任务消融（Rank+Corr. BC 全关 73.3±3.3%→全开 93.3±2.9%，干预率 21.9±2.6%→6.9±1.4%）；第 2 组为 2612.43279 Table 1 真机 Push Cube（150 在线轨迹，DSRL+Binary 46%→DSRL+Ours 86%，+40pp 派生）；第 3–4 组为 2612.43532 Table 1/2 四主任务 50 试次/任务/域均值（TA-VLA 63.5%→FARVLA 86.0% 仿真、66.0%→72.0% 真机，+22.5/+6.0pp 为原文报告）；第 5 组为 2612.45317 正文真机 Franka 三任务各 10 试次零样本部署（Qwen Base 13.3%→η0-RL 86.7%，+73.4pp 派生）；第 6 组为 2612.45315 Table I Cylinder 在 3e5 步预算下最后 5% 训练的 RL 策略成功率中位数（Pure RL 64.7%→Hybrid 96.9%，+32.2pp 派生，非完整流水线）。",
+  "success_compare_title": "同一协议内「修正靶子/组织/评分尺」的增益 · 六组口径各异不可横比",
+  "success_compare_note": "六组全部取自各文同一数据集、同一协议内部的对照，任务集、指标定义与仿真/真机设置均不同，不可横向比较绝对值；Δpp 为派生量。第 1 组为 arXiv:2612.46645 Table 2 Hard Set 教师成功率（Encoder 划分 83.32%→冲突驱动划分 98.79%）；第 2–3 组为 2612.46645 Table 1 统一学生与 Sonic 基线对比（Hard 60.64%→82.91%，Unseen Hard 51.66%→79.37%）；第 4–5 组为 2612.46631 Table III 自适应 8/5 优化的序列级约束可行率（可行初始化 Off→On：LaFAN1 0.00%→100.00%、OMOMO 0.00%→92.24%）；第 6 组为 2612.46197 Fig. 2(a) 同一批 7,784 次高超额腾空执行仅换评分尺子的 SONIC 完成率（参考时间 34.7%→弹道时间 46.1%，策略行为未变）。",
   "success_compare": [
-    {"label": "44465 CAPO\n六任务消融", "baseline": 73.3, "method": 93.3, "_src": "arXiv:2612.44465 Figure 5(c)：Rank Off/Corr. BC Off 73.3±3.3%→Rank On/Corr. BC On 93.3±2.9%（+20.0pp 派生），同期干预率 21.9±2.6%→6.9±1.4%"},
-    {"label": "43279 VSR\nPush Cube", "baseline": 46.0, "method": 86.0, "_src": "arXiv:2612.43279 Table 1：真机 Push Cube，DSRL+Binary rewards 46%→DSRL+Ours 86%（+40.0pp 派生），每任务 120–150 在线轨迹"},
-    {"label": "43532 FARVLA\n仿真四任务", "baseline": 63.5, "method": 86.0, "_src": "arXiv:2612.43532 Table 1/2：四主任务仿真均值 TA-VLA 63.5%→FARVLA 86.0%（+22.5pp 原文报告，每任务 50 试次）"},
-    {"label": "43532 FARVLA\n真机四任务", "baseline": 66.0, "method": 72.0, "_src": "arXiv:2612.43532 Table 1/2：四主任务真机均值 TA-VLA 66.0%→FARVLA 72.0%（+6.0pp 原文报告；仿真→真机增益收窄 16.5pp 派生）"},
-    {"label": "45317 η0-RL\nFranka 零样本", "baseline": 13.3, "method": 86.7, "_src": "arXiv:2612.45317 正文 §5 真机部署：Franka 三任务各 10 试次，Qwen Base 13.3%→η0-RL 86.7%（+73.4pp 派生，未经真机微调）"},
-    {"label": "45315 Hybrid\nCylinder RL", "baseline": 64.7, "method": 96.9, "_src": "arXiv:2612.45315 Table I：3e5 训练步预算末最后 5% 的 RL 策略成功率中位数，Pure RL 64.7% [0.0, 88.9]→Ours 96.9% [94.3, 97.3]（+32.2pp 派生）"}
+    {"label": "46645 Hard\n教师划分", "baseline": 83.32, "method": 98.79, "_src": "arXiv:2612.46645 Table 2：Hard Set 教师在等预算 52 专家下，Encoder 相似度划分 83.32%→冲突驱动划分 98.79%（+15.47pp 派生）"},
+    {"label": "46645 Hard\n统一学生", "baseline": 60.64, "method": 82.91, "_src": "arXiv:2612.46645 Table 1：Hard Set 成功率，Sonic 60.64%→OmniTree-Student 82.91%（+22.27pp 派生）"},
+    {"label": "46645 未见Hard\n统一学生", "baseline": 51.66, "method": 79.37, "_src": "arXiv:2612.46645 Table 1：Unseen Hard Set 成功率，Sonic 51.66%→OmniTree-Student 79.37%（+27.71pp 派生）"},
+    {"label": "46631 LaFAN1\n可行初始化", "baseline": 0.0, "method": 100.0, "_src": "arXiv:2612.46631 Table III：77 条 LaFAN1 序列，自适应 8/5 优化序列级约束可行率，可行初始化 Off 0.00%→On 100.00%（+100.00pp 派生）"},
+    {"label": "46631 OMOMO\n可行初始化", "baseline": 0.0, "method": 92.24, "_src": "arXiv:2612.46631 Table III：4,421 条 OMOMO 序列，自适应 8/5 优化序列级约束可行率，可行初始化 Off 0.00%→On 92.24%（+92.24pp 派生）"},
+    {"label": "46197 SONIC\n弹道尺重评", "baseline": 34.7, "method": 46.1, "_src": "arXiv:2612.46197 Fig. 2(a)/(c) Common high excess n=7,784：同一 SONIC 执行按参考时间评分 34.7%→按弹道时间评分 46.1%（+11.4pp 派生，策略行为未变）"}
   ],
-  "timeline_title": "RL 信号补给线的演进 · 从「靠示范学动作」到「把奖励、价值与 critic 当一等工程设计」",
+  "timeline_title": "从「把动作跟踪得更像」到「先审参考动作与评分尺子」的范式迁移",
   "timeline": [
-    {"year": 2024.0, "y": -0.35, "label": "离线示范与\n模仿学习为主", "_src": "定性归纳，年份为示意；本期六文共同把离线演示视为冷启动而非终点（如 2612.43279 仅用 10–30 演示预训练 base diffusion policy）"},
-    {"year": 2025.6, "y": 0.35, "label": "HiL-RL 与\n稀疏成败奖励", "_src": "定性归纳，年份为示意；arXiv:2612.44465 §1 指出人在回路纠正的难点在于既支撑价值学习、又要转成多步 flow 策略更新"},
-    {"year": 2026.92, "y": -0.35, "label": "仿真价值迁移与\n力对齐残差 RL", "_src": "arXiv:2612.43279（VSR，仿真状态价值迁真机）、2612.43532（FARVLA，跨域力对齐+门控残差 RL），均 12-27 提交；年份为定性示意"},
-    {"year": 2026.99, "y": 0.35, "label": "信号权限分层：\n验证器 / 审计 / 路由", "_src": "arXiv:2612.44465（CAPO 纠正价值+伴随梯度）、2612.45317（η0-RL 确定性验证器+轨迹审计）、2612.45315（可行性评估器路由 RL 与规划器），均 12-28 提交；年份为定性示意"}
+    {"year": 2024.0, "y": -0.35, "label": "运动学重定向 +\n单动作跟踪策略", "_src": "定性归纳，年份为示意；arXiv:2612.46631 §1 指出逐帧拉普拉斯平均与 OmniRetarget 一类重定向以几何匹配为主"},
+    {"year": 2025.6, "y": 0.35, "label": "大规模动作库 +\n统一全身策略", "_src": "定性归纳，年份为示意；arXiv:2612.46197 §3.2 列举 SONIC、Metatron、HEFT、ScaleBFM-XL 等基于 BONES-SEED 训练的冻结 tracker；2612.46645 §1 指出统一策略在异构动作上出现妥协解"},
+    {"year": 2026.92, "y": -0.35, "label": "参考动作物理审计\n与交互边保真", "_src": "arXiv:2612.46197（重力/弹道一致性审计）与 2612.46631（边匹配+可行初始化+滚动时域），均 12-29 提交；年份为定性示意"},
+    {"year": 2026.99, "y": 0.35, "label": "目标集冲突分解\n与决策级评估审计", "_src": "arXiv:2612.46645（冲突驱动专家树）、2612.47170（selection regret 决策级审计）与 2612.46728（等变 Koopman 状态表征），均 12-29 提交；年份为定性示意"}
   ],
   "radar": {
-    "_note": "0–5 为定性归纳示意（奖励/价值信号自给度 / 真机闭环证据 / 基座权重冻结度 / 跨本体或跨场景迁移证据 / 开源与可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
-    "dims": ["信号自给度", "真机闭环证据", "基座冻结度", "跨本体/场景迁移", "开源可复现"],
+    "_note": "0–5 为定性归纳示意（靶子/尺子审计 / 交互几何保真 / 目标集冲突分解 / 真机闭环证据 / 开源可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
+    "dims": ["靶子/尺子审计", "交互几何保真", "目标集冲突分解", "真机闭环证据", "开源可复现"],
     "series": [
-      {"name": "CAPO", "values": [4, 5, 3, 2, 3], "_src": "arXiv:2612.44465：人类纠正同时产出自适应价值与偏好对比（自给 4，仍依赖人在回路）；6 项真机任务 93.3% 与 6.9% 干预率（真机 5）；更新 flow action expert 与 critic（冻结 3）；未报跨本体（迁移 2）；项目页 fvl-repo.github.io/CAPO-Website/，未见代码仓库（开源 3）"},
-      {"name": "VSR", "values": [5, 5, 3, 3, 3], "_src": "arXiv:2612.43279：仿真状态价值自动 supervision 免真机奖励标注（自给 5）；3 项真机接触任务 86/74/84%、120–150 轨迹（真机 5）；在线更新 diffusion policy 但冻结 Vψ（冻结 3）；sim-to-sim 与三真机任务泛化但单一平台（迁移 3）；项目页 value-sim2real.github.io（开源 3）"},
-      {"name": "FARVLA", "values": [4, 5, 4, 2, 2], "_src": "arXiv:2612.43532：域特化力编码器 + 特权教师引导仿真残差（自给 4）；4 主任务真机 72.0%、7 任务 247/350=70.6%（真机 5）；force-conditioned VLA 残差训练时冻结（冻结 4）；同一平台 7 任务未见跨本体（迁移 2）；HTML 未见项目页/代码链接（开源 2）"},
-      {"name": "SAGE-PhyRUA", "values": [4, 5, 5, 3, 2], "_src": "arXiv:2612.43622：功率计/力/位移仪器读数作物理验收（自给 4）；22 抓放+35 装配+51 光纤耦合真机轮次、3.467 mW（真机 5）；固定通用模型只改代码与技能库（冻结 5）；同一 Flexiv 平台跨精密任务，未跨本体（迁移 3）；未见项目页/代码（开源 2）"},
-      {"name": "η0-RL", "values": [5, 4, 2, 5, 5], "_src": "arXiv:2612.45317：纯仿真 RLVR + 确定性验证器 + 在线审计，零人类示范（自给 5）；Franka 86.7% 与未见双臂 PiPER 70/20/20%（真机 4）；Qwen3.8-27B 全参数 RLVR 更新、不冻结基座（冻结 2），但通用 7 基准均值仅 74.17→75.44%（+1.26pp 派生）；跨 Franka 与未见双臂 PiPER 及五个 harness（迁移 5）；项目页 openmoss.ai/OpenETA-RL/ 与代码 github.com/OpenMOSS/OpenETA-RL（开源 5）"},
-      {"name": "Hybrid RL+Planner", "values": [4, 3, 4, 2, 2], "_src": "arXiv:2612.45315：学习外部可行性评估器协调 RL 与规划器（自给 4）；真机 Cylinder 10 试次 9/10（真机 3）；仅训练接触段 RL 策略+评估器，规划器免训练（冻结 4）；两项平面推物任务，无跨本体（迁移 2）；未见项目页/代码（开源 2）"}
+      {"name": "Flight-Event Audit", "values": [5, 2, 2, 4, 2], "_src": "arXiv:2612.46197：用 0.833g 拟合与弹道时长审计 BONES-SEED G1 参考（审计 5）；明确排除地形与物体交互（交互 2）；只重评与重标参考、不训新 tracker（冲突 2）；物理 G1 六跳各 3+3 试次、150 Hz 遮盲视频判读（真机 4）；正文写明 Code will be released upon publication（开源 2）"},
+      {"name": "ECoRetarget", "values": [4, 5, 3, 3, 2], "_src": "arXiv:2612.46631：弹性可行初始化与约束满足率审计（审计 4）；交互边匹配使 LaFAN1/OMOMO mesh loss 降 32.4%/14.3%、腕误差降 8.7%/17.7%（交互 5）；滚动时域解决跨帧协调而非跨动作冲突（冲突 3）；Unitree G1 展示抬箱跳与篮球操作参考动作，未报闭环跟踪成功率（真机 3）；HTML 未见项目页/代码链接（开源 2）"},
+      {"name": "OmniTree", "values": [3, 4, 5, 5, 5], "_src": "arXiv:2612.46645：20,000+ 动作 clip 有质量过滤但未报弹道重力审计（审计 3）；全身动作含篮球/跆拳道/排球（交互 4）；冲突驱动专家树 52 专家、K=12、Hard 教师 98.79%（冲突 5）；单一统一学生部署 Unitree G1 真机（真机 5）；代码 github.com/wangziming0527/OmniTree-Release（开源 5）"},
+      {"name": "eRFFKooP", "values": [3, 2, 3, 4, 3], "_src": "arXiv:2612.46728：等变随机傅里叶特征+闭式 Koopman 近似给出有限样本理论界（审计 3）；两种四足四条运动任务、无操作交互（交互 2）；对称 actor/critic 与镜像任务零样本迁移（冲突 3）；真机 Go2 部署（真机 4）；项目页 erffkoop.github.io，HTML 未见完整代码仓库（开源 3）"},
+      {"name": "Selection Regret", "values": [5, 2, 2, 4, 5], "_src": "arXiv:2612.47170：决策级审计替代秩相关，36 个已发表系数中 25 个不能排除零（审计 5）；不涉及交互几何（交互 2）；不涉及目标集冲突分解（冲突 2）；ArmnetBench 与 RoboArena 5,106 回合双盲人类参考（真机 4）；代码/人类参考/report-card github.com/dongdongbh/selection-regret（开源 5）"}
     ]
   },
-  "rl_signal_supply_map": {
-    "title": "第 17 类 · RL 信号补给线 × 权限错配：奖励从哪来，谁有权否决",
-    "note": "左 panel 为六篇工作按『主要 reward/value/critic 补给线』的定性归类（每篇只标主补给线，格内为原文已核实的关键数字，非同一指标不可横比）；右 panel 为同一协议内部的权限错配消融哑铃图，蓝=正确权限、橙=把同一信号放错权限后的成功率，Δpp 为派生量且保留负值：45315 Table II 的 MLP Evaluator 93.9%→MLP Value 5.2%（同一 RL 策略、Cylinder 4096 回合，−88.7pp 派生）；43532 Table 3 的学习门控 αt 72.0%→固定 α=1 31.0%（真机四任务均值，−41.0pp 派生）；44465 Figure 5(c) 的 Rank+Corr. BC 全开 93.3±2.9%→全关 73.3±3.3%（六任务均值，−20.0pp 派生）。所有行来自不同论文不同协议，不可跨行横比绝对值，只读同一行内的方向与跌幅。",
-    "cols": [
-      "人类纠正\n偏好对比",
-      "仿真密集\n状态价值",
-      "力/物理测量\n对齐与门控",
-      "确定性验证器\n+轨迹审计",
-      "可行性评估器\n运行期路由"
+  "target_audit_gate": {
+    "title": "第 18 类 · 靶子审计四道闸门 × 同一执行换尺子的排名反转",
+    "note": "左 panel 为五篇工作按『先审靶子再审策略』拆出的四道审计闸门，每行只列原文已核实的数字，量纲互不相同（g / 百分比 / 成功点 / 系数个数），严禁跨行同轴横比；右 panel 为 arXiv:2612.46197 Fig. 2(a) 同一批 7,784 次高超额腾空执行在『参考时间尺』与『弹道时间尺』下的五部署完成率（只换评分尺子、策略行为不变，SONIC 与 SuperMimic 排名互换，+9.92pp → −8.05pp 为原文报告差值）；右下框为 arXiv:2612.47170 的决策级代价审计。Δpp 与排名互换差值为派生量。",
+    "gates": [
+      {"layer": "L1", "name": "物理合法性", "paper": "arXiv:2612.46197", "before": "BONES-SEED G1 参考质心下落中位 0.833g（120 Hz）；仿真对照 1.0002g、人体 1.01g", "after": "按 B(v,Δz)= (v+√(v²−2gΔz))/g 重标 336 条参考；固定弹道目标下完成率变化 ≤3pp", "kind": "修靶子"},
+      {"layer": "L2", "name": "交互几何保真", "paper": "arXiv:2612.46631", "before": "逐帧拉普拉斯平均掩盖单条交互边误差；无可行初始化时序列级完全可行率 ≤0.02%", "after": "交互边惩罚 + 弹性可行初始化 + 滚动时域：mesh loss −32.4%(LaFAN1) / −14.3%(OMOMO)，可行率 100% / 92.24%", "kind": "修靶子"},
+      {"layer": "L3", "name": "目标集可兼容", "paper": "arXiv:2612.46645", "before": "36 动作联合训练出现妥协解；Hard Set 教师 Encoder 相似度划分 83.32%", "after": "PPO-loss 响应冲突探针 + 递归专家树（52 专家、K=12）：Hard 教师 98.79%，学生 60.64%→82.91%", "kind": "修靶子组织"},
+      {"layer": "L4", "name": "评估尺子效度", "paper": "arXiv:2612.47170", "before": "36 个已发表 evaluator–reality 策略级相关系数中 25 个不能排除零；仅看 τ 无法得知选错代价", "after": "决策级审计（selection regret）：ArmnetBench 上 τ=+0.429 的 RoboReward-4B 选错代价 12.5 成功点；偏好短片段 scorer 代价 18.2 点", "kind": "修尺子"}
     ],
-    "rows": [
-      {"label": "CAPO", "paper": "arXiv:2612.44465", "col": 0, "cell": "93.3% 自主成功\n6.9% 干预", "_src": "arXiv:2612.44465 摘要与 §5.2：CVL 从人类纠正与拒绝提案对比中学动作价值，APO 沿 flow 轨迹回传梯度"},
-      {"label": "VSR", "paper": "arXiv:2612.43279", "col": 1, "cell": "86/74/84%\n120–150 轨迹", "_src": "arXiv:2612.43279 摘要与 Table 1：仿真扩展状态缓冲（7,186/6,106/18,371 可行状态）训练状态价值函数，冻结后作真机密集奖励"},
-      {"label": "FARVLA", "paper": "arXiv:2612.43532", "col": 2, "cell": "72.0% 真机\n门控 αt", "_src": "arXiv:2612.43532 Table 1/3：跨域力趋势对齐 + 共享未来真实力预测，特权教师引导门控残差 RL，αt 学习何时干预"},
-      {"label": "SAGE-PhyRUA", "paper": "arXiv:2612.43622", "col": 2, "cell": "3.467 mW\n22 轮 9→1 干预", "_src": "arXiv:2612.43622 摘要与 §5：仪器读数/接触力/轨迹作物理验收，代码智能体改技能而非改权重"},
-      {"label": "η0-RL", "paper": "arXiv:2612.45317", "col": 3, "cell": "11.2→79.3%\n~510K 轨迹", "_src": "arXiv:2612.45317 摘要与 Appendix D：确定性任务/安全验证器 + 审计智能体修 prompt/verifier/SDK，纯仿真 RLVR"},
-      {"label": "Hybrid RL+Planner", "paper": "arXiv:2612.45315", "col": 4, "cell": "94.9% 流水线\n9.48 h 达 90%", "_src": "arXiv:2612.45315 正文与 Table I：外部可行性评估器 AUC 0.997/0.999，运行时决定 RL 接触段与规划器无接触段切换"}
+    "slope": [
+      {"label": "SONIC", "ref": 34.7, "ballistic": 46.1, "highlight": true},
+      {"label": "SuperMimic (repro.)", "ref": 24.8, "ballistic": 54.2, "highlight": true},
+      {"label": "ScaleBFM-XL", "ref": 22.6, "ballistic": 41.5, "highlight": false},
+      {"label": "Metatron", "ref": 19.0, "ballistic": 32.5, "highlight": false},
+      {"label": "HEFT", "ref": 13.8, "ballistic": 41.9, "highlight": false}
     ],
-    "collapses": [
-      {"label": "45315 Cylinder\n评估器→价值函数", "right": 93.9, "wrong": 5.2, "delta_text": "−88.7pp", "_src": "arXiv:2612.45315 Table II：同一 RL 策略下 MLP Evaluator 93.9% vs MLP Value 5.2%（4096 回合，−88.7pp 派生）"},
-      {"label": "43532 真机四任务\n学习门控→固定 α=1", "right": 72.0, "wrong": 31.0, "delta_text": "−41.0pp", "_src": "arXiv:2612.43532 Table 3：FARVLA learned αt 72.0% vs Fixed α=1 + residual RL 31.0%（−41.0pp 派生；无 RL 的 FH-VLA 为 67.5%）"},
-      {"label": "44465 六任务\nRank+BC 开→全关", "right": 93.3, "wrong": 73.3, "delta_text": "−20.0pp", "_src": "arXiv:2612.44465 Figure 5(c)：Rank On + Corr. BC On 93.3±2.9% vs 全 Off 73.3±3.3%（−20.0pp 派生）"}
-    ]
+    "swap": "SONIC 领先 +9.92pp [8.17, 11.63] → 落后 −8.05pp [6.56, 9.53]（原文报告）",
+    "decision_box": "2612.47170 决策级代价：5,106 回合双盲人类参考；8 个开放权重 evaluator；25/36 系数不能排除零；ArmnetBench 选错最高代价 18.2 成功点"
   }
 }
