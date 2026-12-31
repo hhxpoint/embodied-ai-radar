@@ -2,6 +2,14 @@
 
 > 仅记高层执行摘要与跨次复用要点，不放全文。完整规范见仓库 PLAYBOOK.md。
 
+## 2026-12-30
+
+- 产出：`notes/2026-12-30-rl-reward-supply.md`（D01 第二次主领域，17954 非空白字符），主线「奖励从哪来：RL 重回具身主舞台的五条信号补给线与一层权限边界」——六篇 12-27~28 提交的工作 arXiv:2612.44465 CAPO / 2612.43279 VSR / 2612.43532 FARVLA / 2612.43622 SAGE-PhyRUA / 2612.45317 η0-RL / 2612.45315 Hybrid RL+Planner，按人类纠正 / 仿真状态价值 / 跨域力对齐 / 物理实验验收 / 确定性 RLVR 验证器 / 运行期可行性评估六条补给线组织；核心判断「训练期密集价值适合指导梯度，运行期可行性评估才配决定控制权归属，动作层需可退出门控、技能层需物理硬验收」。
+- 图：7 张 arXiv 原图（44465 Fig2、43279 Fig1、43532 Fig2、43622 Fig2、45317 Fig2/Fig1、45315 Fig2；共抓 12 张）+ 5 张自绘（01–04 + 新增第 17 类 `rl_signal_supply_map` 信号补给线矩阵 + 同协议权限错配崩塌哑铃，保留 −88.7/−41.0/−20.0pp 负值）；`sync_to_github.py` 注册第 17 类中文标题。
+- 记账：PLAYBOOK 第九节新增 12-30 行，第十节新增 7 条经验（PDF 首页补 CAPO 机构 / 图注陷阱第十三次 / radar 评分与 `_src` 对账 / 短标签防重叠 / 训练期价值 ≠ 运行期可行性 / 负向崩塌保留 / 派生量验算），第四节之四新增第 17 类画法规范，第十一节新增进化日志与三个进化问题回答；`--check` 零错误。
+- 入库：sync --push 报 443 连接失败 → 立即 `gh_push.py` 兜底（343 成功 / 0 失败，约 33 分钟）；删除远端昨日孤儿 `16_skill_interface_stack.png/svg`（注意先按 Contents API `.sha` 删，git tree sha 在本次曾触发 409）；gh api 回读确认远端 tree 含今日笔记 + 12 原图 + 10 图表快照、README/docs/index.html 含今日进展与第 17 类中文标题、PLAYBOOK 含 10 处 2026-12-30。
+- 下次：第 15 天；7 天内已做主领域为 D08(12-23)、D05(12-24)、D03(12-25)、D07(12-26)、D06(12-27)、D02(12-28)、D10(12-29)、D01(12-30)，注意主题去重；远端 `assets/charts` 现仅 01–04 + 17 共 10 文件。
+
 ## 2026-12-29
 
 - 产出：`notes/2026-12-29-skill-interface-ecosystem.md`（D10 首次主领域，10 类子领域全覆盖，16568 非空白字符），主线「技能共享的单位变了：从共享权重与轨迹，到共享可重绑定的接口契约」——六篇 12-25~26 提交的工作 arXiv:2612.42300 DexHarness / 2612.41662 Uni-MemRSI / 2612.42238 AtomBFM / 2612.42946 CRANE / 2612.42814 LazyRUA / 2612.41875 JoyBench 1.0，按 L1 数据侧原子词表 / L2 控制侧可组合原子 / L3 进程侧参数化工具与记忆 / L4 系统侧共享技能库与免训练 harness 四层接口栈组织；核心判断「越靠下越冻结中枢、现场绑定，接口契约先于共享资产」。
@@ -96,9 +104,9 @@
 1. **解释器**：默认 python 3.13 无 matplotlib；跑 `make_charts.py` 必须用 `C:/Users/卒星轩/AppData/Local/Programs/Python/Python310/python.exe`。`fetch_paper_figs.py` / `sync_to_github.py` 用默认 python 即可。
 2. **归档**：生成图表后跑 `python <Python310> make_charts.py --archive <今日slug>`，笔记插图一律用自己目录 `assets/charts/` 的快照，勿用全局路径。
 3. **图注编号**：figs_manifest.json 的 `figN` 是抓取序号，以 caption_en 内「Figure N」为原文编号，且开图肉眼核对。
-4. **去重**：已收录清单现含 12-17（Agentic Robotics/Harness, D03）、12-18（动作表征, D01）、12-19（视觉先验接口层, D02）、12-20（可微世界模型人形全身控制, D04）、12-21（WAM 推理栈效率, D09）；7 天内勿让这五主题再做主角。
+4. **去重**：已收录清单现含 12-17 至 12-30 共 14 篇（每日一篇），最近 7 天主领域依次 D08/D05/D03/D07/D06/D02/D10/D01；7 天内勿让这些主题再做主角，具体主题与核心论文见 PLAYBOOK 第九节。
 5. **push**：git push 大概率失败（可能是 443 重置，也可能是 fetch first 远端领先），不要重试，直接 `python gh_push.py`（约 8 分钟）。注意 gh_push 不删远端孤儿文件，本地清理掉的旧图表仍留远端，需手动 `gh api -X DELETE .../contents/<path> -f sha=<sha>`。
 6. **大文件同步**：PLAYBOOK.md 的 base64 超过命令行长度限制（Argument list too long），必须用 Python 构造 JSON 经 `--input -` 管道传给 `gh api -X PUT`，勿用 `-f content=`。
-7. **图表清理**：make_charts.py 已在 main() 与 --archive 前清空旧图，全局 assets/charts 只反映最新一期；图表类型现有 8 类（01-04 + 05 metric_mismatch + 06 interface_ladder + 07 wm_insertion_map + 08 speedup_logbar），当天无对应数据就别在 data.json 放该 key，不要硬凑。数据里没有 speedup_logbar 时该图不生成。
+7. **图表清理**：make_charts.py 已在 main() 与 --archive 前清空旧图，全局 assets/charts 只反映最新一期；新增图表类型须同时在 make_charts.py 注册表与 sync_to_github.py 的 `CHART_LABELS`/`chart_label` 注册中文标题。当天无对应数据就别在 data.json 放该 key，不要硬凑。
 8. **机构核实**：arXiv abs 页不列单位，WebFetch HTML 首页逐字取作者单位；正文 Table caption 与数值比摘要更适合核对细节数字。
 9. **孤儿图表**：gh_push 不删远端文件；每次 push 后检查远端 `assets/charts/`，把本地已清理的旧图用 `gh api -X DELETE` 带 sha 删除（12-19 的 05、12-20 的 06 都出现过）。
