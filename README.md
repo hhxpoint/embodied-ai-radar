@@ -8,28 +8,29 @@
 
 <table><tr>
 <td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="已收录笔记 · 按子领域分布"></td>
-<td width="50%"><img src="assets/charts/02_success_compare.png" alt="同一协议内「补上 reward / value 信号」的增益 · 六组口径各异不可横比"></td>
+<td width="50%"><img src="assets/charts/02_success_compare.png" alt="同一协议内「修正靶子/组织/评分尺」的增益 · 六组口径各异不可横比"></td>
 </tr></table>
 <table><tr>
-<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="RL 信号补给线的演进 · 从「靠示范学动作」到「把奖励、价值与 critic 当一等工程设计」"></td>
+<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="从「把动作跟踪得更像」到「先审参考动作与评分尺子」的范式迁移"></td>
 <td width="50%"><img src="assets/charts/04_capability_radar.png" alt="本期代表工作 · 多维能力对照（定性归纳）"></td>
 </tr></table>
-<p align="center"><img src="assets/charts/17_rl_signal_supply_map.png" alt="第 17 类 · RL 信号补给线 × 权限错配：奖励从哪来，谁有权否决" width="78%"></p>
+<p align="center"><img src="assets/charts/18_target_audit_gate.png" alt="第 18 类 · 靶子审计四道闸门 × 同一执行换尺子的排名反转" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [奖励从哪来：RL 重回具身主舞台的五条信号补给线与一层权限边界](notes/2026-12-30-rl-reward-supply.md)
+### [先审靶子，再训策略：人形全身控制正在从「优化能力」转向「参考动作与评分尺的合法性审计」](notes/2026-12-31-audit-the-target-humanoid.md)
 
-`2026-12-30` · 视觉-语言-动作模型 (VLA) · 约 17686 字
+`2026-12-31` · 人形机器人与全身控制 · 约 15243 字
 
-> 六篇 2026-12-27～28 提交的工作从人类纠正、仿真状态价值、跨域力对齐、物理实验反馈、确定性验证器与可行性路由五条补给线，共同把具身 RL 的瓶颈从「怎么优化策略」改写为「奖励/价值/critic 信号从哪来、以什么权限介入」。
+> 五篇 2026-12-29 提交的工作共同把人形全身控制的瓶颈从「把策略训得更强」上移到「先审计参考动作的物理合法性、交互几何保真、目标集可兼容性与评分尺的决策效度」——同一批冻结策略只换一把评分尺就完成率大涨 11.4pp 且前两名互换，说明被当作金标准的靶子本身才是最大的一阶变量。
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
+| 2026-12-31 | [先审靶子，再训策略：人形全身控制正在从「优化能力」转向「参考动作与评分尺的合法性审计」](notes/2026-12-31-audit-the-target-humanoid.md) | 人形机器人与全身控制 | 15243 |
 | 2026-12-30 | [奖励从哪来：RL 重回具身主舞台的五条信号补给线与一层权限边界](notes/2026-12-30-rl-reward-supply.md) | 视觉-语言-动作模型 (VLA) | 17686 |
 | 2026-12-29 | [技能共享的单位变了：从共享权重与轨迹，到共享可重绑定的接口契约](notes/2026-12-29-skill-interface-ecosystem.md) | 技能共享与开源生态 | 16568 |
 | 2026-12-28 | [世界模型到底在训练时还是推理时起作用：一场受控归因把 WAM 的收益重新定位](notes/2026-12-28-world-model-supervision-vs-inference.md) | 世界模型与世界动作模型 (WAM) | 15879 |
@@ -45,7 +46,7 @@
 | 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
 | 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 14 篇 · 最近更新 2026-12-30
+共 15 篇 · 最近更新 2026-12-31
 
 ## 这个仓库做什么
 
