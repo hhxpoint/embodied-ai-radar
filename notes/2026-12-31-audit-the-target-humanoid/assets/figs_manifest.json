@@ -1,0 +1,122 @@
+[
+  {
+    "arxiv": "2612.46197",
+    "html_version": "2612.46197v1",
+    "figures": [
+      {
+        "file": "2612.46197__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.46197v1/F1.png",
+        "caption_en": "Fig. 1: One simulated jump. A–D denote the reference, MLP264, SONIC and SuperMimic (repro.). Rows show nominal takeoff, peak clearance and landing. Curves show lower-sole clearance. Shading marks the reference interval TcT_{c} (0–360 ms). Triangles mark reference touchdown and the return of load above 5 N. For D, the joint load-and-clearance criterion ends at 220 ms and load returns at 225 ms.",
+        "bytes": 32945
+      },
+      {
+        "file": "2612.46197__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.46197v1/F2.svg",
+        "caption_en": "Fig. 2: Reference (upper) and ballistic (lower) scores. (a) Common high group with harmonized stopping. (b) Nominal low-excess flights in the same enrolled motions with original stops, including motions SONIC did not finish. (c) High-set checks, varying one rule at a time. Bar labels give completion and whiskers show 95% group intervals. Missing targets and unresolved truncations stay in the denominator. Other outcomes record a miss or the first failed check (assignment, duration or landing).",
+        "bytes": 112915
+      },
+      {
+        "file": "2612.46197__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.46197v1/F3.svg",
+        "caption_en": "Fig. 3: Extending 240 reference flights. (a) Mean of within-motion median shifts with 95% group intervals. Markers are offset by 3 ms for clarity. (b) Starts with two measurable flights. (c) Completion over all 7,680 starts per condition. Bounding missing touchdown shifts between zero and the extension gives all-motion slope ranges of [−0.04,0.84][-0.04,0.84] for SONIC and [−0.02,0.54][-0.02,0.54] for SuperMimic (repro.).",
+        "bytes": 77043
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.46631",
+    "html_version": "2612.46631v1",
+    "figures": [
+      {
+        "file": "2612.46631__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.46631v1/Figures/Overview.png",
+        "caption_en": "Fig. 1: Overview of ECoRetarget. (a) Edge-based interaction matching preserves body–body and body-object relationships. (b) Elastic feasibility restoration initializes constrained optimization for newly introduced frames when constraint violations occur. (c) Overlapping windows jointly revise robot configurations and expand leftward when additional temporal coordination is required. These components are combined within a Receding horizon optimization pipeline that optimizes, commits, and shifts the window across the motion sequence.",
+        "bytes": 1868350
+      },
+      {
+        "file": "2612.46631__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.46631v1/Figures/mesh_loss_legend_4pt.png",
+        "caption_en": "Fig. 2: Temporal coordination on a terrain traversal sequence from the OmniRetarget motion capture dataset. All methods use the Laplacian interaction objective. The top plot shows per-frame mesh losses for OmniRetarget and fixed and adaptive Receding horizon optimization (default W=8W=8, S=5S=5) after one and two forward sweeps. The snapshot rows compare OmniRetarget with fixed-window optimization after two sweeps at t=75t=75, 110110, and 180180.",
+        "bytes": 332813
+      },
+      {
+        "file": "2612.46631__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.46631v1/Figures/chair_lifting_panel.png",
+        "caption_en": "(a) Chair lifting",
+        "bytes": 648254
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.46645",
+    "html_version": "2612.46645v1",
+    "figures": [
+      {
+        "file": "2612.46645__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.46645v1/teaser_final.png",
+        "caption_en": "Figure 1: Cross-motion optimization conflicts lead to compromise solutions. OmniTree resolves them by constructing a Conflict-Driven Expert Tree that recursively partitions motions into optimization-compatible branches, allowing each expert to reach a compatible solution. Experts’ capabilities are then distilled into a unified policy.",
+        "bytes": 1085390
+      },
+      {
+        "file": "2612.46645__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.46645v1/pilot1.png",
+        "caption_en": "Figure 2: Pilot study on motion partitioning. Joint training results in low success rate, while oracle partitioning approaches per-motion performance with only 3 experts, suggesting that joint optimization hinders tracking performance and proper partitioning is crucial for alleviating such degradation.",
+        "bytes": 372666
+      },
+      {
+        "file": "2612.46645__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.46645v1/pilot3_final.png",
+        "caption_en": "Figure 3: Reward dynamics of cross-motion optimization conflicts (Skills A–D denote flip, backflip, sprint, and jump). Conflicting pairs (top row) exhibit competing reward trends, whereas compatible pairs (bottom row) improve jointly regardless of motion similarity.",
+        "bytes": 555040
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.46728",
+    "html_version": "2612.46728v1",
+    "figures": [
+      {
+        "file": "2612.46728__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.46728v1/combined_all_metrics_no_inlay_ax_labels_no_skoop_ablation_sem_stand_dance_eff_runs.png",
+        "caption_en": "Fig. 2: Ablation of training reward for stand dance, walk slope, and push door tasks, each averaged over 5 seeds per ablation.",
+        "bytes": 252466
+      },
+      {
+        "file": "2612.46728__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.46728v1/fault_locomotion_reward_curves.svg",
+        "caption_en": "Fig. 3: Ablation of training reward on motor failure task, averaged over 5 seeds per ablation.",
+        "bytes": 118261
+      },
+      {
+        "file": "2612.46728__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.46728v1/unit_circle_parity_paper_push_door.png",
+        "caption_en": "Fig. 4: Eigenvalue landscape of AA for RFFKooP, eRFFKooP and SKooP on push door (all 5 seeds per method), colored by parity pi∈[−1,1]p_{i}\\in[-1,1] of the eigenfunction ξi\\xi_{i} under the reflection ρ𝒳​(gs)\\rho_{\\mathcal{X}}(g_{s}) (18): pi=+1p_{i}=+1 symmetric, pi=−1p_{i}=-1 antisymmetric, near 0 mixed. Pure parity is the percentage of eigenvalues with |pi|>0.9|p_{i}|>0.9.",
+        "bytes": 33127
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.47170",
+    "html_version": "2612.47170v1",
+    "figures": [
+      {
+        "file": "2612.47170__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.47170v1/selection.svg",
+        "caption_en": "Figure 3: (a) τ\\tau against winner agreement, matched cohort, nominal 95% intervals (winner agreement by double bootstrap). (b) Winner agreement under each resampling unit and reweighted target. The reference winner (in parentheses) and the best-agreeing evaluator both change under the targets. Policy names as in Section 3.1. The API judge is in Table 2.",
+        "bytes": 101700
+      },
+      {
+        "file": "2612.47170__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.47170v1/audit_pipeline.svg",
+        "caption_en": "Figure 4: The registered campaign pipeline. RoboArena’s double-blind comparisons fix a Bradley–Terry reference ranking over the seven policies with at least 600 episodes, frozen before any evaluator ran. Each evaluator scores the 5,106 audit episodes. Within each of the 2,553 sessions, its higher-scored episode is its preference (equal scores tie), and the same Bradley–Terry code yields its ranking. Reference and evaluator are refit on the same resampled sessions in every bootstrap draw. The decision-level measures (winner agreement, regret, frozen choice, held-out selection, reweighted targets) and the two added configurations are computed from the same scores.",
+        "bytes": 100813
+      },
+      {
+        "file": "2612.47170__fig3.png",
+        "source_url": "https://arxiv.org/html/2612.47170v1/fisherz_intervals.svg",
+        "caption_en": "Figure 5: Every correlation with real outcomes recovered from nine evaluator papers, by paper (filled squares: values the papers highlight). Colored bars are 95% intervals for correlations over independent policies, blue if the interval excludes zero and orange otherwise. Diamonds are exact permutation tests from printed rankings. Grey circles pool over cells (one policy on one task) and get no interval. Crosses have no policy-level interval. Of the 36 policy-level coefficients, 25 cannot rule out zero (15 intervals contain zero, and 10 permutation tests have p>0.05p>0.05).",
+        "bytes": 83175
+      }
+    ]
+  }
+]
