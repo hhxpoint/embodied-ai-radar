@@ -156,6 +156,8 @@ def chart_radar(d):
         ax.fill(angles, vals, alpha=0.12, color=palette[idx % len(palette)])
     ax.set_xticks(angles[:-1])
     ax.set_xticklabels(dims, fontsize=10, color=INK)
+    # 维度名外移，避免 5 分顶点处的折线与文字相撞（2026-12-31 进化）
+    ax.tick_params(axis="x", pad=12)
     ax.set_ylim(0, 5)
     ax.set_yticks([1, 2, 3, 4, 5])
     ax.set_yticklabels(["1", "2", "3", "4", "5"], fontsize=8, color=GREY)
@@ -1094,6 +1096,122 @@ def chart_rl_signal_supply_map(d):
     save(fig, "17_rl_signal_supply_map.png")
 
 
+def chart_target_audit_gate(d):
+    """靶子审计四道闸门 × 同一执行换尺子的排名反转图（2026-12-31 新增，第 18 类）。
+
+    左 panel：按 L1 物理合法性 / L2 交互几何 / L3 目标集可兼容 / L4 评估尺子
+    四道闸门纵向排列，格内只列原文已核实数字；各行量纲不同（g / 百分比 / 成功点 /
+    系数个数），刻意不做同轴条形，避免制造伪横比。右 panel：同五个冻结 tracker 在
+    『参考时间尺』与『弹道时间尺』下的完成率斜率交叉，呈现排名互换；下方附决策级
+    代价审计框。它把「失败先审靶子，再审策略」这一跨论文判断直接可视化。
+    """
+    if "target_audit_gate" not in d:
+        return
+    import textwrap
+    from matplotlib.patches import FancyBboxPatch
+
+    cfg = d["target_audit_gate"]
+    gates = cfg["gates"]
+    slope = cfg["slope"]
+
+    fig = plt.figure(figsize=(16.5, 8.9))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.32, 0.98], wspace=0.26)
+    ax = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    # 左：四道审计闸门（卡片式，逐行列出不同量纲的原文核实数字）
+    ax.set_xlim(0, 10)
+    ax.set_ylim(4.75, -0.55)
+    ax.axis("off")
+    for i, g in enumerate(gates):
+        y = i * 1.14
+        is_ruler = ("尺子" in g["kind"])
+        accent = ORANGE if is_ruler else BLUE
+        bg = "#fff7ed" if is_ruler else "#eff6ff"
+        ec = "#fed7aa" if is_ruler else "#bfdbfe"
+        box = FancyBboxPatch((0.06, y + 0.04), 9.88, 1.06,
+                             boxstyle="round,pad=0.02,rounding_size=0.10",
+                             linewidth=1.1, edgecolor=ec, facecolor=bg, alpha=0.95)
+        ax.add_patch(box)
+        # 注意本 panel 的 y 轴是倒置的（L1 在上），故 y 值越小越靠上
+        badge = FancyBboxPatch((0.18, y + 0.34), 0.64, 0.46,
+                               boxstyle="round,pad=0.02,rounding_size=0.08",
+                               linewidth=0, facecolor=accent)
+        ax.add_patch(badge)
+        ax.text(0.50, y + 0.57, g["layer"], ha="center", va="center",
+                color="white", fontsize=10, fontweight="bold")
+        ax.text(0.96, y + 0.42, g["name"], ha="left", va="center",
+                color=INK, fontsize=10.2, fontweight="bold")
+        ax.text(0.96, y + 0.72, g["paper"], ha="left", va="center",
+                color=GREY, fontsize=8.0)
+        ax.text(0.96, y + 0.95, g["kind"], ha="left", va="center",
+                color=accent, fontsize=8.0, fontweight="bold")
+        before = textwrap.fill("未审计：" + g["before"], width=64)
+        after = textwrap.fill("审计后：" + g["after"], width=64)
+        ax.text(2.50, y + 0.22, before, ha="left", va="top",
+                color="#9a3412" if is_ruler else "#7c2d12",
+                fontsize=7.7, linespacing=1.22)
+        ax.text(2.50, y + 0.66, after, ha="left", va="top",
+                color=INK, fontsize=7.7, fontweight="bold", linespacing=1.22)
+    ax.set_title("左：四道闸门全在「靶子侧」，没有一道靠加大策略规模", color=INK,
+                 fontsize=11.3, fontweight="bold", loc="left", pad=8)
+
+    # 右：同一执行在两把尺子下的完成率斜率交叉（仅 46197 Fig. 2(a) 口径）
+    ax2.axvline(0, color=GRID, lw=1.2, zorder=1)
+    ax2.axvline(1, color=GRID, lw=1.2, zorder=1)
+    for it in slope:
+        col = BLUE if it["label"] == "SONIC" else (ORANGE if it.get("highlight") else GREY)
+        lw = 3.0 if it.get("highlight") else 1.6
+        ax2.plot([0, 1], [it["ref"], it["ballistic"]], color=col, lw=lw,
+                 alpha=0.92 if it.get("highlight") else 0.75, zorder=2)
+        ax2.scatter([0, 1], [it["ref"], it["ballistic"]], s=68 if it.get("highlight") else 42,
+                    color=col, edgecolors="white", linewidths=1.2, zorder=4)
+    # 两端标签按数值贪心错位（2026-12-25 沉淀），避免 34.7/32.5 等相近值叠字
+    for side, key, x_val, ha in (("left", "ref", -0.04, "right"), ("right", "ballistic", 1.04, "left")):
+        ordered = sorted(slope, key=lambda it: it[key])
+        placed = []
+        for it in ordered:
+            v = it[key]
+            pos = v
+            for p in placed:
+                if abs(pos - p) < 3.2:
+                    pos = p + 3.2
+            placed.append(pos)
+            col = BLUE if it["label"] == "SONIC" else (ORANGE if it.get("highlight") else INK)
+            ax2.text(x_val, pos, f"{v:.1f}", ha=ha, va="center", color=col,
+                     fontsize=8.5, fontweight="bold" if it.get("highlight") else "normal")
+            if abs(pos - v) > 0.01:
+                ax2.plot([x_val + (0.015 if side == "left" else -0.015),
+                          x_val + (0.06 if side == "left" else -0.06)],
+                         [pos, v], color=col, lw=0.8, alpha=0.8)
+    # 部署名放最左，与数值错开
+    for it in slope:
+        col = BLUE if it["label"] == "SONIC" else (ORANGE if it.get("highlight") else INK)
+        ax2.text(-0.58, it["ref"], it["label"], ha="left", va="center",
+                 color=col, fontsize=8.2, fontweight="bold" if it.get("highlight") else "normal")
+    ax2.set_xlim(-0.62, 1.30)
+    ax2.set_ylim(8, 62)
+    ax2.set_xticks([0, 1])
+    ax2.set_xticklabels(["参考时间尺", "弹道时间尺"], fontsize=9.5, fontweight="bold", color=INK)
+    ax2.set_ylabel("腾空完成率 (%)", color=INK, fontsize=9.2)
+    ax2.set_title("右：只换评分尺子，前两名立刻互换", color=INK,
+                  fontsize=11.3, fontweight="bold", loc="left", pad=8)
+    style(ax2)
+    ax2.grid(axis="x", visible=False)
+    ax2.text(0.01, -0.15, cfg["swap"], transform=ax2.transAxes, color=ORANGE,
+             fontsize=8.8, fontweight="bold", ha="left", va="top")
+    dec = textwrap.fill(cfg["decision_box"], width=62)
+    ax2.text(0.01, -0.27, dec, transform=ax2.transAxes, color=INK,
+             fontsize=8.0, linespacing=1.3, ha="left", va="top",
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor=GRID, lw=0.8))
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=128)
+    fig.text(0.01, 0.008, note, color=INK, fontsize=7.7, linespacing=1.4)
+    fig.subplots_adjust(left=0.035, right=0.985, top=0.87, bottom=0.30)
+    save(fig, "18_target_audit_gate.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -1128,6 +1246,7 @@ def main():
         ("supervision_vs_inference", chart_supervision_vs_inference),
         ("skill_interface_stack", chart_skill_interface_stack),
         ("rl_signal_supply_map", chart_rl_signal_supply_map),
+        ("target_audit_gate", chart_target_audit_gate),
     ]:
         if key in d:
             fn(d)
