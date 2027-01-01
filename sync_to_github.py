@@ -132,6 +132,7 @@ CHART_LABELS = {
     "16_skill_interface_stack": "技能共享的四层接口契约：共享什么 vs 现场绑定什么",
     "17_rl_signal_supply_map": "RL 的信号补给线与权限错配：奖励从哪来，谁有权否决",
     "18_target_audit_gate": "靶子审计四道闸门 × 同一执行换尺子的排名反转",
+    "19_think_time_budget": "思考时间要收费：预算从「统一加码」到「按层分配」",
 }
 
 
@@ -152,6 +153,7 @@ def chart_label(stem):
                 "16_skill_interface_stack": "skill_interface_stack",
                 "17_rl_signal_supply_map": "rl_signal_supply_map",
                 "18_target_audit_gate": "target_audit_gate",
+                "19_think_time_budget": "think_time_budget",
             }
             k = key_map.get(stem)
             if k and k in d:
