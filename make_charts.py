@@ -156,9 +156,10 @@ def chart_radar(d):
         ax.fill(angles, vals, alpha=0.12, color=palette[idx % len(palette)])
     ax.set_xticks(angles[:-1])
     ax.set_xticklabels(dims, fontsize=10, color=INK)
-    # 维度名外移，避免 5 分顶点处的折线与文字相撞（2026-12-31 进化）
-    ax.tick_params(axis="x", pad=12)
-    ax.set_ylim(0, 5)
+    # 维度名外移，避免 5 分顶点处的折线与文字相撞（2026-12-31 进化）；
+    # 再给 5 分顶点留出径向余量，避免满分折线压住右端维度名（2027-01-01 进化）
+    ax.tick_params(axis="x", pad=18)
+    ax.set_ylim(0, 5.6)
     ax.set_yticks([1, 2, 3, 4, 5])
     ax.set_yticklabels(["1", "2", "3", "4", "5"], fontsize=8, color=GREY)
     # 六个系列时右上图例会与长标题碰撞（2026-12-27 进化）：图例移到图底横向排列
@@ -1212,6 +1213,112 @@ def chart_target_audit_gate(d):
     save(fig, "18_target_audit_gate.png")
 
 
+def chart_think_time_budget(d):
+    """思考时间计费 × 六层预算分配图（2027-01-01 新增，第 19 类）。
+
+    左 panel：同一 26 个确认任务、Qwen3.8、H20 k=1、S(60) 评分下，世界暂停与
+    真实时钟 60 s 计费的快慢策略斜率交叉，直接呈现『思考时间不是免费变量』；
+    右 panel：六篇工作把预算分别分配到时钟 / 解耦 / 权限 / 分支 / 蒸馏 / 比特
+    六个层级时的原文已核实数字卡片。各行基准、指标与硬件口径不同，严禁跨行横比。
+    """
+    if "think_time_budget" not in d:
+        return
+    import textwrap
+    from matplotlib.patches import FancyBboxPatch
+
+    cfg = d["think_time_budget"]
+    slope = cfg["slope"]
+    axes = cfg["axes"]
+
+    fig = plt.figure(figsize=(16.5, 8.9))
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.92, 1.38], wspace=0.22)
+    ax = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    palette = {"orange": ORANGE, "blue": BLUE, "grey": GREY,
+               "teal": TEAL, "purple": PURPLE, "pink": PINK}
+    # 左：同一任务集在「暂停世界」与「真实时钟」两把尺子下的排名反转
+    for it in slope:
+        col = palette[it["color"]]
+        is_hi = it["color"] != "grey"
+        ax.plot([0, 1], [it["paused"], it["timed"]], color=col,
+                lw=3.0 if is_hi else 1.7, alpha=0.92 if is_hi else 0.75, zorder=2)
+        ax.scatter([0, 1], [it["paused"], it["timed"]], s=78 if is_hi else 48,
+                   color=col, edgecolors="white", linewidths=1.2, zorder=4)
+    for side, key, x_val, ha in (("left", "paused", -0.04, "right"), ("right", "timed", 1.04, "left")):
+        ordered = sorted(slope, key=lambda it: it[key])
+        placed = []
+        for it in ordered:
+            v = it[key]
+            pos = v
+            for p in placed:
+                if abs(pos - p) < 0.045:
+                    pos = p + 0.045
+            placed.append(pos)
+            col = palette[it["color"]]
+            ax.text(x_val, pos, f"{v:.3f}", ha=ha, va="center", color=col,
+                    fontsize=9.0, fontweight="bold" if it["color"] != "grey" else "normal")
+            if abs(pos - v) > 0.001:
+                ax.plot([x_val + (0.012 if side == "left" else -0.012),
+                         x_val + (0.05 if side == "left" else -0.05)],
+                        [pos, v], color=col, lw=0.8, alpha=0.8)
+    for it in slope:
+        col = palette[it["color"]]
+        ax.text(-0.46, it["paused"], it["label"], ha="left", va="center",
+                color=col, fontsize=8.5, fontweight="bold" if it["color"] != "grey" else "normal")
+    ax.set_xlim(-0.50, 1.28)
+    ax.set_ylim(0.20, 0.79)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["暂停世界\n(思考免费)", "真实时钟 60s\n(按 GPU 耗时计费)"],
+                       fontsize=9.5, fontweight="bold", color=INK)
+    ax.set_ylabel("S(60) 实时评分", color=INK, fontsize=9.5)
+    ax.set_title("左：时钟接回来，『先想』立刻输给『直接答』", color=INK,
+                 fontsize=11.3, fontweight="bold", loc="left", pad=8)
+    style(ax)
+    ax.grid(axis="x", visible=False)
+    ax.text(0.01, -0.18, "决策效率：Slow 0.39–0.64 vs Fast·Text 0.92–1.00\n反超需 1.8–8× 更快算力或数分钟预算",
+            transform=ax.transAxes, color=ORANGE, fontsize=8.6, fontweight="bold",
+            linespacing=1.35, ha="left", va="top")
+    ax.text(0.01, -0.34, textwrap.fill(cfg["callout"], width=44),
+            transform=ax.transAxes, color=INK, fontsize=8.0, linespacing=1.3,
+            ha="left", va="top",
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor=GRID, lw=0.8))
+
+    # 右：六篇按预算分配层级排列（正轴自上而下，L1 时钟在上、L6 比特在下）
+    ax2.set_xlim(0, 10)
+    ax2.set_ylim(-0.12, 6.65)
+    ax2.axis("off")
+    for i, row in enumerate(axes):
+        y = 5.45 - i * 1.08
+        col = palette[row["color"]]
+        bg = "#f8fafc"
+        box = FancyBboxPatch((0.05, y - 0.12), 9.90, 0.98,
+                             boxstyle="round,pad=0.02,rounding_size=0.10",
+                             linewidth=1.0, edgecolor=GRID, facecolor=bg, alpha=0.95)
+        ax2.add_patch(box)
+        badge = FancyBboxPatch((0.18, y + 0.16), 0.82, 0.44,
+                               boxstyle="round,pad=0.02,rounding_size=0.08",
+                               linewidth=0, facecolor=col)
+        ax2.add_patch(badge)
+        ax2.text(0.59, y + 0.38, row["layer"], ha="center", va="center",
+                 color="white", fontsize=9.6, fontweight="bold")
+        ax2.text(1.18, y + 0.62, row["paper"], ha="left", va="center",
+                 color=INK, fontsize=9.4, fontweight="bold")
+        ax2.text(1.18, y + 0.30, "分配单位：" + row["unit"], ha="left", va="center",
+                 color=GREY, fontsize=8.0)
+        ax2.text(1.18, y - 0.02, textwrap.fill("实测：" + row["fact"], width=68),
+                 ha="left", va="top", color=col, fontsize=8.0, linespacing=1.18,
+                 fontweight="bold")
+    ax2.set_title("右：同一个预算问题，被拆到六个互不等价的层级", color=INK,
+                  fontsize=11.3, fontweight="bold", loc="left", pad=8)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=130)
+    fig.text(0.01, 0.008, note, color=INK, fontsize=7.6, linespacing=1.4)
+    fig.subplots_adjust(left=0.035, right=0.985, top=0.87, bottom=0.30)
+    save(fig, "19_think_time_budget.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -1247,6 +1354,7 @@ def main():
         ("skill_interface_stack", chart_skill_interface_stack),
         ("rl_signal_supply_map", chart_rl_signal_supply_map),
         ("target_audit_gate", chart_target_audit_gate),
+        ("think_time_budget", chart_think_time_budget),
     ]:
         if key in d:
             fn(d)
