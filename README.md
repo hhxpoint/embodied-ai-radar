@@ -8,28 +8,29 @@
 
 <table><tr>
 <td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="已收录笔记 · 按子领域分布"></td>
-<td width="50%"><img src="assets/charts/02_success_compare.png" alt="同一协议内「修正靶子/组织/评分尺」的增益 · 六组口径各异不可横比"></td>
+<td width="50%"><img src="assets/charts/02_success_compare.png" alt="同一协议内「把思考/算力预算重新分配」的增益 · 七组口径各异不可横比"></td>
 </tr></table>
 <table><tr>
-<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="从「把动作跟踪得更像」到「先审参考动作与评分尺子」的范式迁移"></td>
+<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="从「压缩一个模型」到「把世界时钟与决策预算接回设计变量」的范式迁移"></td>
 <td width="50%"><img src="assets/charts/04_capability_radar.png" alt="本期代表工作 · 多维能力对照（定性归纳）"></td>
 </tr></table>
-<p align="center"><img src="assets/charts/18_target_audit_gate.png" alt="第 18 类 · 靶子审计四道闸门 × 同一执行换尺子的排名反转" width="78%"></p>
+<p align="center"><img src="assets/charts/19_think_time_budget.png" alt="第 19 类 · 思考时间要收费：预算从「统一加码」到「按层分配」" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [先审靶子，再训策略：人形全身控制正在从「优化能力」转向「参考动作与评分尺的合法性审计」](notes/2026-12-31-audit-the-target-humanoid.md)
+### [思考时间要收费：具身智能的计算预算正从『统一加码』变成『按相位、权限与比特分配』](notes/2027-01-01-think-time-budget.md)
 
-`2026-12-31` · 人形机器人与全身控制 · 约 15243 字
+`2027-01-01` · 效率与边缘部署 · 约 16075 字
 
-> 五篇 2026-12-29 提交的工作共同把人形全身控制的瓶颈从「把策略训得更强」上移到「先审计参考动作的物理合法性、交互几何保真、目标集可兼容性与评分尺的决策效度」——同一批冻结策略只换一把评分尺就完成率大涨 11.4pp 且前两名互换，说明被当作金标准的靶子本身才是最大的一阶变量。
+> 当机器人必须在**不停摆的世界**里决策时，「多想一会儿」从免费的精度红利变成有价的算力支出：2026-12-29 至 12-31 提交的六篇工作从时钟计费、Thinker–Actor 解耦、相位权限、快慢分支、特权蒸馏与端侧位宽六个层级同时证明，具身智能的胜负手不再是给模型统一加码，而是**把预算分配到正确的时间尺度、决策权限与敏感层上**。
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
+| 2027-01-01 | [思考时间要收费：具身智能的计算预算正从『统一加码』变成『按相位、权限与比特分配』](notes/2027-01-01-think-time-budget.md) | 效率与边缘部署 | 16075 |
 | 2026-12-31 | [先审靶子，再训策略：人形全身控制正在从「优化能力」转向「参考动作与评分尺的合法性审计」](notes/2026-12-31-audit-the-target-humanoid.md) | 人形机器人与全身控制 | 15243 |
 | 2026-12-30 | [奖励从哪来：RL 重回具身主舞台的五条信号补给线与一层权限边界](notes/2026-12-30-rl-reward-supply.md) | 视觉-语言-动作模型 (VLA) | 17686 |
 | 2026-12-29 | [技能共享的单位变了：从共享权重与轨迹，到共享可重绑定的接口契约](notes/2026-12-29-skill-interface-ecosystem.md) | 技能共享与开源生态 | 16568 |
@@ -46,7 +47,7 @@
 | 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
 | 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 15 篇 · 最近更新 2026-12-31
+共 16 篇 · 最近更新 2027-01-01
 
 ## 这个仓库做什么
 
