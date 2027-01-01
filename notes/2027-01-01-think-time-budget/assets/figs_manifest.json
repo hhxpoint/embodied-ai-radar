@@ -1,0 +1,110 @@
+[
+  {
+    "arxiv": "2612.46308",
+    "html_version": "2612.46308v1",
+    "figures": [
+      {
+        "file": "2612.46308__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.46308v1/method_dual_branch_distillation.png",
+        "caption_en": "Figure 2: Training with Robota-PD, shown for Robota-PD-Lite. (a) Stage 1 trains teacher and student separately. In Stage 2, the teacher is frozen, and both roll out from the same initial state. (b) The student rollouts are scored, with the teacher rollouts as reference for the Trajectory reward. (c) The Boost changes the advantage of a success, not its reward. GT is simulator ground truth.",
+        "bytes": 142343
+      },
+      {
+        "file": "2612.46308__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.46308v1/robota_fast_method.png",
+        "caption_en": "Figure 3: Robota-PD-Fast. (a) Training: the teacher runs at xhigh effort and the student at low effort. The inset shows mean thinking tokens per turn over the 40 training steps. (b) One LIBERO-Spatial episode. PEAR solves it at xhigh effort but not at low effort, and Robota-PD-Fast solves it at low effort.",
+        "bytes": 136377
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.47935",
+    "html_version": "2612.47935v1",
+    "figures": [
+      {
+        "file": "2612.47935__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.47935v1/figure1.png",
+        "caption_en": "Figure 1: Three mainstream RUA paradigms. (a) In direct-control RUA, a VLM (S2) drives the robot controller through an action interface. (b) In code-as-policy RUA, S2 writes code executed by a code interpreter to generate control targets. (c) In hierarchical RUA, S2 guides an action policy (S1) that runs a fast local observation loop.",
+        "bytes": 96197
+      },
+      {
+        "file": "2612.47935__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.47935v1/figure2.png",
+        "caption_en": "Figure 2: Overview of the Reflex-RUA framework. (a) Online closed-loop execution: System 2 (S2) routes routine subtasks to ReflexWAM with phrasing from the VLM advisor, or takes over via 3D-grounded sparse waypoints executed by cuRobo. While ReflexWAM runs, the fast judge screens 8-frame clips and wakes S2 on two consecutive A (completed) or C (failed or stalled) predictions. (b) Offline recursive co-evolution: an external agent audits rollout logs to refine harness skills and its own diagnosis under closed-loop validation, while data flywheels retrain the advisor and fast judge from S2-verified rollouts.",
+        "bytes": 754711
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.48092",
+    "html_version": "2612.48092v1",
+    "figures": [
+      {
+        "file": "2612.48092__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.48092v1/overview.png",
+        "caption_en": "Figure 2: Overview. An agent decides at once (fast), thinks first (slow), or combines both; a clock charges each model call simulated time (Eq. 1; bars: Qwen3.8 medians on our GPU); the world keeps running meanwhile; the score within a budget BB is the paused score times decision efficiency EE (curves: Qwen3.8’s Slow agent, 26 tasks).",
+        "bytes": 61722
+      },
+      {
+        "file": "2612.48092__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.48092v1/vt_example.png",
+        "caption_en": "Figure S4: The first frame an agent sees on the visual reasoning track (Memory Execution, case 5; 512×512512\\times 512). Tags are random numbers; the agent sees no object names or coordinates. Tags 3, 1, 2, and 4 are the chocolate pudding, the plate, the wine bottle, and the ketchup.",
+        "bytes": 653315
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.48877",
+    "html_version": "2612.48877v1",
+    "figures": [
+      {
+        "file": "2612.48877__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.48877v1/fig1.png",
+        "caption_en": "Fig. 1: Who decides the next move? (a) A recorded K1 grasp and an illustration of phase-aware reasoning and skill delegation. The questions illustrate the scope of a decision after a test lift. (b) VLM calls per episode and reasoning tokens per call on LIBERO-PRO.",
+        "bytes": 105130
+      },
+      {
+        "file": "2612.48877__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.48877v1/fig2.png",
+        "caption_en": "Fig. 2: Overview of PhaseRUA. The agent selects tools according to the current execution interval and updates its decisions based on execution feedback. Phase-aware decision allocation narrows the scope of VLM reasoning, while reusable language-free manipulation skills consolidate multiple local decisions into a single invocation. Colors indicate the primary tool for each execution interval. The phase plan and scene views are drawn from recorded episodes, while the tool assignments illustrate PhaseRUA’s execution policy.",
+        "bytes": 534638
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.49170",
+    "html_version": "2612.49170v1",
+    "figures": [
+      {
+        "file": "2612.49170__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.49170v1/Neso-Flash-Architecture.png",
+        "caption_en": "Figure 1: Overview of Neso-Flash. A single policy with shared parameters θ\\theta alternates between high-level planning (Thinker) and low-level execution (Actor).",
+        "bytes": 365827
+      },
+      {
+        "file": "2612.49170__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.49170v1/Neso-Flash-Fig1-Refined.svg",
+        "caption_en": "Figure 2: When do robot-use agents reason? All three approaches use the latest visual observation OtO_{t} to select each action. (a) Think-Then-Act generates a reasoning trace before every action. (b) Direct Act issues tool calls without explicit reasoning. (c) Thinker-Actor (Neso-Flash). The Thinker plans and delegates one subtask at a time. The Actor follows the plan over multiple steps with thinking disabled. The Thinker uses the Actor’s report and the latest observation to revise the plan or confirm completion.",
+        "bytes": 155284
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.49644",
+    "html_version": "2612.49644v1",
+    "figures": [
+      {
+        "file": "2612.49644__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.49644v1/fig_overview.svg",
+        "caption_en": "Figure 2: Overview of the proposed framework.",
+        "bytes": 203871
+      },
+      {
+        "file": "2612.49644__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.49644v1/fig_layer_contribution.svg",
+        "caption_en": "Figure 1: Estimated contribution of each layer to the action error at 2 bits.",
+        "bytes": 37336
+      }
+    ]
+  }
+]
