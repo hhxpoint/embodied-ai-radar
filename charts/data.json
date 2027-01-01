@@ -1,5 +1,5 @@
 {
-  "_note": "本期 2026-12-31：先审靶子，再训策略——人形全身控制的参考动作合法性、交互保真与优化冲突（D04 第二次作主领域）。五篇 2026-12-29 提交的工作（2612.46197 Flight-Event Audit / 2612.46631 ECoRetarget / 2612.46645 OmniTree / 2612.46728 eRFFKooP / 2612.47170 Selection Regret）。所有数值逐字核对 arXiv 原文摘要、正文、Table 与 Figure；Δpp、百分比变化、排名互换差值为派生量并已标注。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2027-01-01：思考时间要收费——具身智能的计算预算正从『统一加码』变成『按相位、权限与比特分配』（D09 第二次作主领域，距上次 12-21 已 11 天）。六篇 2026-12-29~31 提交的工作：2612.48092 ThinkTime-Bench / 2612.49170 Neso-Flash / 2612.48877 PhaseRUA / 2612.47935 Reflex-RUA / 2612.46308 Robota-PD / 2612.49644 Budget-Adaptive VLA。所有数值逐字核对 arXiv 原文摘要、正文、Table 与 Figure；Δpp、百分比变化、加速比与成本下降除原文明确报告外均标为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
   "domain_distribution": [
     {"name": "视觉-语言-动作模型 VLA (D01)", "count": 2, "_src": "2026-12-18（动作表征杠杆）与 2026-12-30（RL 信号补给线与权限分层）两篇笔记主领域均为 D01"},
     {"name": "技能共享与开源生态 (D10)", "count": 1, "_src": "2026-12-29 笔记主领域"},
@@ -10,53 +10,54 @@
     {"name": "机器人操作与灵巧手 (D05)", "count": 1, "_src": "2026-12-24 笔记主领域"},
     {"name": "跨本体泛化与迁移 (D06)", "count": 1, "_src": "2026-12-27 笔记主领域"},
     {"name": "具身推理与空间智能 (D07)", "count": 1, "_src": "2026-12-26 笔记主领域"},
-    {"name": "效率与边缘部署 (D09)", "count": 1, "_src": "2026-12-21 笔记主领域"}
+    {"name": "效率与边缘部署 (D09)", "count": 2, "_src": "2026-12-21（省掉哪一半：WAM 推理栈成本裁剪）与 2027-01-01（思考时间要收费：计算预算分配）两篇笔记主领域"}
   ],
-  "success_compare_title": "同一协议内「修正靶子/组织/评分尺」的增益 · 六组口径各异不可横比",
-  "success_compare_note": "六组全部取自各文同一数据集、同一协议内部的对照，任务集、指标定义与仿真/真机设置均不同，不可横向比较绝对值；Δpp 为派生量。第 1 组为 arXiv:2612.46645 Table 2 Hard Set 教师成功率（Encoder 划分 83.32%→冲突驱动划分 98.79%）；第 2–3 组为 2612.46645 Table 1 统一学生与 Sonic 基线对比（Hard 60.64%→82.91%，Unseen Hard 51.66%→79.37%）；第 4–5 组为 2612.46631 Table III 自适应 8/5 优化的序列级约束可行率（可行初始化 Off→On：LaFAN1 0.00%→100.00%、OMOMO 0.00%→92.24%）；第 6 组为 2612.46197 Fig. 2(a) 同一批 7,784 次高超额腾空执行仅换评分尺子的 SONIC 完成率（参考时间 34.7%→弹道时间 46.1%，策略行为未变）。",
+  "success_compare_title": "同一协议内「把思考/算力预算重新分配」的增益 · 七组口径各异不可横比",
+  "success_compare_note": "七组全部取自各文同一基准、同一协议内部的对照，任务集、指标定义、推理预算与仿真/真机设置均不同，不可横向比较绝对值；Δpp 与变化率除原文报告外为派生量。第 1–2 组为 arXiv:2612.46308 §4.1 同一 PEAR 检查点在低推理努力下经 40 步特权蒸馏前后的成功率（LIBERO 四套件 2,000 回合、零样本 RoboDojo 328 回合）；第 3–4 组为 2612.49170 Table 1 Neso-27B→Neso-Flash 在 LIBERO-Enhance L2 与 LIBERO-Spatial Orig 的成功率（后者为 −2.8pp 反例）；第 5 组为 2612.48877 Table II 零样本 LIBERO-PRO 120 回合成功率（112/120→113/120）；第 6 组为 2612.47935 Table 1 同一 GPT-6.3 Astra 主干下 Reflex-RUA-Flash→Turbo 两种模式的五维平均成功率；第 7 组为 2612.49644 §5.3 最低预算 659 MB 下 GR00T N1.7 采用 SACQ/ActQuant 式模块规则（<4%）vs 本文无规则一阶分配（56.3%）。",
   "success_compare": [
-    {"label": "46645 Hard\n教师划分", "baseline": 83.32, "method": 98.79, "_src": "arXiv:2612.46645 Table 2：Hard Set 教师在等预算 52 专家下，Encoder 相似度划分 83.32%→冲突驱动划分 98.79%（+15.47pp 派生）"},
-    {"label": "46645 Hard\n统一学生", "baseline": 60.64, "method": 82.91, "_src": "arXiv:2612.46645 Table 1：Hard Set 成功率，Sonic 60.64%→OmniTree-Student 82.91%（+22.27pp 派生）"},
-    {"label": "46645 未见Hard\n统一学生", "baseline": 51.66, "method": 79.37, "_src": "arXiv:2612.46645 Table 1：Unseen Hard Set 成功率，Sonic 51.66%→OmniTree-Student 79.37%（+27.71pp 派生）"},
-    {"label": "46631 LaFAN1\n可行初始化", "baseline": 0.0, "method": 100.0, "_src": "arXiv:2612.46631 Table III：77 条 LaFAN1 序列，自适应 8/5 优化序列级约束可行率，可行初始化 Off 0.00%→On 100.00%（+100.00pp 派生）"},
-    {"label": "46631 OMOMO\n可行初始化", "baseline": 0.0, "method": 92.24, "_src": "arXiv:2612.46631 Table III：4,421 条 OMOMO 序列，自适应 8/5 优化序列级约束可行率，可行初始化 Off 0.00%→On 92.24%（+92.24pp 派生）"},
-    {"label": "46197 SONIC\n弹道尺重评", "baseline": 34.7, "method": 46.1, "_src": "arXiv:2612.46197 Fig. 2(a)/(c) Common high excess n=7,784：同一 SONIC 执行按参考时间评分 34.7%→按弹道时间评分 46.1%（+11.4pp 派生，策略行为未变）"}
+    {"label": "46308 Fast\nLIBERO低努力", "baseline": 13.3, "method": 46.3, "_src": "arXiv:2612.46308 §4.1 / 摘要：低推理努力下 PEAR 13.3%→Robota-PD-Fast 46.3%（+33.0pp 派生；0.92k→0.37k 思考 token/回合，2.5× 更少）"},
+    {"label": "46308 Fast\nRoboDojo零样本", "baseline": 17.7, "method": 29.3, "_src": "arXiv:2612.46308 §1 / 摘要：未训练的零样本 RoboDojo，低努力成功率 17.7%→29.3%（+11.6pp 派生）"},
+    {"label": "49170 Neso\nEnhance L2", "baseline": 64.0, "method": 76.0, "_src": "arXiv:2612.49170 Table 1 / §3.2：LIBERO-Enhance Level 2 成功率，Neso-27B 64.0%→Neso-Flash 76.0%（+12.0pp 派生）；Level 3 36.0%→52.0%"},
+    {"label": "49170 Neso\nSpatial Orig", "baseline": 70.6, "method": 67.8, "_src": "arXiv:2612.49170 Table 1 / §3.2：域内 LIBERO-Spatial Original 成功率，Neso-27B 70.6%→Neso-Flash 67.8%（−2.8pp 原文报告；Plus 67.8→63.6、Pro 68.2→65.4）"},
+    {"label": "48877 Phase\nLIBERO-PRO", "baseline": 93.33, "method": 94.17, "_src": "arXiv:2612.48877 Table II：60 任务 × 2 初始状态共 120 回合零样本 LIBERO-PRO，Robo-Harness K1 112/120=93.33%→PhaseRUA 113/120=94.17%（+0.83pp 原文报告）"},
+    {"label": "47935 Reflex\nFlash→Turbo", "baseline": 71.5, "method": 80.1, "_src": "arXiv:2612.47935 Table 1：同一 GPT-6.3 Astra 主干，RoboDojo 五维平均成功率 Reflex-RUA-Flash 71.5%→Turbo 80.1%（+8.6pp 派生；Turbo 成本 $3.42/回合、Flash $1.52/回合）"},
+    {"label": "49644 GR00T\n659MB规则代价", "baseline": 3.6, "method": 56.3, "_src": "arXiv:2612.49644 §5.3：最低预算 659 MB 下 GR00T N1.7，SACQ 式两条模块规则叠加得分 3.6%（Table 7）→无模块规则一阶分配达 56.3%（§5.3 正文，+52.7pp 派生；56 points 为摘要所述规则代价）"}
   ],
-  "timeline_title": "从「把动作跟踪得更像」到「先审参考动作与评分尺子」的范式迁移",
+  "timeline_title": "从「压缩一个模型」到「把世界时钟与决策预算接回设计变量」的范式迁移",
   "timeline": [
-    {"year": 2024.0, "y": -0.35, "label": "运动学重定向 +\n单动作跟踪策略", "_src": "定性归纳，年份为示意；arXiv:2612.46631 §1 指出逐帧拉普拉斯平均与 OmniRetarget 一类重定向以几何匹配为主"},
-    {"year": 2025.6, "y": 0.35, "label": "大规模动作库 +\n统一全身策略", "_src": "定性归纳，年份为示意；arXiv:2612.46197 §3.2 列举 SONIC、Metatron、HEFT、ScaleBFM-XL 等基于 BONES-SEED 训练的冻结 tracker；2612.46645 §1 指出统一策略在异构动作上出现妥协解"},
-    {"year": 2026.92, "y": -0.35, "label": "参考动作物理审计\n与交互边保真", "_src": "arXiv:2612.46197（重力/弹道一致性审计）与 2612.46631（边匹配+可行初始化+滚动时域），均 12-29 提交；年份为定性示意"},
-    {"year": 2026.99, "y": 0.35, "label": "目标集冲突分解\n与决策级评估审计", "_src": "arXiv:2612.46645（冲突驱动专家树）、2612.47170（selection regret 决策级审计）与 2612.46728（等变 Koopman 状态表征），均 12-29 提交；年份为定性示意"}
+    {"year": 2024.2, "y": -0.35, "label": "固定精度 / 固定频率\n端侧部署与模型压缩", "_src": "定性归纳，年份为示意；arXiv:2612.49644 §1 指出传统端侧 VLA 采用固定模块精度规则，模型调用常在暂停世界的前提下评测"},
+    {"year": 2025.8, "y": 0.35, "label": "快慢双系统 RUA\n每步显式思考", "_src": "定性归纳，年份为示意；arXiv:2612.49170 §2 / 2612.47935 §1 指出 observe–think–act 每步推理带来秒级延迟与高频 VLM 调用"},
+    {"year": 2026.92, "y": -0.35, "label": "时钟计费与决策权分片\n相位 / 分支 / 蒸馏", "_src": "arXiv:2612.48092、2612.49170、2612.48877、2612.47935、2612.46308 均 12-29~30 提交；年份为定性示意"},
+    {"year": 2026.995, "y": 0.35, "label": "任务级比特预算\n一阶动作误差分配", "_src": "arXiv:2612.49644（12-31 提交）把内存预算、位宽分配与端侧运行期共同设计，使预算随任务变化而延迟不变；年份为定性示意"}
   ],
   "radar": {
-    "_note": "0–5 为定性归纳示意（靶子/尺子审计 / 交互几何保真 / 目标集冲突分解 / 真机闭环证据 / 开源可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
-    "dims": ["靶子/尺子审计", "交互几何保真", "目标集冲突分解", "真机闭环证据", "开源可复现"],
+    "_note": "0–5 为定性归纳示意（时钟计费真实性 / 决策权限粒度 / 成功—效率兼得 / 真机或端侧证据 / 开源可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
+    "dims": ["时钟计费真实性", "决策权限粒度", "成功—效率兼得", "真机或端侧证据", "开源可复现"],
     "series": [
-      {"name": "Flight-Event Audit", "values": [5, 2, 2, 4, 2], "_src": "arXiv:2612.46197：用 0.833g 拟合与弹道时长审计 BONES-SEED G1 参考（审计 5）；明确排除地形与物体交互（交互 2）；只重评与重标参考、不训新 tracker（冲突 2）；物理 G1 六跳各 3+3 试次、150 Hz 遮盲视频判读（真机 4）；正文写明 Code will be released upon publication（开源 2）"},
-      {"name": "ECoRetarget", "values": [4, 5, 3, 3, 2], "_src": "arXiv:2612.46631：弹性可行初始化与约束满足率审计（审计 4）；交互边匹配使 LaFAN1/OMOMO mesh loss 降 32.4%/14.3%、腕误差降 8.7%/17.7%（交互 5）；滚动时域解决跨帧协调而非跨动作冲突（冲突 3）；Unitree G1 展示抬箱跳与篮球操作参考动作，未报闭环跟踪成功率（真机 3）；HTML 未见项目页/代码链接（开源 2）"},
-      {"name": "OmniTree", "values": [3, 4, 5, 5, 5], "_src": "arXiv:2612.46645：20,000+ 动作 clip 有质量过滤但未报弹道重力审计（审计 3）；全身动作含篮球/跆拳道/排球（交互 4）；冲突驱动专家树 52 专家、K=12、Hard 教师 98.79%（冲突 5）；单一统一学生部署 Unitree G1 真机（真机 5）；代码 github.com/wangziming0527/OmniTree-Release（开源 5）"},
-      {"name": "eRFFKooP", "values": [3, 2, 3, 4, 3], "_src": "arXiv:2612.46728：等变随机傅里叶特征+闭式 Koopman 近似给出有限样本理论界（审计 3）；两种四足四条运动任务、无操作交互（交互 2）；对称 actor/critic 与镜像任务零样本迁移（冲突 3）；真机 Go2 部署（真机 4）；项目页 erffkoop.github.io，HTML 未见完整代码仓库（开源 3）"},
-      {"name": "Selection Regret", "values": [5, 2, 2, 4, 5], "_src": "arXiv:2612.47170：决策级审计替代秩相关，36 个已发表系数中 25 个不能排除零（审计 5）；不涉及交互几何（交互 2）；不涉及目标集冲突分解（冲突 2）；ArmnetBench 与 RoboArena 5,106 回合双盲人类参考（真机 4）；代码/人类参考/report-card github.com/dongdongbh/selection-regret（开源 5）"}
+      {"name": "ThinkTime-Bench", "values": [5, 3, 4, 2, 5], "_src": "arXiv:2612.48092：世界时钟持续计费并用 GPU 耗时档案建模（时钟 5）；比较快答/先想/并行/蒸馏但不细拆底层控制器权限（权限 3）；证明快决策 39–64%→蒸馏保九成质量（兼得 4）；20 Hz 仿真基准而非真机（真机 2）；项目页 vincent-leon.github.io/ThinkTime-Bench 与代码 github.com/Vincent-Leon/ThinkTime-Bench（开源 5）"},
+      {"name": "Neso-Flash", "values": [4, 5, 5, 3, 4], "_src": "arXiv:2612.49170：墙钟加速 2.18× 但排除仿真开销（时钟 4）；Thinker-Actor 单次委派多步动作（权限 5）；吞吐 4.17×、token −79.1% 且 OOD 成功率反升（兼得 5）；正文含真机案例（真机 3）；项目页 molinx.com/research/neso-flash/ 与 github.com/molinx-ai/Neso（开源 4）"},
+      {"name": "PhaseRUA", "values": [3, 5, 4, 3, 2], "_src": "arXiv:2612.48877：按墙钟时间计但用固定 VLM 配置（时钟 3）；VLM 仅在释放等关键相位介入（权限 5）；时间 −29.66%、token −55.77% 且 112→113/120（兼得 4）；含真实机器人任务演示（真机 3）；HTML 未见公开代码或项目页（开源 2）"},
+      {"name": "Reflex-RUA", "values": [4, 5, 4, 4, 2], "_src": "arXiv:2612.47935：运行时间含 S2 暂停仿真时间（时钟 4）；快慢分支 + advisor/fast judge 双层 wrapper（权限 5）；Turbo 80.1% / −86.9% 成本、Flash 71.5% / −31.6% 运行时间（兼得 4）；RoboDojo 含真机/物理平台任务（真机 4）；HTML 未见本工作专有开源仓库（开源 2）"},
+      {"name": "Robota-PD", "values": [3, 4, 5, 3, 4], "_src": "arXiv:2612.46308：以 token 数与 GPU-hours 计预算而非运行墙钟（时钟 3）；冻结高努力/GT 教师只经奖励与优势影响学生（权限 4）；低努力 13.3→46.3% 且 token 2.5–2.7× 更少、4k+ vs 13k+ GPU-hours（兼得 5）；真图 3D 定位误差 3.30→2.85 cm 而非闭环真机（真机 3）；项目页 robota-ai.github.io/robota-pd/（开源 4）"},
+      {"name": "Budget-Adaptive VLA", "values": [5, 4, 5, 5, 2], "_src": "arXiv:2612.49644：Jetson AGX Orin 实测各配置延迟 167–173/359–367/68–73 ms 与能耗（时钟 5）；按一阶动作误差逐层分配位宽而非模块规则（权限 4）；3-bit 平均仅掉 4.3pp、不到既有最佳一半，固定规则最坏 −56pp（兼得 5）；真实 Jetson AGX Orin 64GB MAXN 部署（真机 5）；HTML 未见项目页/代码仓库（开源 2）"}
     ]
   },
-  "target_audit_gate": {
-    "title": "第 18 类 · 靶子审计四道闸门 × 同一执行换尺子的排名反转",
-    "note": "左 panel 为五篇工作按『先审靶子再审策略』拆出的四道审计闸门，每行只列原文已核实的数字，量纲互不相同（g / 百分比 / 成功点 / 系数个数），严禁跨行同轴横比；右 panel 为 arXiv:2612.46197 Fig. 2(a) 同一批 7,784 次高超额腾空执行在『参考时间尺』与『弹道时间尺』下的五部署完成率（只换评分尺子、策略行为不变，SONIC 与 SuperMimic 排名互换，+9.92pp → −8.05pp 为原文报告差值）；右下框为 arXiv:2612.47170 的决策级代价审计。Δpp 与排名互换差值为派生量。",
-    "gates": [
-      {"layer": "L1", "name": "物理合法性", "paper": "arXiv:2612.46197", "before": "BONES-SEED G1 参考质心下落中位 0.833g（120 Hz）；仿真对照 1.0002g、人体 1.01g", "after": "按 B(v,Δz)= (v+√(v²−2gΔz))/g 重标 336 条参考；固定弹道目标下完成率变化 ≤3pp", "kind": "修靶子"},
-      {"layer": "L2", "name": "交互几何保真", "paper": "arXiv:2612.46631", "before": "逐帧拉普拉斯平均掩盖单条交互边误差；无可行初始化时序列级完全可行率 ≤0.02%", "after": "交互边惩罚 + 弹性可行初始化 + 滚动时域：mesh loss −32.4%(LaFAN1) / −14.3%(OMOMO)，可行率 100% / 92.24%", "kind": "修靶子"},
-      {"layer": "L3", "name": "目标集可兼容", "paper": "arXiv:2612.46645", "before": "36 动作联合训练出现妥协解；Hard Set 教师 Encoder 相似度划分 83.32%", "after": "PPO-loss 响应冲突探针 + 递归专家树（52 专家、K=12）：Hard 教师 98.79%，学生 60.64%→82.91%", "kind": "修靶子组织"},
-      {"layer": "L4", "name": "评估尺子效度", "paper": "arXiv:2612.47170", "before": "36 个已发表 evaluator–reality 策略级相关系数中 25 个不能排除零；仅看 τ 无法得知选错代价", "after": "决策级审计（selection regret）：ArmnetBench 上 τ=+0.429 的 RoboReward-4B 选错代价 12.5 成功点；偏好短片段 scorer 代价 18.2 点", "kind": "修尺子"}
-    ],
+  "think_time_budget": {
+    "title": "第 19 类 · 思考时间要收费：预算从「统一加码」到「按层分配」",
+    "note": "左 panel 为 arXiv:2612.48092 Table 1 同一 26 个确认任务、Qwen3.8、H20 k=1 部署档、S(60) 评分：世界暂停时『先想』0.706 高于『直接答』0.618，按真实时钟计费 60 s 后反转为 0.277 vs 0.685（决策效率 0.39–0.64 vs 0.92–1.00，1.8–8× 更快算力才追平）；右 panel 为六篇工作各自把预算分配到五个不同层级时的原文已核实数字，各行基准、指标与硬件口径互不相同，严禁跨行横比绝对值。Δpp、变化率与加速比除原文明确报告外为派生量。",
     "slope": [
-      {"label": "SONIC", "ref": 34.7, "ballistic": 46.1, "highlight": true},
-      {"label": "SuperMimic (repro.)", "ref": 24.8, "ballistic": 54.2, "highlight": true},
-      {"label": "ScaleBFM-XL", "ref": 22.6, "ballistic": 41.5, "highlight": false},
-      {"label": "Metatron", "ref": 19.0, "ballistic": 32.5, "highlight": false},
-      {"label": "HEFT", "ref": 13.8, "ballistic": 41.9, "highlight": false}
+      {"label": "Slow 先想", "paused": 0.706, "timed": 0.277, "color": "orange"},
+      {"label": "Fast·Text 直接答", "paused": 0.618, "timed": 0.685, "color": "blue"},
+      {"label": "Fast·Jev 直接答", "paused": 0.450, "timed": 0.483, "color": "grey"}
     ],
-    "swap": "SONIC 领先 +9.92pp [8.17, 11.63] → 落后 −8.05pp [6.56, 9.53]（原文报告）",
-    "decision_box": "2612.47170 决策级代价：5,106 回合双盲人类参考；8 个开放权重 evaluator；25/36 系数不能排除零；ArmnetBench 选错最高代价 18.2 成功点"
+    "callout": "时间扭曲回放预测计费分数的 MAE 仅 0.005–0.031；离线蒸馏慢思考决策的快策略保住约九成质量",
+    "axes": [
+      {"layer": "时钟", "paper": "2612.48092 ThinkTime-Bench", "unit": "思考时间计费 / GPU 耗时档案", "fact": "60s 内 Slow 仅保留 39–64% 分数，落后 Fast·Text 0.18–0.34", "color": "orange"},
+      {"layer": "解耦", "paper": "2612.49170 Neso-Flash", "unit": "Thinker 委派 / Actor 非思考闭环", "fact": "吞吐 4.17×、每动作 token −79.1%、成功回合 321.9→147.8s（2.18×）", "color": "blue"},
+      {"layer": "权限", "paper": "2612.48877 PhaseRUA", "unit": "相位计划 / VLM 只在关键节点介入", "fact": "调用 −19.23%、每次 token −47.76%、每回合 −55.77%、10:55→7:41", "color": "teal"},
+      {"layer": "分支", "paper": "2612.47935 Reflex-RUA", "unit": "ReflexWAM 快支 / VLM 3D 慢支", "fact": "Turbo 80.1% 成本 $3.42（vs RoboProbe −86.9%）；Flash 71.5% 11.91 min（−31.6%）", "color": "purple"},
+      {"layer": "蒸馏", "paper": "2612.46308 Robota-PD", "unit": "冻结特权教师只经奖励/优势影响学生", "fact": "低努力 13.3→46.3%、token 0.92k→0.37k；4k+ vs 13k+ GPU-hours", "color": "pink"},
+      {"layer": "比特", "paper": "2612.49644 Budget-Adaptive", "unit": "一阶动作误差 / 逐层位宽 + 运行期切换", "fact": "3-bit 平均仅掉 4.3pp；规则最坏 −56pp；Orin 720–1439MB 延迟 167–173ms", "color": "blue"}
+    ]
   }
 }
