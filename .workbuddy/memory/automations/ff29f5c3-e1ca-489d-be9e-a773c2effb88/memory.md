@@ -2,6 +2,14 @@
 
 > 仅记高层执行摘要与跨次复用要点，不放全文。完整规范见仓库 PLAYBOOK.md。
 
+## 2027-01-01
+
+- 产出：`notes/2027-01-01-think-time-budget.md`（D09 第二次主领域，16363 非空白字符、11 张图），主线「思考时间要收费：计算预算从『统一加码』变成『按相位、权限与比特分配』」——六篇 12-29~31 提交的工作 arXiv:2612.48092 ThinkTime-Bench / 2612.49170 Neso-Flash / 2612.48877 PhaseRUA / 2612.47935 Reflex-RUA / 2612.46308 Robota-PD / 2612.49644 Budget-Adaptive VLA，按时钟/解耦/权限/分支/蒸馏/比特六层组织；核心判断「思考时间从免费假设变成可计费的一阶资源，胜负手是把预算分配到正确的层」。
+- 图：6 张 arXiv 原图（48092 Fig2、49170 Fig2、48877 Fig1、47935 Fig2、46308 Fig3、49644 Fig1；共抓 12 张）+ 5 张自绘（01–04 + 新增第 19 类 `think_time_budget` 计费排名反转斜率图 + 六层预算卡片）；`make_charts.py` 注册第 19 类并修 `chart_radar()` 满分顶点标签碰撞（`pad=18` + `ylim(0,5.6)`），`sync_to_github.py` 注册第 19 类中文标题。
+- 记账：PLAYBOOK 第九节新增 01-01 行，第十节新增 7 条经验（图注陷阱第十五次 / 时间扭曲回放仅适用等待式智能体 / 加速比排除项不可拼接 / MolinX Team 机构边界 / 异量纲预算卡片 / 雷达满分顶点避让 / 反例负值保留），第四节之四新增第 19 类画法规范，第十一节新增进化日志与三个进化问题回答；`--check` 零错误。
+- 入库：sync --push 报 fetch first → 立即 `gh_push.py` 兜底（395 成功 / 1 失败，约 47 分钟）；1 个历史 `422 sha` 用远端 tree sha + stdin PUT 补齐；删除远端昨日孤儿 `18_target_audit_gate.png/svg`；gh api 回读确认远端 tree 含今日笔记 + 12 原图 + 10 图表快照、README/docs/index.html 含今日进展与第 19 类中文标题、PLAYBOOK 含 10 处 2027-01-01；远端全局图表现为 01–04 + 19 共 10 文件。
+- 下次：第 16 天；7 天内已做主领域为 D05(12-24)、D03(12-25)、D07(12-26)、D06(12-27)、D02(12-28)、D10(12-29)、D01(12-30)、D04(12-31)、D09(01-01)，注意主题去重；远端 `assets/charts` 现仅 01–04 + 19 共 10 文件。
+
 ## 2026-12-31
 
 - 产出：`notes/2026-12-31-audit-the-target-humanoid.md`（D04 第二次主领域，15243 非空白字符、11 张图），主线「先审靶子，再训策略」——五篇 12-29 提交的工作 arXiv:2612.46197 Flight-Event Audit / 2612.46631 ECoRetarget / 2612.46645 OmniTree / 2612.46728 eRFFKooP / 2612.47170 Selection Regret，按 L1 物理合法性 / L2 交互几何保真 / L3 目标集可兼容 / L4 评估尺子效度四道审计闸门组织；核心判断「大量被记为策略跟踪失败的现象有一部分是参考数据与评估口径的记账错误，一阶量审计先于策略规模」。
@@ -112,7 +120,7 @@
 1. **解释器**：默认 python 3.13 无 matplotlib；跑 `make_charts.py` 必须用 `C:/Users/卒星轩/AppData/Local/Programs/Python/Python310/python.exe`。`fetch_paper_figs.py` / `sync_to_github.py` 用默认 python 即可。
 2. **归档**：生成图表后跑 `python <Python310> make_charts.py --archive <今日slug>`，笔记插图一律用自己目录 `assets/charts/` 的快照，勿用全局路径。
 3. **图注编号**：figs_manifest.json 的 `figN` 是抓取序号，以 caption_en 内「Figure N」为原文编号，且开图肉眼核对。
-4. **去重**：已收录清单现含 12-17 至 12-30 共 14 篇（每日一篇），最近 7 天主领域依次 D08/D05/D03/D07/D06/D02/D10/D01；7 天内勿让这些主题再做主角，具体主题与核心论文见 PLAYBOOK 第九节。
+4. **去重**：已收录清单现含 12-17 至 2027-01-01 共 16 篇（每日一篇），最近 7 天主领域依次 D05(12-24)/D03(12-25)/D07(12-26)/D06(12-27)/D02(12-28)/D10(12-29)/D01(12-30)/D04(12-31)/D09(01-01)；7 天内勿让这些主题再做主角，具体主题与核心论文见 PLAYBOOK 第九节。
 5. **push**：git push 大概率失败（可能是 443 重置，也可能是 fetch first 远端领先），不要重试，直接 `python gh_push.py`（约 8 分钟）。注意 gh_push 不删远端孤儿文件，本地清理掉的旧图表仍留远端，需手动 `gh api -X DELETE .../contents/<path> -f sha=<sha>`。
 6. **大文件同步**：PLAYBOOK.md 的 base64 超过命令行长度限制（Argument list too long），必须用 Python 构造 JSON 经 `--input -` 管道传给 `gh api -X PUT`，勿用 `-f content=`。
 7. **图表清理**：make_charts.py 已在 main() 与 --archive 前清空旧图，全局 assets/charts 只反映最新一期；新增图表类型须同时在 make_charts.py 注册表与 sync_to_github.py 的 `CHART_LABELS`/`chart_label` 注册中文标题。当天无对应数据就别在 data.json 放该 key，不要硬凑。
