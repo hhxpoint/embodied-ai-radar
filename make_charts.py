@@ -1319,6 +1319,125 @@ def chart_think_time_budget(d):
     save(fig, "19_think_time_budget.png")
 
 
+def chart_memory_ledger_audit(d):
+    """记忆索引口径 × 变速崩溃与账本修复图（2027-01-02 新增，第 20 类）。
+
+    左 panel：arXiv:2612.50651 同一 RoboMME-Tempo 协议下标准节奏→变速节奏的
+    斜率图（含两条「隔离扰动帧」对照虚线），把「时间索引把时钟误当事件」
+    与「记忆接口而非感知/执行是主要失败源」同时可视化；
+    右 panel：五篇工作分别把记忆建成哪一类账本及原文已核实数字卡片。
+    异量纲数字严禁跨行横比。
+    """
+    if "memory_ledger_audit" not in d:
+        return
+    import textwrap
+    from matplotlib.patches import FancyBboxPatch
+
+    cfg = d["memory_ledger_audit"]
+    slope = cfg["slope"]
+    ledgers = cfg["ledgers"]
+
+    fig = plt.figure(figsize=(16.8, 9.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.98, 1.42], wspace=0.18)
+    ax = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    palette = {"orange": ORANGE, "blue": BLUE, "grey": GREY,
+               "teal": TEAL, "purple": PURPLE, "pink": PINK}
+
+    # 左：同一协议内标准节奏→变速节奏（端点标签按 min_gap 贪心错位并同色引线连回真实点）
+    for it in slope:
+        col = palette[it["color"]]
+        ax.plot([0, 1], [it["std"], it["tempo"]], color=col,
+                lw=1.7 if it["dashed"] else 3.0,
+                ls="--" if it["dashed"] else "-",
+                alpha=0.75 if it["dashed"] else 0.94, zorder=2)
+        ax.scatter([0, 1], [it["std"], it["tempo"]], s=48 if it["dashed"] else 80,
+                   color=col, edgecolors="white", linewidths=1.2, zorder=4)
+
+    for side, key, x_val, ha in (("left", "std", -0.02, "right"), ("right", "tempo", 1.05, "left")):
+        ordered = sorted(slope, key=lambda it: it[key])
+        placed = []
+        for it in ordered:
+            v = it[key]
+            pos = v
+            for p in placed:
+                if abs(pos - p) < 4.2:
+                    pos = p + 4.2
+            placed.append(pos)
+            col = palette[it["color"]]
+            ax.text(x_val, pos, f"{v:.2f}", ha=ha, va="center", color=col,
+                    fontsize=8.9, fontweight="normal" if it["dashed"] else "bold")
+            if abs(pos - v) > 0.05:
+                ax.plot([x_val + (0.015 if side == "left" else -0.015),
+                         x_val + (0.075 if side == "left" else -0.075)],
+                        [pos, v], color=col, lw=0.8, alpha=0.85)
+
+    # 行名按标准节奏排序错位，避免 87.81 / 44.06 两组同名标签重叠
+    left_rows = sorted(slope, key=lambda it: it["std"])
+    placed_lbl = []
+    for it in left_rows:
+        v = it["std"]
+        pos = v
+        for p in placed_lbl:
+            if abs(pos - p) < 4.2:
+                pos = p + 4.2
+        placed_lbl.append(pos)
+        col = palette[it["color"]]
+        ax.text(-0.74, pos, it["label"], ha="left", va="center", color=col,
+                fontsize=8.4, fontweight="normal" if it["dashed"] else "bold")
+        if abs(pos - v) > 0.05:
+            ax.plot([-0.12, -0.035], [pos, v], color=col, lw=0.8, alpha=0.85)
+
+    ax.set_xlim(-0.78, 1.28)
+    ax.set_ylim(28, 98)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["标准节奏 Std", "17 变速条件 Tempo"], fontsize=10, fontweight="bold", color=INK)
+    ax.set_ylabel("成功率 (%)", color=INK, fontsize=9.5)
+    ax.set_title("左：换节奏不改事件，时间索引却掉 12–18pp", color=INK,
+                 fontsize=11.3, fontweight="bold", loc="left", pad=8)
+    style(ax)
+    ax.grid(axis="x", visible=False)
+    ax.text(0.01, -0.17, "橙色实线＝时间索引/原生视频崩塌；蓝色/青色＝事件与真值参考稳定；灰色虚线＝隔离扰动帧对照",
+            transform=ax.transAxes, color=GREY, fontsize=8.0, ha="left", va="top")
+    ax.text(0.01, -0.30, textwrap.fill(cfg["callout"], width=52),
+            transform=ax.transAxes, color=INK, fontsize=8.0, linespacing=1.3,
+            ha="left", va="top",
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor=GRID, lw=0.8))
+
+    # 右：五类账本异量纲文字卡片（不做同轴条形）
+    ax2.set_xlim(0, 10)
+    ax2.set_ylim(-0.10, 5.85)
+    ax2.axis("off")
+    for i, row in enumerate(ledgers):
+        y = 4.65 - i * 1.12
+        col = palette[row["color"]]
+        box = FancyBboxPatch((0.05, y - 0.10), 9.90, 1.02,
+                             boxstyle="round,pad=0.02,rounding_size=0.10",
+                             linewidth=1.0, edgecolor=GRID, facecolor="#f8fafc", alpha=0.95)
+        ax2.add_patch(box)
+        ax2.add_patch(FancyBboxPatch((0.18, y + 0.40), 1.62, 0.42,
+                                     boxstyle="round,pad=0.02,rounding_size=0.08",
+                                     linewidth=0, facecolor=col))
+        ax2.text(0.99, y + 0.61, row["kind"], ha="center", va="center",
+                 color="white", fontsize=9.0, fontweight="bold")
+        ax2.text(1.98, y + 0.61, row["paper"], ha="left", va="center",
+                 color=INK, fontsize=9.3, fontweight="bold")
+        ax2.text(1.98, y + 0.27, "记账单位：" + row["unit"], ha="left", va="center",
+                 color=GREY, fontsize=7.9)
+        ax2.text(1.98, y - 0.06, textwrap.fill("实测：" + row["fact"], width=84),
+                 ha="left", va="top", color=col, fontsize=7.9, linespacing=1.18,
+                 fontweight="bold")
+    ax2.set_title("右：五类账本各记什么 · 异量纲不可跨行横比", color=INK,
+                  fontsize=11.3, fontweight="bold", loc="left", pad=8)
+
+    fig.suptitle(cfg["title"], color=INK, fontsize=15, fontweight="bold", x=0.01, ha="left", y=0.985)
+    note = textwrap.fill(cfg["note"], width=132)
+    fig.text(0.01, 0.008, note, color=INK, fontsize=7.6, linespacing=1.4)
+    fig.subplots_adjust(left=0.035, right=0.985, top=0.87, bottom=0.31)
+    save(fig, "20_memory_ledger_audit.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", metavar="SLUG", help="把当日图表归档到 notes/<slug>/assets/charts/")
@@ -1355,6 +1474,7 @@ def main():
         ("rl_signal_supply_map", chart_rl_signal_supply_map),
         ("target_audit_gate", chart_target_audit_gate),
         ("think_time_budget", chart_think_time_budget),
+        ("memory_ledger_audit", chart_memory_ledger_audit),
     ]:
         if key in d:
             fn(d)
