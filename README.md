@@ -8,28 +8,29 @@
 
 <table><tr>
 <td width="50%"><img src="assets/charts/01_domain_distribution.png" alt="已收录笔记 · 按子领域分布"></td>
-<td width="50%"><img src="assets/charts/02_success_compare.png" alt="同一协议内「把思考/算力预算重新分配」的增益 · 七组口径各异不可横比"></td>
+<td width="50%"><img src="assets/charts/02_success_compare.png" alt="同一协议内「换记忆索引口径」的增益与反例 · 七组口径各异不可横比"></td>
 </tr></table>
 <table><tr>
-<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="从「压缩一个模型」到「把世界时钟与决策预算接回设计变量」的范式迁移"></td>
+<td width="50%"><img src="assets/charts/03_paradigm_timeline.png" alt="从「按时间戳堆缓冲」到「按事件、因果与空间建账」的具身记忆范式迁移"></td>
 <td width="50%"><img src="assets/charts/04_capability_radar.png" alt="本期代表工作 · 多维能力对照（定性归纳）"></td>
 </tr></table>
-<p align="center"><img src="assets/charts/19_think_time_budget.png" alt="第 19 类 · 思考时间要收费：预算从「统一加码」到「按层分配」" width="78%"></p>
+<p align="center"><img src="assets/charts/20_memory_ledger_audit.png" alt="第 20 类 · 记忆不是容器是账本：时间索引在变速下崩塌，事件/因果索引稳住" width="78%"></p>
 
 <sub>图表由 <code>make_charts.py</code> 生成，数据源 <code>charts/data.json</code>，每个数字可溯源至当日笔记。</sub>
 
 ## 最新一期
 
-### [思考时间要收费：具身智能的计算预算正从『统一加码』变成『按相位、权限与比特分配』](notes/2027-01-01-think-time-budget.md)
+### [记忆不是容器，是一套带索引口径的账本：具身智能正从「时间缓冲」转向「事件与因果索引」](notes/2027-01-02-memory-event-ledger.md)
 
-`2027-01-01` · 效率与边缘部署 · 约 16075 字
+`2027-01-02` · 数据集、Benchmark 与评测 · 约 16859 字
 
-> 当机器人必须在**不停摆的世界**里决策时，「多想一会儿」从免费的精度红利变成有价的算力支出：2026-12-29 至 12-31 提交的六篇工作从时钟计费、Thinker–Actor 解耦、相位权限、快慢分支、特权蒸馏与端侧位宽六个层级同时证明，具身智能的胜负手不再是给模型统一加码，而是**把预算分配到正确的时间尺度、决策权限与敏感层上**。
+> 今天这六篇 2026-12-30～31 提交的论文共同把「机器人记不住」从**容量问题**改判为**账本索引口径问题**：只要任务事件顺序不变、只改执行节奏，主流时间索引记忆就会掉 12.2–17.5 个百分点，而改用事件节点、按需召回、反演目标或持久 3D 空间场后，几乎不掉分甚至超过外置相机方案——具身记忆的胜负手正在从「存多少」迁移到「按什么键记账、谁有权作废旧账」。
 
 ## 全部笔记
 
 | 日期 | 标题 | 主领域 | 字数 |
 | --- | --- | --- | ---: |
+| 2027-01-02 | [记忆不是容器，是一套带索引口径的账本：具身智能正从「时间缓冲」转向「事件与因果索引」](notes/2027-01-02-memory-event-ledger.md) | 数据集、Benchmark 与评测 | 16859 |
 | 2027-01-01 | [思考时间要收费：具身智能的计算预算正从『统一加码』变成『按相位、权限与比特分配』](notes/2027-01-01-think-time-budget.md) | 效率与边缘部署 | 16075 |
 | 2026-12-31 | [先审靶子，再训策略：人形全身控制正在从「优化能力」转向「参考动作与评分尺的合法性审计」](notes/2026-12-31-audit-the-target-humanoid.md) | 人形机器人与全身控制 | 15243 |
 | 2026-12-30 | [奖励从哪来：RL 重回具身主舞台的五条信号补给线与一层权限边界](notes/2026-12-30-rl-reward-supply.md) | 视觉-语言-动作模型 (VLA) | 17686 |
@@ -47,7 +48,7 @@
 | 2026-12-18 | [动作表征才是被低估的杠杆：同一周四篇论文如何反驳『堆参数、堆数据』的具身智能默认路线](notes/2026-12-18-action-representation-lever.md) | 视觉-语言-动作模型 (VLA) | 10247 |
 | 2026-12-17 | [当机器人学会写代码：Agentic Robotics 与 Harness 工程正在重塑具身智能](notes/2026-12-17-agentic-robotics-harness-rise.md) | Agentic Robotics 与 Harness | 10414 |
 
-共 16 篇 · 最近更新 2027-01-01
+共 17 篇 · 最近更新 2027-01-02
 
 ## 这个仓库做什么
 
