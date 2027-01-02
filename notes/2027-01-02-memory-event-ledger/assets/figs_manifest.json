@@ -1,0 +1,110 @@
+[
+  {
+    "arxiv": "2612.48606",
+    "html_version": "2612.48606v1",
+    "figures": [
+      {
+        "file": "2612.48606__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.48606v1/forward-inverse.png",
+        "caption_en": "Figure 2: Forward policy learning and inverse memory modeling. (a) Given memory annotations m~\\tilde{m}, the policy πθ\\pi_{\\theta} updates memory and predicts actions one step at a time. (b) Given the observations and actions from a complete demonstration, the annotator αϕ\\alpha_{\\phi} infers in hindsight what the robot needed to remember at each step to explain the demonstrated actions.",
+        "bytes": 99346
+      },
+      {
+        "file": "2612.48606__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.48606v1/simulation-results.svg",
+        "caption_en": "Figure 3: Simulation results. We show that MEMI consistently outperforms Init across models, action spaces, and benchmarks. While Init keeps the initial annotator and policy prompts fixed, MEMI jointly refines both prompts. Error bars denote 95% Wilson confidence intervals.",
+        "bytes": 138356
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.49708",
+    "html_version": "2612.49708v1",
+    "figures": [
+      {
+        "file": "2612.49708__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.49708v1/RoGE-Figure-1.png",
+        "caption_en": "Figure 1: RoGE at a glance. We cross two goals with three environmental conditions after a shared execution prefix. In the burner task, switching off the left burner can complete the original goal or leave both knobs to turn under the revised goal. The bottom row illustrates the three dimensions of adaptation.",
+        "bytes": 1349949
+      },
+      {
+        "file": "2612.49708__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.49708v1/RoGE-Figure-2.png",
+        "caption_en": "Figure 2: Shared-prefix evaluation and Goal ×\\times Environment design in OR05. At τ\\tau, we vary the goal and the environment across six continuations. Depending on the current goal, an environmental change can be disruptive (−)(-), irrelevant (0)(0), or facilitating (+)(+). Highlighted actions illustrate the work remaining under each goal.",
+        "bytes": 1168560
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.49986",
+    "html_version": "2612.49986v1",
+    "figures": [
+      {
+        "file": "2612.49986__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.49986v1/ins.png",
+        "caption_en": "Figure 1: Memory-based manipulation requires: visual recall, task-progress reasoning, and cross-temporal association. OnCue connects task progress with relevant historical visual evidence.",
+        "bytes": 404493
+      },
+      {
+        "file": "2612.49986__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.49986v1/overv_cropped.png",
+        "caption_en": "Figure 2: Overview of OnCue. OnCue retrieves visual memory via the Planner, then injects it into the VLA. After the classifier determines that the subtask is finished, it updates the language memory and visual memory.",
+        "bytes": 340058
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.49995",
+    "html_version": "2612.49995v1",
+    "figures": [
+      {
+        "file": "2612.49995__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.49995v1/framework.png",
+        "caption_en": "Figure 3: Overview of MemoWrist. A wrist-camera scan reconstructs a 3D spatial memory ℳ\\mathcal{M} along a scan trajectory (Sec. 2.1). The VLM backbone combines the current wrist RGB ItwI^{w}_{t}, language instruction ℓ\\ell, and BEV memory image ImI^{m} to condition the action head. Geometry-aware backbones additionally receive wrist and memory pointmaps Ptw,PmP^{w}_{t},P^{m} and robot state 𝐒t\\mathbf{S}_{t} (Sec. 2.2). Action chunks 𝐀t\\mathbf{A}_{t} are predicted in real time and executed through 15 Hz robot commands (Sec. 2.3).",
+        "bytes": 598745
+      },
+      {
+        "file": "2612.49995__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.49995v1/tasks.png",
+        "caption_en": "Figure 2: New tasks and datasets. (a) VegiReal2Sim real capture and simulation replica with matched viewpoints and object layout. (b) Object position distributions in standard LIBERO (left) and LIBERO-RAND (right), showing targets, basket, and distractors. (c) Glyph training demonstration for placing tiles 1→2→31\\rightarrow 2\\rightarrow 3 into the basket, with the recorded trajectory.",
+        "bytes": 1537478
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.50648",
+    "html_version": "2612.50648v1",
+    "figures": [
+      {
+        "file": "2612.50648__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.50648v1/20261231-1848-DG.png",
+        "caption_en": "Fig. 2: TaskJev real-time verifier within the VLM orchestrator. Timestamped observations update a persistent cache (S,C,K,V)(S,C,K,V), with SS storing compressed historical context. At each judgment, Qwen processes the query (g,τt)(g,\\tau_{t}) and each candidate ii using temporary copies of this cache. The resulting representations uiu_{i} and zqz_{q}, together with language-model features FF, pass into the MSO head, whose output probabilities ptp_{t} drive the VLM orchestrator’s subgoal transitions and replanning.",
+        "bytes": 41373
+      },
+      {
+        "file": "2612.50648__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.50648v1/20261226-0101-Dataset-Examples.png",
+        "caption_en": "TABLE I: Query counts across data sources and splits.",
+        "bytes": 375465
+      }
+    ]
+  },
+  {
+    "arxiv": "2612.50651",
+    "html_version": "2612.50651v1",
+    "figures": [
+      {
+        "file": "2612.50651__fig1.png",
+        "source_url": "https://arxiv.org/html/2612.50651v1/fig2.svg",
+        "caption_en": "Figure 2: Schematic of execution-rhythm perturbations in RoboMME-Tempo. Waiting, speed scaling, and stuttering vary wall-clock duration (bar widths illustrative, not to scale; the combined condition merges all three) while keeping event sequences and scripted task clocks synchronized to executed progress u⁡(t)u(t).",
+        "bytes": 50444
+      },
+      {
+        "file": "2612.50651__fig2.png",
+        "source_url": "https://arxiv.org/html/2612.50651v1/fig3.svg",
+        "caption_en": "Figure 3: Performance across perturbation severity levels on RoboMME-Tempo (16-task mean with 95% bootstrap CIs, 320 ep/point). The light-blue curve plots GroundSG+QwenVL without hardcoded step rules (Tables 5 and 6); TDSG (§6) is included for reference. Time-indexed perceptual and native-video models decay steeply under waiting, slowing, and stuttering, whereas GroundSG+Oracle and TDSG remain stable.",
+        "bytes": 113314
+      }
+    ]
+  }
+]
