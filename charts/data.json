@@ -1,63 +1,66 @@
 {
-  "_note": "本期 2027-01-01：思考时间要收费——具身智能的计算预算正从『统一加码』变成『按相位、权限与比特分配』（D09 第二次作主领域，距上次 12-21 已 11 天）。六篇 2026-12-29~31 提交的工作：2612.48092 ThinkTime-Bench / 2612.49170 Neso-Flash / 2612.48877 PhaseRUA / 2612.47935 Reflex-RUA / 2612.46308 Robota-PD / 2612.49644 Budget-Adaptive VLA。所有数值逐字核对 arXiv 原文摘要、正文、Table 与 Figure；Δpp、百分比变化、加速比与成本下降除原文明确报告外均标为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史；make_charts.py 生成前会清空全局旧图，主页只反映最新一期。",
+  "_note": "本期 2027-01-02：记忆不是容器，是一套带索引口径的账本——具身记忆正从『时间缓冲』转向『事件/因果索引』（D08 第三次作主领域，距上次 12-23 已 10 天）。六篇 2026-12-30~31 提交的工作：2612.50651 RoboMME-Tempo / 2612.48606 MEMI / 2612.49986 OnCue / 2612.49995 MemoWrist / 2612.50648 TaskJev / 2612.49708 RoGE。所有数值逐字核对 arXiv 摘要、正文与 Table；Δpp 与相对增幅除原文报告外均标为派生。时间线与雷达为定性归纳并在图题注明。历史笔记图表已按日归档，本文件覆盖不影响历史。",
   "domain_distribution": [
     {"name": "视觉-语言-动作模型 VLA (D01)", "count": 2, "_src": "2026-12-18（动作表征杠杆）与 2026-12-30（RL 信号补给线与权限分层）两篇笔记主领域均为 D01"},
     {"name": "技能共享与开源生态 (D10)", "count": 1, "_src": "2026-12-29 笔记主领域"},
     {"name": "Agentic Robotics 与 Harness (D03)", "count": 2, "_src": "2026-12-17 与 2026-12-25 两篇笔记主领域"},
-    {"name": "数据集、Benchmark 与评测 (D08)", "count": 2, "_src": "2026-12-22 与 2026-12-23 两篇笔记主领域"},
+    {"name": "数据集、Benchmark 与评测 (D08)", "count": 3, "_src": "2026-12-22、2026-12-23 与 2027-01-02（记忆索引口径与变速评测）三篇笔记主领域"},
     {"name": "世界模型与世界动作模型 WAM (D02)", "count": 2, "_src": "2026-12-19 与 2026-12-28 两篇笔记主领域"},
-    {"name": "人形机器人与全身控制 (D04)", "count": 2, "_src": "2026-12-20（可微世界模型插进控制回路）与 2026-12-31（先审靶子，再训策略）两篇笔记主领域"},
+    {"name": "人形机器人与全身控制 (D04)", "count": 2, "_src": "2026-12-20 与 2026-12-31 两篇笔记主领域"},
     {"name": "机器人操作与灵巧手 (D05)", "count": 1, "_src": "2026-12-24 笔记主领域"},
     {"name": "跨本体泛化与迁移 (D06)", "count": 1, "_src": "2026-12-27 笔记主领域"},
     {"name": "具身推理与空间智能 (D07)", "count": 1, "_src": "2026-12-26 笔记主领域"},
-    {"name": "效率与边缘部署 (D09)", "count": 2, "_src": "2026-12-21（省掉哪一半：WAM 推理栈成本裁剪）与 2027-01-01（思考时间要收费：计算预算分配）两篇笔记主领域"}
+    {"name": "效率与边缘部署 (D09)", "count": 2, "_src": "2026-12-21 与 2027-01-01 两篇笔记主领域"}
   ],
-  "success_compare_title": "同一协议内「把思考/算力预算重新分配」的增益 · 七组口径各异不可横比",
-  "success_compare_note": "七组全部取自各文同一基准、同一协议内部的对照，任务集、指标定义、推理预算与仿真/真机设置均不同，不可横向比较绝对值；Δpp 与变化率除原文报告外为派生量。第 1–2 组为 arXiv:2612.46308 §4.1 同一 PEAR 检查点在低推理努力下经 40 步特权蒸馏前后的成功率（LIBERO 四套件 2,000 回合、零样本 RoboDojo 328 回合）；第 3–4 组为 2612.49170 Table 1 Neso-27B→Neso-Flash 在 LIBERO-Enhance L2 与 LIBERO-Spatial Orig 的成功率（后者为 −2.8pp 反例）；第 5 组为 2612.48877 Table II 零样本 LIBERO-PRO 120 回合成功率（112/120→113/120）；第 6 组为 2612.47935 Table 1 同一 GPT-6.3 Astra 主干下 Reflex-RUA-Flash→Turbo 两种模式的五维平均成功率；第 7 组为 2612.49644 §5.3 最低预算 659 MB 下 GR00T N1.7 采用 SACQ/ActQuant 式模块规则（<4%）vs 本文无规则一阶分配（56.3%）。",
+  "success_compare_title": "同一协议内「换记忆索引口径」的增益与反例 · 七组口径各异不可横比",
+  "success_compare_note": "七组均为各文同一基准、同一协议内部的对照，任务集、指标定义、底座模型与仿真/真机设置均不同，不可横向比较绝对值；Δpp 除原文报告外为派生量。第 1–3 组为 arXiv:2612.50651 Table 2 / §6 在 RoboMME-Tempo（16 任务、17 变速条件、每行 320×17=5,440 回合）下从标准节奏到变速节奏的成功率，前两组为时间索引/原生视频反例、第三组为事件状态图 TDSG（标准 65.94%→变速 64.39%，见 §6）；第 4 组为 2612.48606 §4.1 GPT-6 Astra 在 RoboMME 上仅优化策略 prompt（89.9%）→ MEMI 联合反演记忆目标与策略（97.0%，无底层控制器）；第 5 组为 2612.49986 §4.1 RMBench Press Button 任务，仅语言进度记忆基线 3%→OnCue 语言+视觉按需召回 87%；第 6 组为 2612.49995 Table 5 真机 30 个未见布局，单腕相机 π0.5 基线 56.7%→加 3D 空间记忆 93.3%；第 7 组为 2612.50648 Table II 仿真 LIBERO-10，周期 VLM 监控 Agent 84.33%→Agent+TaskJev 90.67%（同时 VLM 调用由 14.55 降至 7.84 次/模拟分钟）。",
   "success_compare": [
-    {"label": "46308 Fast\nLIBERO低努力", "baseline": 13.3, "method": 46.3, "_src": "arXiv:2612.46308 §4.1 / 摘要：低推理努力下 PEAR 13.3%→Robota-PD-Fast 46.3%（+33.0pp 派生；0.92k→0.37k 思考 token/回合，2.5× 更少）"},
-    {"label": "46308 Fast\nRoboDojo零样本", "baseline": 17.7, "method": 29.3, "_src": "arXiv:2612.46308 §1 / 摘要：未训练的零样本 RoboDojo，低努力成功率 17.7%→29.3%（+11.6pp 派生）"},
-    {"label": "49170 Neso\nEnhance L2", "baseline": 64.0, "method": 76.0, "_src": "arXiv:2612.49170 Table 1 / §3.2：LIBERO-Enhance Level 2 成功率，Neso-27B 64.0%→Neso-Flash 76.0%（+12.0pp 派生）；Level 3 36.0%→52.0%"},
-    {"label": "49170 Neso\nSpatial Orig", "baseline": 70.6, "method": 67.8, "_src": "arXiv:2612.49170 Table 1 / §3.2：域内 LIBERO-Spatial Original 成功率，Neso-27B 70.6%→Neso-Flash 67.8%（−2.8pp 原文报告；Plus 67.8→63.6、Pro 68.2→65.4）"},
-    {"label": "48877 Phase\nLIBERO-PRO", "baseline": 93.33, "method": 94.17, "_src": "arXiv:2612.48877 Table II：60 任务 × 2 初始状态共 120 回合零样本 LIBERO-PRO，Robo-Harness K1 112/120=93.33%→PhaseRUA 113/120=94.17%（+0.83pp 原文报告）"},
-    {"label": "47935 Reflex\nFlash→Turbo", "baseline": 71.5, "method": 80.1, "_src": "arXiv:2612.47935 Table 1：同一 GPT-6.3 Astra 主干，RoboDojo 五维平均成功率 Reflex-RUA-Flash 71.5%→Turbo 80.1%（+8.6pp 派生；Turbo 成本 $3.42/回合、Flash $1.52/回合）"},
-    {"label": "49644 GR00T\n659MB规则代价", "baseline": 3.6, "method": 56.3, "_src": "arXiv:2612.49644 §5.3：最低预算 659 MB 下 GR00T N1.7，SACQ 式两条模块规则叠加得分 3.6%（Table 7）→无模块规则一阶分配达 56.3%（§5.3 正文，+52.7pp 派生；56 points 为摘要所述规则代价）"}
+    {"label": "50651 Frame\n时间索引", "baseline": 44.06, "method": 31.86, "_src": "arXiv:2612.50651 Table 2：RoboMME-Tempo 标准节奏 44.06%→17 变速条件均值 31.86%，派生 −12.20pp（原文报告下降 12.21pp）；隔离扰动帧对照 44.06%→42.93%（−1.13pp）"},
+    {"label": "50651 SMVLA\n原生视频", "baseline": 87.81, "method": 70.29, "_src": "arXiv:2612.50651 Table 2：5.71B SimpleMemVLA 标准 87.81%→Tempo 70.29%，派生 −17.52pp（原文报告 17.52pp）；隔离扰动帧对照 87.81%→87.52%（−0.29pp）"},
+    {"label": "50651 TDSG\n事件图", "baseline": 65.94, "method": 64.39, "_src": "arXiv:2612.50651 §6：同骨干 TDSG 标准 65.94%→Tempo 64.39%（派生 −1.55pp，T/S=97.7%、原文报告降 1.54pp），较 FrameSamp+Modul Tempo 31.86% 高 +32.53pp（派生）；摘要报告 TDSG 把 FrameSamp+Modul 从 31.86% 提到 64.39%"},
+    {"label": "48606 MEMI\n反演目标", "baseline": 89.9, "method": 97.0, "_src": "arXiv:2612.48606 §4.1：GPT-6 Astra 在 RoboMME 上 policy-only refinement 89.9%→MEMI 联合反演记忆目标与策略 97.0%（无底层控制器，派生 +7.1pp）；配真值底层控制器达 99.4%"},
+    {"label": "49986 OnCue\nPress Button", "baseline": 3.0, "method": 87.0, "_src": "arXiv:2612.49986 §1 / §4.1：RMBench Press Button 任务，仅语言进度记忆基线 3%→OnCue 语言+按需视觉记忆 87%（派生 +84pp）；RMBench 均值 84.0%（+16.2pp）、RoboTwin-MeM 95.8%（+19.8pp）"},
+    {"label": "49995 MemoW\n真机30布局", "baseline": 56.7, "method": 93.3, "_src": "arXiv:2612.49995 Abstract / Table 5：真机 30 个未见随机布局，单腕 π0.5 基线 56.7%→MemoWrist(π0.5) 93.3%（派生 +36.6pp）；PointmapVLA 骨干 96.7%"},
+    {"label": "50648 TaskJev\nLIBERO-10", "baseline": 84.33, "method": 90.67, "_src": "arXiv:2612.50648 Table II：LIBERO-10 10 任务×30 回合，周期 VLM 监控 Agent 84.33%→Agent+TaskJev 90.67%（派生 +6.34pp），VLM 调用 14.55→7.84 次/模拟分钟（派生 −46.1%）"}
   ],
-  "timeline_title": "从「压缩一个模型」到「把世界时钟与决策预算接回设计变量」的范式迁移",
+  "timeline_title": "从「按时间戳堆缓冲」到「按事件、因果与空间建账」的具身记忆范式迁移",
   "timeline": [
-    {"year": 2024.2, "y": -0.35, "label": "固定精度 / 固定频率\n端侧部署与模型压缩", "_src": "定性归纳，年份为示意；arXiv:2612.49644 §1 指出传统端侧 VLA 采用固定模块精度规则，模型调用常在暂停世界的前提下评测"},
-    {"year": 2025.8, "y": 0.35, "label": "快慢双系统 RUA\n每步显式思考", "_src": "定性归纳，年份为示意；arXiv:2612.49170 §2 / 2612.47935 §1 指出 observe–think–act 每步推理带来秒级延迟与高频 VLM 调用"},
-    {"year": 2026.92, "y": -0.35, "label": "时钟计费与决策权分片\n相位 / 分支 / 蒸馏", "_src": "arXiv:2612.48092、2612.49170、2612.48877、2612.47935、2612.46308 均 12-29~30 提交；年份为定性示意"},
-    {"year": 2026.995, "y": 0.35, "label": "任务级比特预算\n一阶动作误差分配", "_src": "arXiv:2612.49644（12-31 提交）把内存预算、位宽分配与端侧运行期共同设计，使预算随任务变化而延迟不变；年份为定性示意"}
+    {"year": 2024.2, "y": -0.35, "label": "时间索引缓冲\n帧采样 + 时间戳调制", "_src": "定性归纳，年份为示意；arXiv:2612.50651 §4 将 FrameSamp+Modul 归为 Perceptual (time) 家族并指出其依赖时钟读数捷径"},
+    {"year": 2025.8, "y": 0.35, "label": "全历史 / 原生视频上下文\n靠容量与模型规模硬扛", "_src": "定性归纳，年份为示意；2612.50651 Table 2 的 SimpleMemVLA (5.71B) 与 2612.48606 §3 的 FullHist 基线"},
+    {"year": 2026.92, "y": -0.35, "label": "变速扰动暴露捷径\n事件图 / 反演目标 / 按需召回", "_src": "arXiv:2612.50651、2612.48606、2612.49986 均为 12-30~31 提交；年份为定性示意"},
+    {"year": 2026.995, "y": 0.35, "label": "空间与验证并入账本\n3D 记忆 / 有界流式 / 目标×环境", "_src": "arXiv:2612.49995、2612.50648、2612.49708 均 12-31 提交；年份为定性示意"}
   ],
   "radar": {
-    "_note": "0–5 为定性归纳示意（时钟计费真实性 / 决策权限粒度 / 成功—效率兼得 / 真机或端侧证据 / 开源可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
-    "dims": ["时钟计费真实性", "决策权限粒度", "成功—效率兼得", "真机或端侧证据", "开源可复现"],
+    "_note": "0–5 为定性归纳示意（事件/因果索引显式度 / 按需召回与压缩 / 抗变速或环境变化 / 真机证据 / 开源可复现），不是论文原始分数；依据各文实验设计与公开链接归纳，见今日笔记文献卡片与边界说明。",
+    "dims": ["事件/因果索引显式度", "按需召回与压缩", "抗变速或环境变化", "真机证据", "开源可复现"],
     "series": [
-      {"name": "ThinkTime-Bench", "values": [5, 3, 4, 2, 5], "_src": "arXiv:2612.48092：世界时钟持续计费并用 GPU 耗时档案建模（时钟 5）；比较快答/先想/并行/蒸馏但不细拆底层控制器权限（权限 3）；证明快决策 39–64%→蒸馏保九成质量（兼得 4）；20 Hz 仿真基准而非真机（真机 2）；项目页 vincent-leon.github.io/ThinkTime-Bench 与代码 github.com/Vincent-Leon/ThinkTime-Bench（开源 5）"},
-      {"name": "Neso-Flash", "values": [4, 5, 5, 3, 4], "_src": "arXiv:2612.49170：墙钟加速 2.18× 但排除仿真开销（时钟 4）；Thinker-Actor 单次委派多步动作（权限 5）；吞吐 4.17×、token −79.1% 且 OOD 成功率反升（兼得 5）；正文含真机案例（真机 3）；项目页 molinx.com/research/neso-flash/ 与 github.com/molinx-ai/Neso（开源 4）"},
-      {"name": "PhaseRUA", "values": [3, 5, 4, 3, 2], "_src": "arXiv:2612.48877：按墙钟时间计但用固定 VLM 配置（时钟 3）；VLM 仅在释放等关键相位介入（权限 5）；时间 −29.66%、token −55.77% 且 112→113/120（兼得 4）；含真实机器人任务演示（真机 3）；HTML 未见公开代码或项目页（开源 2）"},
-      {"name": "Reflex-RUA", "values": [4, 5, 4, 4, 2], "_src": "arXiv:2612.47935：运行时间含 S2 暂停仿真时间（时钟 4）；快慢分支 + advisor/fast judge 双层 wrapper（权限 5）；Turbo 80.1% / −86.9% 成本、Flash 71.5% / −31.6% 运行时间（兼得 4）；RoboDojo 含真机/物理平台任务（真机 4）；HTML 未见本工作专有开源仓库（开源 2）"},
-      {"name": "Robota-PD", "values": [3, 4, 5, 3, 4], "_src": "arXiv:2612.46308：以 token 数与 GPU-hours 计预算而非运行墙钟（时钟 3）；冻结高努力/GT 教师只经奖励与优势影响学生（权限 4）；低努力 13.3→46.3% 且 token 2.5–2.7× 更少、4k+ vs 13k+ GPU-hours（兼得 5）；真图 3D 定位误差 3.30→2.85 cm 而非闭环真机（真机 3）；项目页 robota-ai.github.io/robota-pd/（开源 4）"},
-      {"name": "Budget-Adaptive VLA", "values": [5, 4, 5, 5, 2], "_src": "arXiv:2612.49644：Jetson AGX Orin 实测各配置延迟 167–173/359–367/68–73 ms 与能耗（时钟 5）；按一阶动作误差逐层分配位宽而非模块规则（权限 4）；3-bit 平均仅掉 4.3pp、不到既有最佳一半，固定规则最坏 −56pp（兼得 5）；真实 Jetson AGX Orin 64GB MAXN 部署（真机 5）；HTML 未见项目页/代码仓库（开源 2）"}
+      {"name": "RoboMME-Tempo", "values": [5, 4, 5, 1, 2], "_src": "arXiv:2612.50651：TDSG 以无时间戳两帧视觉裁判驱动离散任务状态图节点（事件 5）；节点索引快照而非全帧缓冲（召回 4）；Tempo T/S=97.7%（抗变速 5）；16 任务全为仿真（真机 1）；HTML 未见本工作专有代码仓库，仅引用公开 RoboMME/GR-SAC（开源 2）"},
+      {"name": "MEMI", "values": [4, 5, 3, 4, 2], "_src": "arXiv:2612.48606：从动作反演记忆目标并以充分性/可预测性/必要性约束（事件 4、召回 5）；未在变速或目标变更协议下评测（抗变化 3）；2 项真机任务 17/20（真机 4）；HTML 未见代码仓库（开源 2）"},
+      {"name": "OnCue", "values": [4, 5, 3, 5, 4], "_src": "arXiv:2612.49986：语言进度 + 子任务索引寻址历史视觉记忆（事件 4、按需 5）；未测执行节奏扰动（抗变化 3）；两平台三任务真机 88.3%（真机 5）；github.com/quark404/OnCue（开源 4）"},
+      {"name": "MemoWrist", "values": [4, 3, 5, 5, 3], "_src": "arXiv:2612.49995：~30 s 腕部扫描重建持久 3D 空间记忆（事件 4）；BEV 记忆常驻注入而非按需检索（召回 3）；环境变化 ±8 cm 85.0% vs 外置相机 71.0%（抗变化 5）；真机 30 布局 93.3% 且与 15 Hz 实时执行兼容（真机 5）；有项目页 memowrist.github.io，HTML 未见代码仓库（开源 3）"},
+      {"name": "TaskJev", "values": [3, 4, 3, 4, 3], "_src": "arXiv:2612.50648：Wait/Success/Failure 三态 + 有界注意力窗口递归压缩（事件 3、召回 4）；未专门测变速扰动（抗变化 3）；AgileX Piper 三任务 21.11% vs 13.33%（真机 4）；关联 github.com/tinnel123666888/OmniJev 与 HF JEV-27B-VL，未见本工作专库（开源 3）"},
+      {"name": "RoGE", "values": [3, 3, 5, 1, 4], "_src": "arXiv:2612.49708：共享前缀 × 目标/环境交叉把『哪些已做工作应作废』显式化为评测维度（事件 3、召回 3）；3,240 试验专测目标×环境联合变化（抗变化 5）；RoboCasa365 仿真（真机 1）；项目页 12xyzz.github.io/RoGE 与 github.com/12xyzz/RoGE（开源 4）"}
     ]
   },
-  "think_time_budget": {
-    "title": "第 19 类 · 思考时间要收费：预算从「统一加码」到「按层分配」",
-    "note": "左 panel 为 arXiv:2612.48092 Table 1 同一 26 个确认任务、Qwen3.8、H20 k=1 部署档、S(60) 评分：世界暂停时『先想』0.706 高于『直接答』0.618，按真实时钟计费 60 s 后反转为 0.277 vs 0.685（决策效率 0.39–0.64 vs 0.92–1.00，1.8–8× 更快算力才追平）；右 panel 为六篇工作各自把预算分配到五个不同层级时的原文已核实数字，各行基准、指标与硬件口径互不相同，严禁跨行横比绝对值。Δpp、变化率与加速比除原文明确报告外为派生量。",
+  "memory_ledger_audit": {
+    "title": "第 20 类 · 记忆不是容器是账本：时间索引在变速下崩塌，事件/因果索引稳住",
+    "note": "左 panel 全部来自 arXiv:2612.50651 同一 RoboMME-Tempo 协议（16 个 RoboMME 任务、17 个受控时序条件、每行 320×17=5,440 回合，标准节奏 Std→变速均值 Tempo），Δpp 为派生量，两条灰色虚线为原文「隔离扰动帧」对照，证明崩塌来自记忆接口而非感知/执行；右 panel 为五篇工作各自把记忆建成哪一类账本及原文已核实数字，各行基准、指标与仿真/真机口径互不相同，严禁跨行横比绝对值。",
     "slope": [
-      {"label": "Slow 先想", "paused": 0.706, "timed": 0.277, "color": "orange"},
-      {"label": "Fast·Text 直接答", "paused": 0.618, "timed": 0.685, "color": "blue"},
-      {"label": "Fast·Jev 直接答", "paused": 0.450, "timed": 0.483, "color": "grey"}
+      {"label": "SMVLA (5.71B)", "std": 87.81, "tempo": 70.29, "color": "orange", "dashed": false},
+      {"label": "SMVLA 对照", "std": 87.81, "tempo": 87.52, "color": "grey", "dashed": true},
+      {"label": "GroundSG+Oracle", "std": 81.56, "tempo": 81.60, "color": "blue", "dashed": false},
+      {"label": "TDSG 事件图", "std": 65.94, "tempo": 64.39, "color": "teal", "dashed": false},
+      {"label": "FrameSamp+Modul", "std": 44.06, "tempo": 31.86, "color": "orange", "dashed": false},
+      {"label": "FrameSamp 对照", "std": 44.06, "tempo": 42.93, "color": "grey", "dashed": true},
+      {"label": "MemER", "std": 39.69, "tempo": 41.04, "color": "blue", "dashed": false}
     ],
-    "callout": "时间扭曲回放预测计费分数的 MAE 仅 0.005–0.031；离线蒸馏慢思考决策的快策略保住约九成质量",
-    "axes": [
-      {"layer": "时钟", "paper": "2612.48092 ThinkTime-Bench", "unit": "思考时间计费 / GPU 耗时档案", "fact": "60s 内 Slow 仅保留 39–64% 分数，落后 Fast·Text 0.18–0.34", "color": "orange"},
-      {"layer": "解耦", "paper": "2612.49170 Neso-Flash", "unit": "Thinker 委派 / Actor 非思考闭环", "fact": "吞吐 4.17×、每动作 token −79.1%、成功回合 321.9→147.8s（2.18×）", "color": "blue"},
-      {"layer": "权限", "paper": "2612.48877 PhaseRUA", "unit": "相位计划 / VLM 只在关键节点介入", "fact": "调用 −19.23%、每次 token −47.76%、每回合 −55.77%、10:55→7:41", "color": "teal"},
-      {"layer": "分支", "paper": "2612.47935 Reflex-RUA", "unit": "ReflexWAM 快支 / VLM 3D 慢支", "fact": "Turbo 80.1% 成本 $3.42（vs RoboProbe −86.9%）；Flash 71.5% 11.91 min（−31.6%）", "color": "purple"},
-      {"layer": "蒸馏", "paper": "2612.46308 Robota-PD", "unit": "冻结特权教师只经奖励/优势影响学生", "fact": "低努力 13.3→46.3%、token 0.92k→0.37k；4k+ vs 13k+ GPU-hours", "color": "pink"},
-      {"layer": "比特", "paper": "2612.49644 Budget-Adaptive", "unit": "一阶动作误差 / 逐层位宽 + 运行期切换", "fact": "3-bit 平均仅掉 4.3pp；规则最坏 −56pp；Orin 720–1439MB 延迟 167–173ms", "color": "blue"}
+    "callout": "同一批策略只需过滤或重定时被扰动的记忆输入，FrameSamp+Modul 与 SimpleMemVLA 分别恢复 +11.07pp 与 +17.23pp；GroundSG+Oracle 仅 −0.04pp",
+    "ledgers": [
+      {"kind": "事件状态图", "paper": "2612.50651 TDSG", "unit": "无时间戳两帧视觉裁判 + 节点索引快照", "fact": "标准 65.94→变速 64.39%（T/S=97.7%）；120s 等待 / 0.25× 慢速 / 联合三档超 SMV +36.9/+29.1/+14.7pp", "color": "teal"},
+      {"kind": "反演记忆目标", "paper": "2612.48606 MEMI", "unit": "充分性 / 可预测性 / 必要性三约束，从动作反演", "fact": "GPT-6 Astra RoboMME 89.9→97.0%（无控制器）/99.4%（有）；真机 TrackCube+DrawPattern 17/20", "color": "blue"},
+      {"kind": "按需子任务索引", "paper": "2612.49986 OnCue", "unit": "语言进度记录 + 子任务索引检索场景/物体视觉记忆", "fact": "RMBench 84.0%（+16.2pp）、RoboTwin-MeM 95.8%（+19.8pp）；两平台三任务真机 88.3%", "color": "purple"},
+      {"kind": "持久 3D 空间场", "paper": "2612.49995 MemoWrist", "unit": "单腕相机 ~30s 扫描重建 BEV 3D 记忆 + 15 Hz 执行", "fact": "真机 30 未见布局 93.3% vs 腕部基线 56.7%；LIBERO-RAND Hard 70.4% vs 腕部 π0.5 6.8%", "color": "orange"},
+      {"kind": "有界流式账本", "paper": "2612.50648 TaskJev", "unit": "近期窗口 + 早期递归压缩，1 Hz 三态评分", "fact": "LIBERO-10 84.33→90.67%、VLM/min 14.55→7.84；Piper 真机 13.33→21.11%（+58.3% 相对）", "color": "pink"}
     ]
   }
 }
